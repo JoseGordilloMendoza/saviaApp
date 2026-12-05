@@ -55,6 +55,32 @@ por la clienta en la reunión.
 - Q: ¿El entregable incluye la app del paciente? → A: Sí, portal y app (decisión del equipo
   del 2026-12-04, por confirmar con la clienta).
 
+### Session 2026-12-05 (respuestas de la clienta a las preguntas pendientes)
+
+Fuente: transcripción de la reunión. Respondió las preguntas 2 a 8; la respuesta a la 1 no está
+en la transcripción y las preguntas 9 a 18 no se trataron.
+
+- Q: ¿En qué categoría del IAS quedan 50,5 y 79,5? → A: Los puntajes se toman como enteros,
+  redondeando hacia arriba: 50,5 cuenta como 51 (necesita cambios) y 79,5 como 80 (saludable).
+- Q: ¿Aprueba los límites del semáforo? → A: Verde de 90 % a 110 % conforme. Pide cinco
+  colores: gris por debajo de 80 %, amarillo de 80 % a menos de 90 %, verde de 90 % a 110 %,
+  rojo suave de más de 110 % a 120 % y rojo intenso por encima de 120 %. Reemplaza los límites
+  de la sesión 2026-11-30.
+- Q: ¿Confirma la lista de exámenes estándar? → A: Sí, y agrega la curva de tolerancia a la
+  glucosa y la curva de respuesta de insulina (mediciones en ayunas y a los 30, 60, 120 y 180
+  minutos). El examen de orina y el de heces van en "Otros exámenes". La nutricionista puede
+  agregar cualquier examen con sus rangos.
+- Q: ¿Qué tabla de alimentos se usa y de dónde salen los factores? → A: La Tabla Peruana de
+  Alimentos 2025 del MINSA, de uso libre; la clienta la envía en Excel. Los factores salen de la
+  tabla de dosificación, que también envía. El porcentaje de rendimiento convierte el peso bruto
+  (lo que se compra) en peso neto (lo que se come); el factor de corrección convierte el peso
+  crudo en cocido. Reemplaza el uso de esos términos en la versión anterior de FR-040.
+- Q: ¿Qué hace la bioimpedancia? → A: Se registran los datos de la balanza; si se ingresan kg,
+  el sistema calcula el porcentaje, y al revés. Los demás campos los reenvía la clienta.
+- Q: ¿Qué es el plan rápido? → A: La IA propone un plan con las recetas de la base, según las
+  calorías de cada tiempo de comida (repartidas en porcentajes) y los datos de la consulta
+  (alergias, rechazos, preferencias); la nutricionista ajusta cantidades o cambia recetas.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Registrar y organizar pacientes (Priority: P1)
@@ -232,15 +258,16 @@ fijar requerimientos, armar un día de dieta y publicarlo.
    de peso queda solo como estructura en esta versión, FR-049.)
 3. **Dado** un plan en edición, **Cuando** agrega un alimento o una receta, **Entonces** los
    totales y la adecuación se actualizan.
-4. **Dado** los límites por defecto, **Cuando** la energía o un macronutriente está entre 80 %
-   y menos de 90 %, o entre más de 110 % y 120 %, **Entonces** se marca en amarillo; por debajo
-   de 80 % o por encima de 120 %, en rojo.
+4. **Dado** los límites por defecto, **Cuando** la energía o un macronutriente está por debajo
+   de 80 %, **Entonces** se marca en gris; de 80 % a menos de 90 %, en amarillo; de más de
+   110 % a 120 %, en rojo suave; y por encima de 120 %, en rojo intenso.
 5. **Dado** un valor exactamente en 90 % o en 110 %, **Cuando** se evalúa, **Entonces** se
-   marca en verde; exactamente en 80 % o en 120 %, con los límites por defecto, en amarillo.
+   marca en verde; exactamente en 80 %, en amarillo; exactamente en 120 %, en rojo suave.
 6. **Dado** un plan no publicado, **Cuando** el paciente abre su app, **Entonces** no lo ve.
 7. **Dado** un plan publicado, **Cuando** la nutricionista exporta la dieta, **Entonces** obtiene
    un PDF en hoja A4.
-8. **Dado** que una nutricionista cambia sus límites de amarillo y rojo, **Cuando** evalúa un
+8. **Dado** que una nutricionista cambia su límite inferior (gris y amarillo) o superior (rojo
+   suave y rojo intenso), **Cuando** evalúa un
    plan en edición, **Entonces** se aplican los nuevos límites solo en su espacio y el verde
    sigue siendo de 90 % a 110 %.
 9. **Dado** un plan ya publicado, **Cuando** cambian los límites, **Entonces** conserva los
@@ -501,7 +528,14 @@ y que no llega al paciente sin aprobación.
   mostrar solo los exámenes elegidos para cada paciente y graficar su evolución: la gráfica de
   un examen se abre desde su ícono, y una opción muestra todas a la vez.
 - **FR-055**: Cada nutricionista MUST tener un catálogo de exámenes en su base de datos, que
-  parte de la lista estándar de 16 exámenes, donde puede agregar exámenes (nombre, unidad y
+  parte de una lista estándar. Análisis bioquímicos (17): hemograma completo, glucosa en
+  ayunas, hemoglobina glicosilada HbA1c, insulina basal, perfil lipídico, perfil hepático,
+  creatinina, urea, ácido úrico, TSH y T4 libre, ferritina, vitamina D, vitamina B12, albúmina,
+  proteína C reactiva, curva de tolerancia a la glucosa y curva de respuesta de insulina (estas
+  dos con un valor en ayunas y a los 30, 60, 120 y 180 minutos). Otros exámenes (2): examen de
+  orina y examen de heces (componentes, parásitos y forma según la escala que entregará la
+  clienta). Fuentes: documento de cambios de maquetas, pantalla 1.4, y reunión del 2026-12-05.
+  En el catálogo, la nutricionista MUST poder agregar cualquier examen (nombre, unidad y
   rango de referencia), ocultarlos y actualizar referencias para todos sus pacientes. Además
   MUST poder ajustar la referencia de un paciente sin afectar a los demás; la referencia del
   paciente prevalece sobre la del catálogo. Cada resultado MUST conservar la referencia vigente
@@ -562,7 +596,8 @@ y que no llega al paciente sin aprobación.
   La estructura definitiva de grupos la reenviará la clienta (P-02).
 - **FR-030**: El IAS MUST calcularse solo con los nueve grupos principales más el punto de
   variedad (2 puntos por recomendación diaria cumplida y 1 por semanal), y clasificar: hasta 50
-  poco saludable, 51 a 79 necesita cambios, 80 o más saludable. Las filas que cuentan para el
+  poco saludable, 51 a 79 necesita cambios, 80 o más saludable. Un puntaje con decimales MUST
+  redondearse hacia arriba al entero antes de clasificarlo (50,5 cuenta como 51 y 79,5 como 80). Las filas que cuentan para el
   IAS MUST calificarse como adecuado o no adecuado; los subgrupos MUST NOT calificarse.
 
 #### Alimentos, intervención y publicación
@@ -571,28 +606,36 @@ y que no llega al paciente sin aprobación.
   exámenes clínicos y ejercicios físicos.
 - **FR-032**: El sistema MUST tratar el alimento crudo y el cocido como registros nutricionales
   distintos (RN-04).
-- **FR-054**: El sistema MUST ofrecer una base común de alimentos tomada de las Tablas Peruanas
-  de Composición de Alimentos, cargada por el equipo y de solo lectura para las
+- **FR-054**: El sistema MUST ofrecer una base común de alimentos tomada de la Tabla Peruana de
+  Alimentos 2025 del MINSA (uso libre), cargada por el equipo y de solo lectura para las
   nutricionistas. Cada nutricionista MUST poder agregar alimentos propios, visibles solo en su
-  espacio. Un valor nutricional ausente MUST mostrarse como no disponible y MUST NOT tratarse
+  espacio, con su factor de corrección y su porcentaje de rendimiento. Si un alimento de la base
+  común no tiene factor de corrección, la nutricionista MUST poder registrar el suyo, que vale
+  solo en su espacio y no cambia la base común. Un valor nutricional ausente MUST mostrarse como no disponible y MUST NOT tratarse
   como cero.
 - **FR-033**: Modificar una receta o plantilla MUST NOT alterar dietas ya asignadas (RN-11).
 - **FR-034**: El diagnóstico PES MUST ofrecer un borrador automático editable, con objetivo y
   metas, que la nutricionista confirma. La IA MUST NOT emitir diagnósticos.
 - **FR-035**: Los requerimientos nutricionales e hídricos MUST ubicarse en Intervención y
   permitir calcular macronutrientes también en gramos por kg de peso adecuado.
-- **FR-036**: El plan de alimentación MUST permitir agregar alimentos y recetas.
+- **FR-036**: El plan de alimentación MUST permitir agregar alimentos y recetas. Cada alimento
+  MUST mostrar su peso neto, su peso en crudo, su peso en cocido y su medida casera (taza y sus
+  fracciones, cucharada, cucharita); la nutricionista MUST poder agregar medidas caseras
+  propias. Los nutrientes se calculan siempre sobre el peso neto.
 - **FR-037**: El sistema MUST evaluar la adecuación de energía y cada macronutriente con rango
-  objetivo de 90 % a 110 % y semáforo verde, amarillo y rojo (RF-10.5). Por defecto, verde es
-  de 90 % a 110 % inclusive; amarillo, de 80 % a menos de 90 % y de más de 110 % a 120 %; rojo,
-  menos de 80 % o más de 120 %. Cada nutricionista MUST poder cambiar en su espacio los límites
-  entre amarillo y rojo, el inferior por debajo de 90 % y el superior por encima de 110 %; el
-  rango verde MUST NOT cambiar. Un plan publicado MUST conservar los límites con los que se
+  objetivo de 90 % a 110 % y un semáforo de cinco colores (RF-10.5). Por defecto: gris, menos
+  de 80 %; amarillo, de 80 % a menos de 90 %; verde, de 90 % a 110 % inclusive; rojo suave, de
+  más de 110 % a 120 %; rojo intenso, más de 120 %. Cada nutricionista MUST poder cambiar en su
+  espacio el límite inferior (entre gris y amarillo, por debajo de 90 %) y el superior (entre
+  rojo suave y rojo intenso, por encima de 110 %); el rango verde MUST NOT cambiar. Un plan publicado MUST conservar los límites con los que se
   publicó.
 - **FR-038**: Solo los planes publicados por la nutricionista MUST ser visibles para el paciente.
 - **FR-039**: El sistema MUST exportar la dieta a PDF en formato A4.
-- **FR-040**: La lista de compras MUST convertir cantidades de cocido a crudo con el factor de
-  rendimiento y descontar partes no comestibles con el factor de corrección (RF-11).
+- **FR-040**: La lista de compras MUST expresar cada alimento en peso bruto (como se compra,
+  con cáscara y partes que no se comen). Para eso MUST pasar de cocido a crudo con el factor de
+  corrección (peso cocido = peso crudo × factor) y de peso neto a peso bruto con el porcentaje
+  de rendimiento (peso neto = peso bruto × rendimiento; por ejemplo, arroz 100 % y mandarina
+  95 %) (RF-11). Los valores salen de la tabla de dosificación que entrega la clienta.
 
 #### App del paciente, seguimiento y complementos
 
@@ -609,7 +652,11 @@ y que no llega al paciente sin aprobación.
 - **FR-046**: La nutricionista MUST poder editar su perfil (nombres, especialidad, contacto y
   logo).
 - **FR-047**: El sistema MUST permitir dietas automáticas por gramaje y por equivalentes
-  (porciones intercambiables de un grupo de alimentos).
+  (porciones intercambiables de un grupo de alimentos), y un plan rápido: la IA reparte las
+  calorías por tiempo de comida en porcentajes (por ejemplo 20 % desayuno, 50 % almuerzo y
+  30 % cena), propone recetas de la base con calorías cercanas a cada tiempo y respeta las
+  alergias, rechazos y preferencias de la consulta; la nutricionista ajusta cantidades o cambia
+  recetas por otras de calorías parecidas (FR-048).
 - **FR-048**: La IA MUST usar solo la base del sistema, MUST NOT inventar alimentos, cantidades
   ni valores, y sus propuestas MUST requerir aprobación de la nutricionista antes de publicarse
   (RN-09, RF-10.9, RF-13).
@@ -745,13 +792,12 @@ No son requisitos hasta que la clienta los aclare. Bloquean la parte indicada.
 | N.º | Pendiente | Afecta |
 |---|---|---|
 | P-01 | Datos y cálculos propios de los grupos distintos del adulto (versiones posteriores) y grupo para 4 años 10 a 11 meses. La clienta marcó los grupos etarios como importantes | FR-052 |
-| P-02 | Tabla de grupos y puntajes del IAS, que la clienta reenviará con la nueva estructura, y categoría de los puntajes 50,5 y 79,5 | FR-029, FR-030 |
-| P-03 | Fórmulas, fuentes y puntos de corte de las mediciones básicas, factores de actividad por sexo (la clienta usa los de la OMS) y METs. La clienta revisará y enviará las fórmulas. Composición corporal y requerimientos quedan para después | FR-021, FR-023, FR-024, FR-026, FR-035 |
-| P-04 | Validación de la nutricionista de los límites por defecto del semáforo | FR-037 |
-| P-05 | Campos de bioimpedancia, signos físicos y pruebas físicas (quedan solo con estructura); la clienta reenviará el detalle de antecedentes dietéticos | Módulo 2, FR-057 |
-| P-06 | Contenido de plan rápido, cambio de hábitos, educación nutricional, prescripción de actividad física, cuestionario de seguimiento, cumplimiento de actividad, seguimiento de educación y coaching | Módulos 4 y 5 |
-| P-07 | Valores de referencia de los 16 exámenes aprobados, en la base que entregará la clienta | FR-019, FR-055 |
-| P-08 | La clienta ofreció entregar la base de alimentos (menciona la Tabla Peruana más reciente, de 2025). Falta confirmar la edición, el permiso de uso y de dónde salen los factores de rendimiento y corrección. El equipo debe enviarle la lista de bases de datos que necesita | FR-040, FR-054 |
+| P-02 | Tabla de grupos y puntajes del IAS, que la clienta enviará con la nueva estructura (el redondeo ya está resuelto) | FR-029, FR-030 |
+| P-03 | Fórmulas, fuentes y puntos de corte de las mediciones básicas, factores de actividad por sexo (OMS) y METs. La clienta enviará las tablas por edad y sexo, y los METs en PDF para pasarlos a formato editable | FR-021, FR-023, FR-024, FR-026, FR-035 |
+| P-05 | Campos de bioimpedancia, signos físicos y pruebas físicas (quedan solo con estructura; en bioimpedancia ya se sabe que kg y % se calculan entre sí). La clienta reenviará los campos y el detalle de antecedentes dietéticos | Módulo 2, FR-057 |
+| P-06 | Estructura de cambio de hábitos, educación nutricional, prescripción de actividad física (con cálculos), cuestionario de seguimiento, cumplimiento de actividad, seguimiento de educación y coaching, que la clienta enviará. El plan rápido ya está descrito en FR-047 | Módulos 4 y 5 |
+| P-07 | Unidades y valores de referencia de los exámenes estándar; escala de forma de las heces; confirmar que la última medición de las curvas es a los 180 minutos (la transcripción dice 190) | FR-019, FR-055 |
+| P-08 | Envío de la Tabla Peruana de Alimentos 2025 en Excel y de la tabla de dosificación (porcentaje de rendimiento y factor de corrección). Edición y permiso de uso ya confirmados | FR-036, FR-040, FR-054 |
 | P-09 | Reglas del borrador PES | FR-034 |
 | P-10 | Documento de identidad de pacientes sin DNI | FR-006 |
 | P-11 | Contenido de reportes y notificaciones | Historias 9 y 10 |
@@ -762,4 +808,3 @@ No son requisitos hasta que la clienta los aclare. Bloquean la parte indicada.
 | P-16 | Lista de enfermedades comunes para las sugerencias | FR-017 |
 | P-17 | Escala de clasificación del porcentaje de grasa por sexo (y edad, si aplica) | FR-023 |
 | P-18 | Confirmar con la clienta que el plan de alimentación funciona sin cálculo automático de requerimientos, para que la app tenga una dieta que mostrar | FR-049, historias 5 y 6 |
-| P-19 | Copiar al repositorio los nombres de los 16 exámenes estándar aprobados (en el documento de cambios aparecen solo como imagen) | FR-019, FR-055 |

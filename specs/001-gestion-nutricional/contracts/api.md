@@ -104,6 +104,8 @@ y fecha de la última consulta.
 |---|---|
 | `GET alimentos/?q=&estado=&origen=` | Base común y propios; búsqueda sin acentos |
 | `POST alimentos/`, `PATCH, DELETE alimentos/{id}/` | Solo propios; sobre la base común responde 403 |
+| `PUT, DELETE alimentos/{id}/factor-propio/` | Factor de corrección propio para un alimento de la base común (FR-054) |
+| `GET, POST medidas-caseras/` y `PATCH, DELETE medidas-caseras/{id}/` | Medidas caseras comunes y propias, con sus equivalencias en gramos por alimento (FR-036) |
 | `GET, POST recetas/` y `GET, PATCH, DELETE recetas/{id}/` | Recetas con nutrientes calculados |
 
 ### Plan de alimentación (historia 5)
@@ -111,12 +113,12 @@ y fecha de la última consulta.
 | Método y ruta | Uso |
 |---|---|
 | `GET, POST consultas/{id}/planes/` | Planes de la consulta |
-| `GET planes/{id}/` | Plan con totales y adecuación (si hay requerimiento) |
+| `GET planes/{id}/` | Plan con totales, adecuación (si hay requerimiento) y, por ítem, peso neto, crudo, cocido y medida casera |
 | `POST, PATCH, DELETE planes/{id}/comidas/` e `.../items/` | Solo en borrador; en publicado responde 409 |
 | `POST planes/{id}/publicar/` | Congela plan, requerimiento y límites |
 | `POST planes/{id}/nueva-version/` | Copia un plan publicado como borrador |
 | `GET planes/{id}/impresion/` | Datos para la vista de impresión A4 |
-| `GET, PATCH configuracion/semaforo/` | Límites de amarillo y rojo |
+| `GET, PATCH configuracion/semaforo/` | Límite inferior (gris/amarillo) y superior (rojo suave/rojo intenso) |
 
 ### App del paciente o tutor (historia 6)
 
@@ -126,7 +128,7 @@ y fecha de la última consulta.
 | `GET app/pacientes/{id}/inicio/` | Nutricionista, próxima cita y resumen del día |
 | `GET app/pacientes/{id}/dieta/?fecha=` | Comidas del día del plan publicado; `204` si no hay plan |
 | `GET app/pacientes/{id}/preparaciones/{item}/` | Detalle de preparación |
-| `GET app/pacientes/{id}/lista-compras/?desde=&hasta=` | Cantidades en crudo; marca ítems sin factor |
+| `GET app/pacientes/{id}/lista-compras/?desde=&hasta=` | Cantidades en peso bruto; marca ítems sin factor |
 
 ### Archivos
 

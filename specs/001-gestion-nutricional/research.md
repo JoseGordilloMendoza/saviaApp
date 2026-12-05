@@ -90,18 +90,18 @@ porque pueden cambiar.
   datos faltantes devuelven "no disponible" con el dato que falta.
 - **Qué se implementa ya**: IMC, diferencia con peso usual, variación, amplitud,
   cintura/talla, cintura/cadera, edad y grupo etario, sumas de nutrientes, porcentaje de
-  energía por macronutriente, adecuación y semáforo (límites ya definidos), suma de horas de
+  energía por macronutriente, adecuación y semáforo de cinco colores (límites ya definidos), peso crudo, cocido y medida casera cuando hay datos, suma de horas de
   actividad.
 - **Bloqueado hasta respuesta de la clienta**: clasificaciones y puntos de corte (P-03),
   porcentaje de grasa y su escala (P-17), peso ideal por método, factores de actividad por
-  sexo y METs (P-03), IAS (P-02), factores de rendimiento y corrección (P-08).
+  sexo y METs (P-03), IAS (P-02, el redondeo ya está definido), valores de rendimiento y corrección (P-08; las fórmulas ya están en FR-040).
 - **Razón**: constitución III (no suponer fórmulas).
 
 ## R-09. Base de alimentos
 
-- **Decisión**: un comando de administración importa un CSV con la tabla peruana de
-  composición de alimentos (la que entregue la clienta o el equipo, con su edición y permiso
-  anotados). Los valores ausentes quedan nulos y se muestran "no disponible" (FR-054). Mientras
+- **Decisión**: un comando de administración importa un CSV con la Tabla Peruana de Alimentos
+  2025 del MINSA (uso libre), a partir del Excel que entrega la clienta, junto con el porcentaje
+  de rendimiento y el factor de corrección de la tabla de dosificación. Los valores ausentes quedan nulos y se muestran "no disponible" (FR-054). Mientras
   no llegue la tabla, se usa un archivo pequeño de alimentos ficticios para desarrollo.
 - **Alternativas**: carga manual (lenta); usar una API externa (fuera del stack aprobado).
 
@@ -116,8 +116,8 @@ porque pueden cambiar.
 
 ## R-11. Lista de compras
 
-- **Decisión**: la API convierte cocido a crudo y aplica partes no comestibles con los factores
-  de cada alimento. Si un alimento no tiene factor, se muestra la cantidad del plan marcada como
+- **Decisión**: la API expresa la lista en peso bruto: pasa de cocido a crudo con el factor de
+  corrección y de peso neto a bruto con el porcentaje de rendimiento de cada alimento. Si un alimento no tiene factor, se muestra la cantidad del plan marcada como
   "sin factor de conversión", sin inventarlo.
 - **Razón**: FR-040 y constitución III.
 

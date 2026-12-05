@@ -53,8 +53,8 @@ Alimento (base común, sin nutricionista)
 | usuario | 1 a 1 con Usuario | Rol `nutricionista`; creada solo por el administrador (FR-051) |
 | nombres, especialidad, contacto | texto | Fijados al crearla en esta versión |
 | logo | archivo | Bucket privado |
-| limite_amarillo_inferior | decimal | Por defecto 80; menor que 90 (FR-037) |
-| limite_amarillo_superior | decimal | Por defecto 120; mayor que 110 |
+| limite_inferior | decimal | Entre gris y amarillo. Por defecto 80; menor que 90 (FR-037) |
+| limite_superior | decimal | Entre rojo suave y rojo intenso. Por defecto 120; mayor que 110 |
 
 ## Pacientes
 
@@ -160,14 +160,18 @@ Interacciones pendientes (P-15).
 ### Exámenes
 
 - **ExamenCatalogo [T][H]**: `nombre`, `unidad`, `referencia_min`, `referencia_max`,
-  `categoria` (`bioquímico`, `imagen`, `otro`), `visible`. Cada espacio nuevo recibe la lista
-  estándar de 16 exámenes (valores P-07).
+  `categoria` (`bioquímico`, `imagen`, `otro`), `tipo_resultado` (`numerico`, `curva`,
+  `cualitativo`), `visible`. Cada espacio nuevo recibe la lista estándar de FR-055: 17
+  bioquímicos (dos de ellos curvas) y 2 en "otro" (orina y heces). Unidades y referencias: P-07.
 - **ReferenciaExamenPaciente [T][H]**: `paciente`, `examen`, `referencia_min`,
   `referencia_max`. Prevalece sobre el catálogo (FR-055).
 - **ExamenPaciente [T]**: qué exámenes del catálogo se muestran para un paciente (FR-019).
-- **ResultadoExamen [T][H]**: `paciente`, `examen`, `consulta` opcional, `fecha`, `valor`,
+- **ResultadoExamen [T][H]**: `paciente`, `examen`, `consulta` opcional, `fecha`, `valor`
+  (exámenes `numerico`), `valores_curva` JSON con los minutos 0, 30, 60, 120 y 180 (exámenes
+  `curva`), `valor_texto` (exámenes `cualitativo`, como la forma de las heces),
   `referencia_min_usada`, `referencia_max_usada` (copiadas al registrar), `archivo` opcional
-  (PDF o foto). Estado calculado: bajo, normal o alto.
+  (PDF o foto). Estado calculado (bajo, normal o alto) solo para valores numéricos con
+  referencia; en las curvas, por cada minuto.
 
 ### EstiloVida [T][C][H]
 
@@ -243,9 +247,21 @@ pendientes (P-09); mientras tanto, se llena a mano.
 | grupo | texto | Grupo de la tabla |
 | energia_kcal, proteinas_g, carbohidratos_g, grasas_g, fibra_g | decimal por 100 g, nulos permitidos | Nulo = no disponible |
 | otros_nutrientes | JSON | Resto de columnas de la tabla |
-| factor_rendimiento, factor_correccion | decimal, nulos | Fuente pendiente (P-08) |
+| porcentaje_rendimiento | decimal, nulo | Mayor que 0 y hasta 100. Peso neto = peso bruto × rendimiento / 100 (FR-040); tabla de dosificación (P-08) |
+| factor_correccion | decimal, nulo | Mayor que 0. Peso cocido = peso crudo × factor (FR-040); tabla de dosificación (P-08) |
 | crudo_equivalente | Alimento, opcional | Enlace cocido → crudo para la lista de compras |
-| fuente | texto | Tabla, edición y fecha de carga |
+| fuente | texto | Tabla Peruana de Alimentos 2025 (MINSA), edición y fecha de carga |
+
+### FactorPropio [T][H]
+
+`nutricionista`, `alimento` (de la base común), `factor_correccion`. Lo usa solo esa
+nutricionista y prevalece sobre el de la base común, que no cambia (FR-054).
+
+### MedidaCasera y EquivalenciaMedida [T opcional][H]
+
+`MedidaCasera`: `nutricionista` (nulo = común: taza, ½ taza, ⅓ taza, ¼ taza, cucharada,
+cucharita), `nombre`. `EquivalenciaMedida`: `medida`, `alimento`, `estado` (`crudo` o
+`cocido`), `gramos`. La nutricionista agrega medidas y equivalencias propias (FR-036).
 
 ### Receta e IngredienteReceta [T][H]
 
@@ -271,8 +287,11 @@ Los nutrientes se calculan al vuelo; los planes guardan su propia copia.
 ### ComidaPlan e ItemPlan [T]
 
 `ComidaPlan`: `plan`, `dia` (1 a 7), `tiempo_comida`, `orden`. `ItemPlan`: `comida`, `tipo`
-(`alimento` o `receta`), referencia de origen, `nombre`, `cantidad_g`, `preparacion` y copia de
-los nutrientes (e ingredientes, si es receta) al agregarse (RN-11).
+(`alimento` o `receta`), referencia de origen, `nombre`, `cantidad_g` (peso neto, base de los
+nutrientes), `preparacion` y copia de los nutrientes (e ingredientes, si es receta) al
+agregarse (RN-11). Al mostrarse se calculan el peso crudo, el peso cocido (con el factor de
+corrección) y la medida casera (con la equivalencia); si falta el dato, se muestra "sin factor"
+o "sin medida" (FR-036).
 
 ## Reglas de validación transversales
 

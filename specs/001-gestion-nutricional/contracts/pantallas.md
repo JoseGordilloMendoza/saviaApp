@@ -32,10 +32,10 @@ Referencia visual: mockups de Figma revisados con la clienta. Estados de cada pa
 | 3.3 Frecuencia de consumo e IAS | Parcial (IAS) | FR-028 a FR-030 |
 | 4.1 Diagnóstico PES | Funcional (sin borrador automático) | FR-034 |
 | 4.2 Requerimientos | Funcional solo con ingreso manual; cálculo en estructura | FR-035, FR-049 |
-| 4.3 Plan de alimentación | Funcional | FR-036 a FR-039 |
+| 4.3 Plan de alimentación (peso neto, crudo, cocido y medida casera; semáforo de cinco colores) | Funcional | FR-036 a FR-039 |
 | 4.4 Plan rápido, 4.5 Cambio de hábitos, 4.6 Educación, 4.7 Actividad física | Estructura | P-06 |
 | Módulo 5 · Monitoreo | Estructura | Versión posterior |
-| Base de datos · Alimentos, Recetas | Funcional | FR-031, FR-054 |
+| Base de datos · Alimentos (con factores y medidas caseras), Recetas | Funcional | FR-031, FR-036, FR-054 |
 | Base de datos · Exámenes clínicos (catálogo) | Funcional | FR-055 |
 | Base de datos · Suplementos, Medicamentos, Ejercicios | Estructura | FR-031 |
 | Catálogos y Complementos | Estructura | Versión posterior |
