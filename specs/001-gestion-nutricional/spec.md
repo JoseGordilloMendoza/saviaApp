@@ -227,8 +227,9 @@ fijar requerimientos, armar un día de dieta y publicarlo.
 1. **Dado** una evaluación registrada de un adulto, **Cuando** abre el diagnóstico,
    **Entonces** recibe un borrador editable con objetivo y metas, que no queda confirmado hasta
    que ella lo apruebe.
-2. **Dado** los requerimientos, **Cuando** define un macronutriente en gramos por kg de peso
-   adecuado, **Entonces** se muestran los gramos y la energía resultantes.
+2. **Dado** requerimientos de energía y macronutrientes ingresados a mano, **Cuando** arma el
+   plan, **Entonces** se muestra la adecuación de cada nutriente. (El cálculo por gramos por kg
+   de peso queda solo como estructura en esta versión, FR-049.)
 3. **Dado** un plan en edición, **Cuando** agrega un alimento o una receta, **Entonces** los
    totales y la adecuación se actualizan.
 4. **Dado** los límites por defecto, **Cuando** la energía o un macronutriente está entre 80 %
@@ -617,8 +618,9 @@ y que no llega al paciente sin aprobación.
 
 - **FR-049**: La primera versión (entregable de unas dos semanas) MUST incluir el portal web y
   la app, con las historias 1 a 8 (P1 y P2). Por pedido de la clienta, la composición
-  corporal, la bioimpedancia, los signos físicos, las pruebas físicas y el cálculo de
-  requerimientos MUST quedar solo con su estructura (pantallas sin cálculos). El plan de
+  corporal, la bioimpedancia, los signos físicos, las pruebas físicas, el cálculo de
+  requerimientos y las bases de suplementos, medicamentos y ejercicios físicos (FR-031) MUST
+  quedar solo con su estructura (pantallas sin cálculos ni guardado). El plan de
   alimentación MUST permitir agregar alimentos y recetas, sumar sus nutrientes y publicarse
   para la app; la adecuación se muestra solo si la nutricionista ingresa los requerimientos a
   mano (propuesta por validar, P-18). Las historias 9 a 11, el módulo 5 de la consulta y los
@@ -760,3 +762,4 @@ No son requisitos hasta que la clienta los aclare. Bloquean la parte indicada.
 | P-16 | Lista de enfermedades comunes para las sugerencias | FR-017 |
 | P-17 | Escala de clasificación del porcentaje de grasa por sexo (y edad, si aplica) | FR-023 |
 | P-18 | Confirmar con la clienta que el plan de alimentación funciona sin cálculo automático de requerimientos, para que la app tenga una dieta que mostrar | FR-049, historias 5 y 6 |
+| P-19 | Copiar al repositorio los nombres de los 16 exámenes estándar aprobados (en el documento de cambios aparecen solo como imagen) | FR-019, FR-055 |
