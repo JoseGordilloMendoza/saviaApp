@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/bricolage-grotesque';
+@import './estilos/tokens.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--fuente-cuerpo);
+  --font-heading: var(--fuente-titulo);
+
+  /* Colores de la marca, disponibles como bg-bosque, text-tinta, etc. */
+  --color-bosque: var(--huerto-bosque);
+  --color-verde: var(--huerto-verde);
+  --color-salvia: var(--huerto-salvia);
+  --color-fondo: var(--huerto-fondo);
+  --color-tinta: var(--huerto-tinta);
+  --color-secundario: var(--huerto-texto-secundario);
+  --color-linea: var(--huerto-linea);
+  --color-aji: var(--huerto-aji);
+  --color-palta: var(--huerto-palta);
+  --color-crema: var(--huerto-crema);
+  --color-ok: var(--huerto-ok);
+  --color-aviso: var(--huerto-aviso);
+  --color-error: var(--huerto-error);
+  --color-info: var(--huerto-info);
+
+  /* Variables de shadcn/ui */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-tarjeta: var(--radio-tarjeta);
+  --radius-campo: var(--radio-campo);
+  --radius-pildora: var(--radio-pildora);
+}
+
+:root {
+  --background: var(--huerto-fondo);
+  --foreground: var(--huerto-tinta);
+  --card: #ffffff;
+  --card-foreground: var(--huerto-tinta);
+  --popover: #ffffff;
+  --popover-foreground: var(--huerto-tinta);
+  --primary: var(--huerto-verde);
+  --primary-foreground: #ffffff;
+  --secondary: var(--huerto-salvia);
+  --secondary-foreground: var(--huerto-bosque);
+  --muted: var(--huerto-salvia);
+  --muted-foreground: var(--huerto-texto-secundario);
+  --accent: var(--huerto-palta);
+  --accent-foreground: var(--huerto-bosque);
+  --destructive: var(--huerto-error);
+  --border: var(--huerto-linea);
+  --input: var(--huerto-linea);
+  --ring: var(--huerto-verde);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+}

@@ -1,1 +1,35 @@
 .claude/
+
+# Secretos y datos locales (constitución II: nada de claves en el repositorio)
+.env
+.env.local
+.env.demo
+.env.*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Web
+node_modules/
+dist/
+coverage/
+
+# Compilados
+build/
+
+# Flutter y Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Editor y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

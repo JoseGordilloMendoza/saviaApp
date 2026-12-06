@@ -1,0 +1,11 @@
+Django==5.2.20
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+django-simple-history==3.13.0
+drf-spectacular==0.30.0
+django-cors-headers==4.9.0
+psycopg[binary]==3.3.9
+dj-database-url==3.1.2
+environs==15.2.0
+nh3==0.3.8
+supabase==2.34.1

@@ -41,14 +41,14 @@ implementación de su historia y deben fallar primero.
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Crear las carpetas `backend/`, `web/` y `mobile/` en la raíz y ampliar `.gitignore` con `.env`, `.env.local`, `.env.demo`, `.venv/`, `node_modules/`, `dist/`, `build/` y `.dart_tool/`; crear `.gitattributes` con `* text=auto eol=lf` y `*.ps1 text eol=crlf`
-- [ ] T002 Crear el proyecto Django `config` en `backend/` con `backend/requirements.txt` (versiones fijadas): Django 5.2, djangorestframework, djangorestframework-simplejwt, django-simple-history, drf-spectacular, django-cors-headers, psycopg[binary] 3, dj-database-url, environs, nh3, supabase; y `backend/requirements-dev.txt`: pytest, pytest-django, factory_boy, ruff
-- [ ] T003 [P] Crear el proyecto Vite React TypeScript en `web/` con Tailwind CSS, shadcn/ui, React Router, @tanstack/react-query, react-hook-form, zod, @hookform/resolvers, recharts, @tiptap/react, @tiptap/starter-kit, openapi-typescript; y como desarrollo vitest, @testing-library/react, jsdom
-- [ ] T004 [P] Crear el proyecto Flutter `savia` en `mobile/` con flutter_riverpod, go_router, dio y flutter_secure_storage en `mobile/pubspec.yaml`
-- [ ] T005 [P] Configurar ruff en `backend/pyproject.toml`, ESLint y Prettier en `web/`, y lints en `mobile/analysis_options.yaml`
-- [ ] T006 [P] Crear `backend/.env.example` (`DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `EMAIL_*`) y `web/.env.example` (`VITE_API_URL`), con valores ficticios
-- [ ] T007 [P] Definir los tokens de la estética «Huerto» en `web/src/estilos/tokens.css` y la configuración de Tailwind: bosque `#12372A`, verde `#2F6B3F`, salvia `#DCE9DD`, fondo `#EEF3EE`, tinta `#14211A`, texto secundario `#5E6F64`, línea `#D5E0D6`, ají `#F2B230`, palta `#D9E8B4`, crema `#FFF8EA`, estados ok/aviso/error/info; fuentes Onest y Bricolage Grotesque; radios de tarjeta 26/26/26/8, campos 18/18/18/5 y píldora 999
-- [ ] T008 [P] Crear el tema de la app con los mismos colores y fuentes en `mobile/lib/tema.dart`
+- [X] T001 Crear las carpetas `backend/`, `web/` y `mobile/` en la raíz y ampliar `.gitignore` con `.env`, `.env.local`, `.env.demo`, `.venv/`, `node_modules/`, `dist/`, `build/` y `.dart_tool/`; crear `.gitattributes` con `* text=auto eol=lf` y `*.ps1 text eol=crlf`
+- [X] T002 Crear el proyecto Django `config` en `backend/` con `backend/requirements.txt` (versiones fijadas): Django 5.2, djangorestframework, djangorestframework-simplejwt, django-simple-history, drf-spectacular, django-cors-headers, psycopg[binary] 3, dj-database-url, environs, nh3, supabase; y `backend/requirements-dev.txt`: pytest, pytest-django, factory_boy, ruff
+- [X] T003 [P] Crear el proyecto Vite React TypeScript en `web/` con Tailwind CSS, shadcn/ui, React Router, @tanstack/react-query, react-hook-form, zod, @hookform/resolvers, recharts, @tiptap/react, @tiptap/starter-kit, openapi-typescript; y como desarrollo vitest, @testing-library/react, jsdom
+- [X] T004 [P] Crear el proyecto Flutter `savia` en `mobile/` con flutter_riverpod, go_router, dio y flutter_secure_storage en `mobile/pubspec.yaml`
+- [X] T005 [P] Configurar ruff en `backend/pyproject.toml`, ESLint y Prettier en `web/`, y lints en `mobile/analysis_options.yaml`
+- [X] T006 [P] Crear `backend/.env.example` (`DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, `EMAIL_*`) y `web/.env.example` (`VITE_API_URL`), con valores ficticios
+- [X] T007 [P] Definir los tokens de la estética «Huerto» en `web/src/estilos/tokens.css` y la configuración de Tailwind: bosque `#12372A`, verde `#2F6B3F`, salvia `#DCE9DD`, fondo `#EEF3EE`, tinta `#14211A`, texto secundario `#5E6F64`, línea `#D5E0D6`, ají `#F2B230`, palta `#D9E8B4`, crema `#FFF8EA`, estados ok/aviso/error/info; fuentes Onest y Bricolage Grotesque; radios de tarjeta 26/26/26/8, campos 18/18/18/5 y píldora 999
+- [X] T008 [P] Crear el tema de la app con los mismos colores y fuentes en `mobile/lib/tema.dart`
 
 ---
 

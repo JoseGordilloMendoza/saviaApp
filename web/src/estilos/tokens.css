@@ -1,0 +1,29 @@
+/* Tokens de la estética «Huerto» (tasks.md T007) */
+:root {
+  /* Paleta */
+  --huerto-bosque: #12372a;
+  --huerto-verde: #2f6b3f;
+  --huerto-salvia: #dce9dd;
+  --huerto-fondo: #eef3ee;
+  --huerto-tinta: #14211a;
+  --huerto-texto-secundario: #5e6f64;
+  --huerto-linea: #d5e0d6;
+  --huerto-aji: #f2b230;
+  --huerto-palta: #d9e8b4;
+  --huerto-crema: #fff8ea;
+
+  /* Estados (ok, aviso, error, info) */
+  --huerto-ok: #2f6b3f;
+  --huerto-aviso: #f2b230;
+  --huerto-error: #c0392b;
+  --huerto-info: #2f6fa8;
+
+  /* Radios: superior izquierdo, superior derecho, inferior derecho, inferior izquierdo */
+  --radio-tarjeta: 26px 26px 26px 8px;
+  --radio-campo: 18px 18px 18px 5px;
+  --radio-pildora: 999px;
+
+  /* Tipografía */
+  --fuente-cuerpo: 'Onest Variable', system-ui, sans-serif;
+  --fuente-titulo: 'Bricolage Grotesque Variable', 'Onest Variable', system-ui, sans-serif;
+}
