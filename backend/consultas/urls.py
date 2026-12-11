@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .vistas import clinicos, examenes
+from .vistas import clinicos, examenes, mediciones
 from .vistas.consulta import ConsultaDetalleVista, ConsultasDePacienteVista, TerminarConsultaVista
 from .vistas.resumen import ResumenVista
 
@@ -31,6 +31,7 @@ urlpatterns = [
         clinicos.SuplementoDetalleVista.as_view(),
     ),
     path("consultas/<uuid:consulta_id>/estilo-vida/", clinicos.EstiloVidaVista.as_view()),
+    path("consultas/<uuid:consulta_id>/mediciones/", mediciones.MedicionesVista.as_view()),
     # Exámenes
     path("examenes-catalogo/", examenes.ExamenesCatalogoVista.as_view(), name="examenes-catalogo"),
     path("examenes-catalogo/<uuid:pk>/", examenes.ExamenCatalogoDetalleVista.as_view()),

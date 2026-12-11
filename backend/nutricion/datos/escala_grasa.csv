@@ -1,0 +1,15 @@
+sexo,clasificacion,minimo,maximo
+femenino,Bajo,0,14
+femenino,Atleta,14,21
+femenino,Fitness,21,25
+femenino,Saludable,25,28
+femenino,Promedio,28,32
+femenino,Alto,32,38
+femenino,Muy alto,38,100
+masculino,Bajo,0,6
+masculino,Atleta,6,14
+masculino,Fitness,14,18
+masculino,Saludable,18,21
+masculino,Promedio,21,25
+masculino,Alto,25,30
+masculino,Muy alto,30,100

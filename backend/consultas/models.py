@@ -54,6 +54,7 @@ from .modelos import (  # noqa: E402, F401
     examenes,
     historia_clinica,
     medicamentos,
+    mediciones,
     notas,
     signos_vitales,
 )
