@@ -113,6 +113,11 @@ ENDPOINTS += [
         cuerpo={"version": 1, "nivel": "activo"},
     ),
     Endpoint(
+        "consultas/{consulta}/mediciones/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "talla_cm": 160},
+    ),
+    Endpoint(
         "examenes-catalogo/",
         ("GET", "POST"),
         cuerpo={"nombre": "Examen nuevo", "categoria": "otro", "tipo_resultado": "cualitativo"},
