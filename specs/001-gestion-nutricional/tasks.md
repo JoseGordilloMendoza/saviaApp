@@ -301,19 +301,19 @@ comparar totales y puntaje con un cálculo aprobado.
 
 ### Tests for User Story 7
 
-- [ ] T123 [P] [US7] Escribir pruebas del recordatorio de 24 horas: total en kcal, gramos y porcentaje por macronutriente, y "no disponible" si falta un valor, en `backend/tests/api/test_recordatorio.py`
+- [X] T123 [P] [US7] Escribir pruebas del recordatorio de 24 horas: total en kcal, gramos y porcentaje por macronutriente, y "no disponible" si falta un valor, en `backend/tests/api/test_recordatorio.py`
 
 ### Implementation for User Story 7
 
-- [ ] T124 [P] [US7] Crear `AntecedentesDieteticos` (`respuestas` JSON validado con `backend/consultas/esquemas/antecedentes_dieteticos_v1.json`: `si_no` y `comentario` para `dietas_previas`, `abandono_dieta`, `facilidad_peso`, `alergias`, `intolerancias`; `preferencias`; `patron` por tiempo de comida con `donde_come` y `quien_prepara`) con copia y endpoint, en `backend/consultas/modelos/antecedentes_dieteticos.py` y `backend/consultas/vistas/antecedentes_dieteticos.py`
-- [ ] T125 [P] [US7] Crear `Recordatorio24h` e `ItemRecordatorio` (`tiempo_comida`, alimento o receta, `cantidad_g`, copia de nutrientes) y los endpoints con totales y porcentajes, en `backend/consultas/modelos/recordatorio.py` y `backend/consultas/vistas/recordatorio.py`
-- [ ] T126 [P] [US7] Crear `FrecuenciaConsumo` (`respuestas` JSON, `version_estructura`) y su endpoint con IAS `pendiente_definicion`, en `backend/consultas/modelos/frecuencia.py` y `backend/consultas/vistas/frecuencia.py`
-- [ ] T127 [US7] ⛔ BLOQUEADA (P-02) Implementar el IAS (puntajes, punto de variedad, categorías con redondeo hacia arriba al entero, 50,5 → 51 y 79,5 → 80, y filas adecuado/no adecuado) con pruebas de límites, en `backend/nutricion/calculos/ias.py` y `backend/tests/calculos/test_ias.py`
-- [ ] T128 [US7] Registrar los endpoints de esta historia en `backend/tests/aislamiento/endpoints.py`
-- [ ] T129 [P] [US7] Crear la pantalla 3.1 Antecedentes dietéticos (sí/no con comentario que se abre al marcar "sí") en `web/src/modulos/consulta/AntecedentesDieteticos.tsx`
-- [ ] T130 [P] [US7] Crear la pantalla 3.2 Recordatorio de 24 horas con panel para agregar alimentos o recetas y gráfico circular (kcal totales, g y % por macronutriente, sector que se agranda al pasar el cursor) en `web/src/modulos/consulta/Recordatorio.tsx`
-- [ ] T131 [P] [US7] Crear la pantalla 3.3 Frecuencia de consumo con columnas Diario, Casi diario, Semanal, Mensual y Nunca; encabezados de grupo de solo texto, subgrupos sin calificación y fila del IAS resaltada; la estructura se lee de `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` para cambiarla sin tocar la pantalla, en `web/src/modulos/consulta/FrecuenciaConsumo.tsx`
-- [ ] T132 [US7] ⛔ BLOQUEADA (P-02) Reemplazar la estructura provisional de grupos por la tabla que reenviará la clienta en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts`
+- [X] T124 [P] [US7] Crear `AntecedentesDieteticos` (`respuestas` JSON validado con `backend/consultas/esquemas/antecedentes_dieteticos_v1.json`: `si_no` y `comentario` para `dietas_previas`, `abandono_dieta`, `facilidad_peso`, `alergias`, `intolerancias`; `preferencias`; `patron` por tiempo de comida con `donde_come` y `quien_prepara`) con copia y endpoint, en `backend/consultas/modelos/antecedentes_dieteticos.py` y `backend/consultas/vistas/antecedentes_dieteticos.py`
+- [X] T125 [P] [US7] Crear `Recordatorio24h` e `ItemRecordatorio` (`tiempo_comida`, alimento o receta, `cantidad_g`, copia de nutrientes) y los endpoints con totales y porcentajes, en `backend/consultas/modelos/recordatorio.py` y `backend/consultas/vistas/recordatorio.py`
+- [X] T126 [P] [US7] Crear `FrecuenciaConsumo` (`respuestas` JSON, `version_estructura`) y su endpoint con IAS `pendiente_definicion`, en `backend/consultas/modelos/frecuencia.py` y `backend/consultas/vistas/frecuencia.py`
+- [X] T127 [US7] ⛔ BLOQUEADA (P-02) Implementar el IAS (puntajes, punto de variedad, categorías con redondeo hacia arriba al entero, 50,5 → 51 y 79,5 → 80, y filas adecuado/no adecuado) con pruebas de límites, en `backend/nutricion/calculos/ias.py` y `backend/tests/calculos/test_ias.py` ✅ BASE PROVISIONAL (P-02: reglas del IAS en `backend/nutricion/datos/ias_reglas.json` con `definido:false`; responde `pendiente_definicion` hasta que la clienta las defina)
+- [X] T128 [US7] Registrar los endpoints de esta historia en `backend/tests/aislamiento/endpoints.py`
+- [X] T129 [P] [US7] Crear la pantalla 3.1 Antecedentes dietéticos (sí/no con comentario que se abre al marcar "sí") en `web/src/modulos/consulta/AntecedentesDieteticos.tsx`
+- [X] T130 [P] [US7] Crear la pantalla 3.2 Recordatorio de 24 horas con panel para agregar alimentos o recetas y gráfico circular (kcal totales, g y % por macronutriente, sector que se agranda al pasar el cursor) en `web/src/modulos/consulta/Recordatorio.tsx`
+- [X] T131 [P] [US7] Crear la pantalla 3.3 Frecuencia de consumo con columnas Diario, Casi diario, Semanal, Mensual y Nunca; encabezados de grupo de solo texto, subgrupos sin calificación y fila del IAS resaltada; la estructura se lee de `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` para cambiarla sin tocar la pantalla, en `web/src/modulos/consulta/FrecuenciaConsumo.tsx`
+- [X] T132 [US7] ⛔ BLOQUEADA (P-02) Reemplazar la estructura provisional de grupos por la tabla que reenviará la clienta en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` ✅ BASE PROVISIONAL (P-02: estructura en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts`, versión `provisional-1`)
 
 **Checkpoint**: User Stories 1 a 7 funcionan de forma independiente
 
