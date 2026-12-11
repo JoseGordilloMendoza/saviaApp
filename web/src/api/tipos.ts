@@ -170,6 +170,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/comidas/{comida_id}/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST comidas/{id}/items/`: agrega un alimento o una receta con su peso neto. */
+        post: operations["comidas_items_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comidas/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE comidas/{id}/` */
+        delete: operations["comidas_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE comidas/{id}/` */
+        patch: operations["comidas_partial_update"];
+        trace?: never;
+    };
     "/api/v1/condiciones/": {
         parameters: {
             query?: never;
@@ -182,6 +217,59 @@ export interface paths {
         put?: never;
         /** @description `GET, POST condiciones/`: lista común y propia para el autocompletado y «Agregar». */
         post: operations["condiciones_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/configuracion/semaforo/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH configuracion/semaforo/`: límites propios; el verde (90-110 %) no cambia. */
+        get: operations["configuracion_semaforo_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH configuracion/semaforo/`: límites propios; el verde (90-110 %) no cambia. */
+        patch: operations["configuracion_semaforo_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/diagnostico/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/diagnostico/` */
+        get: operations["consultas_diagnostico_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/diagnostico/` */
+        patch: operations["consultas_diagnostico_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/diagnostico/confirmar/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST consultas/{id}/diagnostico/confirmar/`: la nutricionista da por bueno el PES. */
+        post: operations["consultas_diagnostico_confirmar_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -294,6 +382,42 @@ export interface paths {
         head?: never;
         /** @description `GET, PATCH consultas/{id}/nota/` */
         patch: operations["consultas_nota_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/planes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST consultas/{id}/planes/`: el POST crea un borrador vacío. */
+        get: operations["consultas_planes_list"];
+        put?: never;
+        /** @description `GET, POST consultas/{id}/planes/`: el POST crea un borrador vacío. */
+        post: operations["consultas_planes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/requerimiento/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/requerimiento/`: valores ingresados a mano. */
+        get: operations["consultas_requerimiento_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/requerimiento/`: valores ingresados a mano. */
+        patch: operations["consultas_requerimiento_partial_update"];
         trace?: never;
     };
     "/api/v1/consultas/{consulta_id}/resumen/": {
@@ -471,6 +595,24 @@ export interface paths {
         head?: never;
         /** @description `PATCH examenes-catalogo/{id}/`. `visible=false` lo oculta sin borrar sus resultados. */
         patch: operations["examenes_catalogo_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/items/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE items/{id}/` */
+        delete: operations["items_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE items/{id}/` */
+        patch: operations["items_partial_update"];
         trace?: never;
     };
     "/api/v1/medidas-caseras/": {
@@ -720,6 +862,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/planes/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, DELETE planes/{id}/`: solo un borrador se puede eliminar. */
+        get: operations["planes_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description `GET, DELETE planes/{id}/`: solo un borrador se puede eliminar. */
+        delete: operations["planes_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/planes/{plan_id}/comidas/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST planes/{id}/comidas/` */
+        post: operations["planes_comidas_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/planes/{plan_id}/impresion/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET planes/{id}/impresion/`: datos del plan para la hoja A4 (FR-039). */
+        get: operations["planes_impresion_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/planes/{plan_id}/nueva-version/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST planes/{id}/nueva-version/`: copia el plan como borrador nuevo. */
+        post: operations["planes_nueva_version_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/planes/{plan_id}/publicar/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST planes/{id}/publicar/`: desde aquí el paciente lo ve en la app (FR-038). */
+        post: operations["planes_publicar_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/recetas/": {
         parameters: {
             query?: never;
@@ -824,17 +1052,42 @@ export interface components {
             /** Format: int64 */
             anio?: number | null;
         };
+        ComidaPlan: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly plan: string;
+            dia: number;
+            tiempo_comida: string;
+            /** Format: int64 */
+            orden?: number;
+            readonly items: components["schemas"]["ItemPlan"][];
+            version?: number;
+        };
         CondicionCatalogo: {
             /** Format: uuid */
             readonly id: string;
             nombre: string;
-            tipo: components["schemas"]["TipoEnum"];
+            tipo: components["schemas"]["CondicionCatalogoTipoEnum"];
             readonly propia: boolean;
         };
+        /**
+         * @description * `enfermedad` - Enfermedad
+         *     * `cirugía` - Cirugía
+         * @enum {string}
+         */
+        CondicionCatalogoTipoEnum: "enfermedad" | "cirugía";
         CondicionSalud: {
             condicion: string;
             /** Format: int64 */
             anio_diagnostico?: number | null;
+        };
+        ConfiguracionSemaforo: {
+            /** Format: double */
+            limite_inferior: number;
+            /** Format: double */
+            limite_superior: number;
+            version?: number;
         };
         ConfirmarRecuperacion: {
             uid: string;
@@ -886,6 +1139,20 @@ export interface components {
             accion: components["schemas"]["AccionEnum"];
             contrasena_temporal: string;
         };
+        DiagnosticoPES: {
+            /** Format: uuid */
+            readonly id: string;
+            problema?: string;
+            etiologia?: string;
+            signos_sintomas?: string;
+            objetivo?: string;
+            metas?: unknown;
+            readonly estado: components["schemas"]["EstadoDiagnosticoEnum"];
+            readonly borrador_automatico: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         Edad: {
             anios: number;
             meses: number;
@@ -903,11 +1170,24 @@ export interface components {
          */
         EstadoConsultaEnum: "abierta" | "terminada";
         /**
+         * @description * `borrador` - Borrador
+         *     * `confirmado` - Confirmado
+         * @enum {string}
+         */
+        EstadoDiagnosticoEnum: "borrador" | "confirmado";
+        /**
          * @description * `activo` - Activo
          *     * `archivado` - Archivado
          * @enum {string}
          */
         EstadoPacienteEnum: "activo" | "archivado";
+        /**
+         * @description * `borrador` - Borrador
+         *     * `publicado` - Publicado
+         *     * `reemplazado` - Reemplazado
+         * @enum {string}
+         */
+        EstadoPlanEnum: "borrador" | "publicado" | "reemplazado";
         EstiloVida: {
             /** Format: uuid */
             readonly id: string;
@@ -990,6 +1270,35 @@ export interface components {
             correo: string;
             contrasena: string;
         };
+        ItemPlan: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly comida: string;
+            tipo: components["schemas"]["ItemPlanTipoEnum"];
+            /** Format: uuid */
+            alimento?: string | null;
+            /** Format: uuid */
+            receta?: string | null;
+            readonly nombre: string;
+            /** Format: double */
+            cantidad_g?: number | null;
+            /** Format: double */
+            porciones?: number | null;
+            preparacion?: string;
+            readonly nutrientes: unknown;
+            readonly pesos: unknown;
+            readonly ingredientes: unknown;
+            /** Format: int64 */
+            orden?: number;
+            version?: number;
+        };
+        /**
+         * @description * `alimento` - Alimento
+         *     * `receta` - Receta
+         * @enum {string}
+         */
+        ItemPlanTipoEnum: "alimento" | "receta";
         Medicamento: {
             /** Format: uuid */
             readonly id: string;
@@ -1266,6 +1575,25 @@ export interface components {
             readonly origen?: string;
             version?: number;
         };
+        PatchedComidaPlan: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: uuid */
+            readonly plan?: string;
+            dia?: number;
+            tiempo_comida?: string;
+            /** Format: int64 */
+            orden?: number;
+            readonly items?: components["schemas"]["ItemPlan"][];
+            version?: number;
+        };
+        PatchedConfiguracionSemaforo: {
+            /** Format: double */
+            limite_inferior?: number;
+            /** Format: double */
+            limite_superior?: number;
+            version?: number;
+        };
         PatchedConsulta: {
             /** Format: uuid */
             readonly id?: string;
@@ -1286,6 +1614,20 @@ export interface components {
             readonly creado_en?: string;
             /** Format: date-time */
             readonly actualizado_en?: string;
+            version?: number;
+        };
+        PatchedDiagnosticoPES: {
+            /** Format: uuid */
+            readonly id?: string;
+            problema?: string;
+            etiologia?: string;
+            signos_sintomas?: string;
+            objetivo?: string;
+            metas?: unknown;
+            readonly estado?: components["schemas"]["EstadoDiagnosticoEnum"];
+            readonly borrador_automatico?: {
+                [key: string]: unknown;
+            };
             version?: number;
         };
         PatchedEstiloVida: {
@@ -1334,6 +1676,29 @@ export interface components {
             version?: number;
             /** Format: date-time */
             readonly actualizado_en?: string;
+        };
+        PatchedItemPlan: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: uuid */
+            readonly comida?: string;
+            tipo?: components["schemas"]["ItemPlanTipoEnum"];
+            /** Format: uuid */
+            alimento?: string | null;
+            /** Format: uuid */
+            receta?: string | null;
+            readonly nombre?: string;
+            /** Format: double */
+            cantidad_g?: number | null;
+            /** Format: double */
+            porciones?: number | null;
+            preparacion?: string;
+            readonly nutrientes?: unknown;
+            readonly pesos?: unknown;
+            readonly ingredientes?: unknown;
+            /** Format: int64 */
+            orden?: number;
+            version?: number;
         };
         PatchedMedicamento: {
             /** Format: uuid */
@@ -1445,6 +1810,26 @@ export interface components {
             };
             version?: number;
         };
+        PatchedRequerimiento: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: double */
+            energia_kcal?: number | null;
+            /** Format: double */
+            proteinas_g?: number | null;
+            /** Format: double */
+            carbohidratos_g?: number | null;
+            /** Format: double */
+            grasas_g?: number | null;
+            /** Format: double */
+            agua_ml?: number | null;
+            readonly origen?: string;
+            /** @description Macronutrientes en g/kg de peso actual (FR-035). Sin peso: `falta_peso`. */
+            readonly por_kg?: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         PatchedSignosVitales: {
             /** Format: uuid */
             readonly id?: string;
@@ -1467,6 +1852,41 @@ export interface components {
             frecuencia?: string;
             tiempo_uso?: string;
             version?: number;
+        };
+        Plan: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly consulta: string;
+            /** @default 1 */
+            readonly numero_version: number;
+            readonly estado: components["schemas"]["EstadoPlanEnum"];
+            /** Format: date-time */
+            readonly publicado_en: string | null;
+            readonly version: number;
+            readonly comidas: components["schemas"]["ComidaPlan"][];
+            readonly requerimiento: {
+                [key: string]: unknown;
+            };
+            readonly limites_semaforo: {
+                [key: string]: unknown;
+            };
+            /** @description Total de nutrientes y adecuación de cada día con comidas (FR-037). */
+            readonly por_dia: {
+                [key: string]: unknown;
+            };
+        };
+        PlanLista: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            readonly consulta: string;
+            /** @default 1 */
+            readonly numero_version: number;
+            readonly estado: components["schemas"]["EstadoPlanEnum"];
+            /** Format: date-time */
+            readonly publicado_en: string | null;
+            readonly version: number;
         };
         Receta: {
             /** Format: uuid */
@@ -1493,6 +1913,26 @@ export interface components {
         };
         Renovacion: {
             renovacion: string;
+        };
+        Requerimiento: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: double */
+            energia_kcal?: number | null;
+            /** Format: double */
+            proteinas_g?: number | null;
+            /** Format: double */
+            carbohidratos_g?: number | null;
+            /** Format: double */
+            grasas_g?: number | null;
+            /** Format: double */
+            agua_ml?: number | null;
+            readonly origen: string;
+            /** @description Macronutrientes en g/kg de peso actual (FR-035). Sin peso: `falta_peso`. */
+            readonly por_kg: {
+                [key: string]: unknown;
+            };
+            version?: number;
         };
         ResultadoExamen: {
             /** Format: uuid */
@@ -1554,12 +1994,6 @@ export interface components {
             tiempo_uso?: string;
             version?: number;
         };
-        /**
-         * @description * `enfermedad` - Enfermedad
-         *     * `cirugía` - Cirugía
-         * @enum {string}
-         */
-        TipoEnum: "enfermedad" | "cirugía";
         /**
          * @description * `numerico` - Numérico
          *     * `curva` - Curva
@@ -1914,6 +2348,80 @@ export interface operations {
             };
         };
     };
+    comidas_items_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                comida_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemPlan"];
+                "application/x-www-form-urlencoded": components["schemas"]["ItemPlan"];
+                "multipart/form-data": components["schemas"]["ItemPlan"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemPlan"];
+                };
+            };
+        };
+    };
+    comidas_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    comidas_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedComidaPlan"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedComidaPlan"];
+                "multipart/form-data": components["schemas"]["PatchedComidaPlan"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComidaPlan"];
+                };
+            };
+        };
+    };
     condiciones_list: {
         parameters: {
             query?: never;
@@ -1954,6 +2462,119 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CondicionCatalogo"];
+                };
+            };
+        };
+    };
+    configuracion_semaforo_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfiguracionSemaforo"];
+                };
+            };
+        };
+    };
+    configuracion_semaforo_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedConfiguracionSemaforo"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedConfiguracionSemaforo"];
+                "multipart/form-data": components["schemas"]["PatchedConfiguracionSemaforo"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfiguracionSemaforo"];
+                };
+            };
+        };
+    };
+    consultas_diagnostico_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiagnosticoPES"];
+                };
+            };
+        };
+    };
+    consultas_diagnostico_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDiagnosticoPES"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedDiagnosticoPES"];
+                "multipart/form-data": components["schemas"]["PatchedDiagnosticoPES"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiagnosticoPES"];
+                };
+            };
+        };
+    };
+    consultas_diagnostico_confirmar_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DiagnosticoPES"];
                 };
             };
         };
@@ -2243,6 +2864,102 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NotaConsulta"];
+                };
+            };
+        };
+    };
+    consultas_planes_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanLista"][];
+                };
+            };
+        };
+    };
+    consultas_planes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PlanLista"];
+                "application/x-www-form-urlencoded": components["schemas"]["PlanLista"];
+                "multipart/form-data": components["schemas"]["PlanLista"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanLista"];
+                };
+            };
+        };
+    };
+    consultas_requerimiento_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Requerimiento"];
+                };
+            };
+        };
+    };
+    consultas_requerimiento_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRequerimiento"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedRequerimiento"];
+                "multipart/form-data": components["schemas"]["PatchedRequerimiento"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Requerimiento"];
                 };
             };
         };
@@ -2642,6 +3359,53 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExamenCatalogo"];
+                };
+            };
+        };
+    };
+    items_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    items_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedItemPlan"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedItemPlan"];
+                "multipart/form-data": components["schemas"]["PatchedItemPlan"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemPlan"];
                 };
             };
         };
@@ -3213,6 +3977,139 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Paciente"];
+                };
+            };
+        };
+    };
+    planes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Plan"];
+                };
+            };
+        };
+    };
+    planes_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    planes_comidas_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComidaPlan"];
+                "application/x-www-form-urlencoded": components["schemas"]["ComidaPlan"];
+                "multipart/form-data": components["schemas"]["ComidaPlan"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComidaPlan"];
+                };
+            };
+        };
+    };
+    planes_impresion_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    planes_nueva_version_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Plan"];
+                };
+            };
+        };
+    };
+    planes_publicar_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                plan_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Plan"];
                 };
             };
         };

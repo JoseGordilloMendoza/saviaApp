@@ -1,0 +1,162 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { borrarTokens, guardarTokens } from '@/api/cliente'
+import { rutas } from '@/app/rutas'
+import { ProveedorSesion } from '@/app/sesion/ProveedorSesion'
+
+const usuario = {
+  id: 'u1',
+  correo: 'a@b.pe',
+  rol: 'nutricionista',
+  nutricionista: { id: 'n1', nombres: 'Ana' },
+}
+const consulta = {
+  id: 'c1',
+  paciente: 'p1',
+  numero: 1,
+  fecha: '2026-12-01',
+  inicio: new Date().toISOString(),
+  fin: null,
+  estado: 'abierta',
+  duracion_segundos: null,
+  grupo_etario: 'adulto',
+  grupo_etario_nombre: 'Adulto',
+  version: 1,
+}
+const item = {
+  id: 'i1',
+  tipo: 'alimento',
+  nombre: 'Arroz blanco',
+  cantidad_g: 150,
+  porciones: null,
+  nutrientes: { energia_kcal: 195 },
+  pesos: {
+    neto: { valor: 150, unidad: 'g' },
+    crudo: { valor: null, motivo: 'sin_factor' },
+    cocido: { valor: 150, unidad: 'g' },
+    medida_casera: { valor: null, motivo: 'sin_medida' },
+  },
+  ingredientes: [],
+  version: 1,
+}
+const plan = {
+  id: 'pl1',
+  consulta: 'c1',
+  numero_version: 1,
+  estado: 'borrador',
+  publicado_en: null,
+  version: 1,
+  comidas: [{ id: 'cm1', dia: 1, tiempo_comida: 'Desayuno', orden: 0, items: [item], version: 1 }],
+  requerimiento: { energia_kcal: 200 },
+  limites_semaforo: { inferior: 80, superior: 120 },
+  por_dia: [
+    {
+      dia: 1,
+      total: { energia_kcal: 195 },
+      adecuacion: {
+        energia_kcal: { valor: 97.5, unidad: '%', color: 'verde' },
+        proteinas_g: { valor: null, motivo: 'sin_requerimiento' },
+      },
+    },
+  ],
+}
+
+function simular(tabla: Record<string, unknown>) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (direccion: string, init?: RequestInit) => {
+      const url = new URL(direccion)
+      const clave = `${init?.method ?? 'GET'} ${url.pathname.replace('/api/v1/', '')}`
+      return clave in tabla
+        ? new Response(JSON.stringify(tabla[clave]))
+        : new Response('{}', { status: 404 })
+    }),
+  )
+}
+
+function montar(ruta: string) {
+  const enrutador = createMemoryRouter(rutas, { initialEntries: [ruta] })
+  render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <ProveedorSesion>
+        <RouterProvider router={enrutador} />
+      </ProveedorSesion>
+    </QueryClientProvider>,
+  )
+}
+
+beforeEach(() => {
+  localStorage.clear()
+  borrarTokens()
+  guardarTokens({ acceso: 'a', renovacion: 'r' })
+})
+afterEach(() => vi.unstubAllGlobals())
+
+describe('intervención', () => {
+  it('el plan muestra el semáforo con texto, «sin factor» y «sin medida» sin inventar números', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+      'GET consultas/c1/planes/': [{ id: 'pl1', numero_version: 1, estado: 'borrador' }],
+      'GET planes/pl1/': plan,
+      'GET configuracion/semaforo/': { limite_inferior: 80, limite_superior: 120, version: 1 },
+    })
+    montar('/consulta/c1/intervencion/plan-alimentacion')
+    expect(await screen.findByText('Arroz blanco')).toBeInTheDocument()
+    expect(screen.getByText(/Adecuado/)).toBeInTheDocument()
+    expect(screen.getByText('sin factor')).toBeInTheDocument()
+    expect(screen.getByText('sin medida')).toBeInTheDocument()
+    expect(screen.getAllByText('sin requerimiento').length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: 'Publicar para el paciente' })).toBeInTheDocument()
+  })
+
+  it('un plan publicado no se edita: solo ofrece crear una versión nueva', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+      'GET consultas/c1/planes/': [{ id: 'pl1', numero_version: 1, estado: 'publicado' }],
+      'GET planes/pl1/': { ...plan, estado: 'publicado' },
+      'GET configuracion/semaforo/': { limite_inferior: 80, limite_superior: 120, version: 1 },
+    })
+    montar('/consulta/c1/intervencion/plan-alimentacion')
+    await screen.findByText('Arroz blanco')
+    const u = userEvent.setup()
+    expect(screen.getByRole('button', { name: 'Crear versión nueva' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Quitar' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Publicar para el paciente' })).toBeNull()
+    await u.click(screen.getByRole('button', { name: 'Martes' }))
+    expect(screen.getByText(/no tiene comidas/)).toBeInTheDocument()
+  })
+
+  it('requerimientos: sin peso dice que falta el peso, no 0', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+      'GET consultas/c1/requerimiento/': {
+        id: 'r1',
+        energia_kcal: 2000,
+        proteinas_g: 80,
+        carbohidratos_g: null,
+        grasas_g: null,
+        agua_ml: null,
+        origen: 'manual',
+        por_kg: {
+          proteinas_g: { valor: null, motivo: 'falta_peso' },
+          carbohidratos_g: { valor: null, motivo: 'falta_peso' },
+          grasas_g: { valor: null, motivo: 'falta_peso' },
+        },
+        version: 1,
+      },
+    })
+    montar('/consulta/c1/intervencion/requerimientos')
+    expect((await screen.findAllByText('falta el peso')).length).toBe(3)
+  })
+})

@@ -14,6 +14,15 @@ import {
 import { MedicamentosPantalla } from './clinicos/Medicamentos'
 import { ResumenPantalla } from './clinicos/Resumen'
 import { SignosVitalesPantalla } from './clinicos/SignosVitales'
+import { DiagnosticoPantalla } from './intervencion/Diagnostico'
+import { PlanAlimentacionPantalla } from './intervencion/PlanAlimentacion'
+import { RequerimientosPantalla } from './intervencion/Requerimientos'
+import {
+  ActividadFisicaIntervencion,
+  CambioHabitos,
+  EducacionNutricional,
+  PlanRapido,
+} from './estructura/Modulo4'
 import { PantallaEnDesarrollo } from './PantallaEnDesarrollo'
 
 /**
@@ -32,6 +41,13 @@ export const PANTALLAS: Record<string, ComponentType> = {
   'fisica/bioimpedancia': Bioimpedancia,
   'fisica/signos-fisicos': SignosFisicos,
   'fisica/pruebas-fisicas': PruebasFisicas,
+  'intervencion/diagnostico': DiagnosticoPantalla,
+  'intervencion/requerimientos': RequerimientosPantalla,
+  'intervencion/plan-alimentacion': PlanAlimentacionPantalla,
+  'intervencion/plan-rapido': PlanRapido,
+  'intervencion/cambio-habitos': CambioHabitos,
+  'intervencion/educacion': EducacionNutricional,
+  'intervencion/actividad-fisica': ActividadFisicaIntervencion,
 }
 
 export function PantallaSubmodulo() {
