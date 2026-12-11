@@ -116,6 +116,185 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/condiciones/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST condiciones/`: lista común y propia para el autocompletado y «Agregar». */
+        get: operations["condiciones_list"];
+        put?: never;
+        /** @description `GET, POST condiciones/`: lista común y propia para el autocompletado y «Agregar». */
+        post: operations["condiciones_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/estilo-vida/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/estilo-vida/` */
+        get: operations["consultas_estilo_vida_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/estilo-vida/` */
+        patch: operations["consultas_estilo_vida_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/historia-clinica/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/historia-clinica/` */
+        get: operations["consultas_historia_clinica_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/historia-clinica/` */
+        patch: operations["consultas_historia_clinica_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/medicamentos/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST consultas/{id}/medicamentos/` */
+        get: operations["consultas_medicamentos_list"];
+        put?: never;
+        /** @description `GET, POST consultas/{id}/medicamentos/` */
+        post: operations["consultas_medicamentos_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/medicamentos/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE consultas/{id}/medicamentos/{item}/` */
+        delete: operations["consultas_medicamentos_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE consultas/{id}/medicamentos/{item}/` */
+        patch: operations["consultas_medicamentos_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/nota/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/nota/` */
+        get: operations["consultas_nota_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/nota/` */
+        patch: operations["consultas_nota_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/resumen/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET consultas/{id}/resumen/` */
+        get: operations["consultas_resumen_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/signos-vitales/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/signos-vitales/` */
+        get: operations["consultas_signos_vitales_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/signos-vitales/` */
+        patch: operations["consultas_signos_vitales_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/suplementos/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST consultas/{id}/suplementos/` */
+        get: operations["consultas_suplementos_list"];
+        put?: never;
+        /** @description `GET, POST consultas/{id}/suplementos/` */
+        post: operations["consultas_suplementos_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/suplementos/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE consultas/{id}/suplementos/{item}/` */
+        delete: operations["consultas_suplementos_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE consultas/{id}/suplementos/{item}/` */
+        patch: operations["consultas_suplementos_partial_update"];
+        trace?: never;
+    };
     "/api/v1/consultas/{id}/": {
         parameters: {
             query?: never;
@@ -187,6 +366,58 @@ export interface paths {
         patch: operations["etiquetas_partial_update"];
         trace?: never;
     };
+    "/api/v1/examenes-catalogo/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST examenes-catalogo/`. Lista corta del espacio: sin paginar. */
+        get: operations["examenes_catalogo_list"];
+        put?: never;
+        /** @description `GET, POST examenes-catalogo/`. Lista corta del espacio: sin paginar. */
+        post: operations["examenes_catalogo_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/examenes-catalogo/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `PATCH examenes-catalogo/{id}/`. `visible=false` lo oculta sin borrar sus resultados. */
+        patch: operations["examenes_catalogo_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/notas/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET notas/?paciente=&q=`: notas de las consultas del paciente (o de todo el espacio). */
+        get: operations["notas_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pacientes/": {
         parameters: {
             query?: never;
@@ -217,6 +448,77 @@ export interface paths {
         put?: never;
         /** @description `GET, POST pacientes/{id}/consultas/` */
         post: operations["pacientes_consultas_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{paciente_id}/examenes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PUT pacientes/{id}/examenes/`: exámenes elegidos para el paciente (FR-019). */
+        get: operations["pacientes_examenes_retrieve"];
+        /** @description `GET, PUT pacientes/{id}/examenes/`: exámenes elegidos para el paciente (FR-019). */
+        put: operations["pacientes_examenes_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{paciente_id}/examenes/{examen_id}/referencia/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description `PUT, DELETE pacientes/{id}/examenes/{examen}/referencia/` */
+        put: operations["pacientes_examenes_referencia_update"];
+        post?: never;
+        /** @description `PUT, DELETE pacientes/{id}/examenes/{examen}/referencia/` */
+        delete: operations["pacientes_examenes_referencia_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{paciente_id}/resultados/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST pacientes/{id}/resultados/` (`?examen=` para la serie de una gráfica). */
+        get: operations["pacientes_resultados_list"];
+        put?: never;
+        /** @description `GET, POST pacientes/{id}/resultados/` (`?examen=` para la serie de una gráfica). */
+        post: operations["pacientes_resultados_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{paciente_id}/resultados/{resultado_id}/archivo/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST pacientes/{id}/resultados/{r}/archivo/`: sube el PDF o la foto del examen. */
+        post: operations["pacientes_resultados_archivo_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -320,9 +622,39 @@ export interface components {
          * @enum {string}
          */
         AccionEnum: "creada" | "reiniciada";
+        AntecedenteFamiliar: {
+            condicion: string;
+            parentesco: components["schemas"]["ParentescoEnum"];
+        };
+        /** @enum {unknown} */
+        BlankEnum: "";
         CambiarContrasena: {
             contrasena_actual: string;
             contrasena_nueva: string;
+        };
+        /**
+         * @description * `bioquimico` - Bioquímico
+         *     * `imagen` - Imagen
+         *     * `otro` - Otro
+         * @enum {string}
+         */
+        CategoriaEnum: "bioquimico" | "imagen" | "otro";
+        Cirugia: {
+            nombre: string;
+            /** Format: int64 */
+            anio?: number | null;
+        };
+        CondicionCatalogo: {
+            /** Format: uuid */
+            readonly id: string;
+            nombre: string;
+            tipo: components["schemas"]["TipoEnum"];
+            readonly propia: boolean;
+        };
+        CondicionSalud: {
+            condicion: string;
+            /** Format: int64 */
+            anio_diagnostico?: number | null;
         };
         ConfirmarRecuperacion: {
             uid: string;
@@ -390,6 +722,18 @@ export interface components {
          * @enum {string}
          */
         EstadoPacienteEnum: "activo" | "archivado";
+        EstiloVida: {
+            /** Format: uuid */
+            readonly id: string;
+            respuestas?: unknown;
+            modo?: components["schemas"]["ModoEnum"];
+            nivel?: components["schemas"]["NivelEnum"] | components["schemas"]["BlankEnum"];
+            actividades?: unknown;
+            readonly calculo: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         Etiqueta: {
             /** Format: uuid */
             readonly id: string;
@@ -400,6 +744,25 @@ export interface components {
             /** Format: uuid */
             readonly id: string;
             readonly nombre: string;
+        };
+        ExamenCatalogo: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly clave: string;
+            nombre: string;
+            unidad?: string;
+            /** Format: double */
+            referencia_min?: number | null;
+            /** Format: double */
+            referencia_max?: number | null;
+            categoria?: components["schemas"]["CategoriaEnum"];
+            tipo_resultado?: components["schemas"]["TipoResultadoEnum"];
+            visible?: boolean;
+            readonly referencia_provisional: boolean;
+            version?: number;
+        };
+        ExamenesElegidosEntrada: {
+            examenes: string[];
         };
         /**
          * @description * `bebe_menor` - Bebé menor (0 a 11 meses)
@@ -413,10 +776,58 @@ export interface components {
          * @enum {string}
          */
         GrupoEtarioEnum: "bebe_menor" | "bebe_mayor" | "infante" | "nino" | "adolescente" | "adulto" | "adulto_mayor" | "gestante_lactante";
+        /** @description Las listas, si vienen en el PATCH, reemplazan a las guardadas; si no vienen, no se tocan. */
+        HistoriaClinica: {
+            /** Format: uuid */
+            readonly id: string;
+            motivo?: string;
+            antecedentes_personales?: string;
+            cirugias?: components["schemas"]["Cirugia"][];
+            antecedentes_familiares?: components["schemas"]["AntecedenteFamiliar"][];
+            condiciones?: components["schemas"]["CondicionSalud"][];
+            version?: number;
+            /** Format: date-time */
+            readonly actualizado_en: string;
+        };
         Ingreso: {
             /** Format: email */
             correo: string;
             contrasena: string;
+        };
+        Medicamento: {
+            /** Format: uuid */
+            readonly id: string;
+            nombre_generico: string;
+            marca?: string;
+            dosis?: string;
+            frecuencia?: string;
+            horario?: string;
+            tiempo_uso?: string;
+            version?: number;
+        };
+        /**
+         * @description * `estandar` - Estándar
+         *     * `especifico` - Específico
+         * @enum {string}
+         */
+        ModoEnum: "estandar" | "especifico";
+        /**
+         * @description * `sedentario` - Sedentario
+         *     * `muy_poco_activo` - Muy poco activo
+         *     * `poco_activo` - Poco activo
+         *     * `moderadamente_activo` - Moderadamente activo
+         *     * `activo` - Activo
+         *     * `muy_activo` - Muy activo
+         * @enum {string}
+         */
+        NivelEnum: "sedentario" | "muy_poco_activo" | "poco_activo" | "moderadamente_activo" | "activo" | "muy_activo";
+        NotaConsulta: {
+            /** Format: uuid */
+            readonly id: string;
+            contenido_html?: string;
+            version?: number;
+            /** Format: date-time */
+            readonly actualizado_en: string;
         };
         NotaPermanenteEntrada: {
             contenido_html: string;
@@ -539,6 +950,31 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["PacienteLista"][];
         };
+        PaginatedResultadoExamenList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["ResultadoExamen"][];
+        };
+        /**
+         * @description * `madre` - Madre
+         *     * `padre` - Padre
+         *     * `hermano/a` - Hermano/a
+         *     * `tío/a` - Tío/a
+         *     * `primo/a` - Primo/a
+         *     * `abuelo/a` - Abuelo/a
+         * @enum {string}
+         */
+        ParentescoEnum: "madre" | "padre" | "hermano/a" | "tío/a" | "primo/a" | "abuelo/a";
         PatchedConsulta: {
             /** Format: uuid */
             readonly id?: string;
@@ -561,11 +997,71 @@ export interface components {
             readonly actualizado_en?: string;
             version?: number;
         };
+        PatchedEstiloVida: {
+            /** Format: uuid */
+            readonly id?: string;
+            respuestas?: unknown;
+            modo?: components["schemas"]["ModoEnum"];
+            nivel?: components["schemas"]["NivelEnum"] | components["schemas"]["BlankEnum"];
+            actividades?: unknown;
+            readonly calculo?: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         PatchedEtiqueta: {
             /** Format: uuid */
             readonly id?: string;
             nombre?: string;
             version?: number;
+        };
+        PatchedExamenCatalogo: {
+            /** Format: uuid */
+            readonly id?: string;
+            readonly clave?: string;
+            nombre?: string;
+            unidad?: string;
+            /** Format: double */
+            referencia_min?: number | null;
+            /** Format: double */
+            referencia_max?: number | null;
+            categoria?: components["schemas"]["CategoriaEnum"];
+            tipo_resultado?: components["schemas"]["TipoResultadoEnum"];
+            visible?: boolean;
+            readonly referencia_provisional?: boolean;
+            version?: number;
+        };
+        /** @description Las listas, si vienen en el PATCH, reemplazan a las guardadas; si no vienen, no se tocan. */
+        PatchedHistoriaClinica: {
+            /** Format: uuid */
+            readonly id?: string;
+            motivo?: string;
+            antecedentes_personales?: string;
+            cirugias?: components["schemas"]["Cirugia"][];
+            antecedentes_familiares?: components["schemas"]["AntecedenteFamiliar"][];
+            condiciones?: components["schemas"]["CondicionSalud"][];
+            version?: number;
+            /** Format: date-time */
+            readonly actualizado_en?: string;
+        };
+        PatchedMedicamento: {
+            /** Format: uuid */
+            readonly id?: string;
+            nombre_generico?: string;
+            marca?: string;
+            dosis?: string;
+            frecuencia?: string;
+            horario?: string;
+            tiempo_uso?: string;
+            version?: number;
+        };
+        PatchedNotaConsulta: {
+            /** Format: uuid */
+            readonly id?: string;
+            contenido_html?: string;
+            version?: number;
+            /** Format: date-time */
+            readonly actualizado_en?: string;
         };
         /** @description Alta, expediente y edición. El alta exige consentimiento y, si es menor, tutor. */
         PatchedPaciente: {
@@ -609,12 +1105,64 @@ export interface components {
             readonly actualizado_en?: string;
             version?: number;
         };
+        PatchedSignosVitales: {
+            /** Format: uuid */
+            readonly id?: string;
+            presion_sistolica?: number | null;
+            presion_diastolica?: number | null;
+            /** Format: double */
+            glucosa_capilar?: number | null;
+            frecuencia_cardiaca?: number | null;
+            otros?: unknown;
+            version?: number;
+            /** Format: date-time */
+            readonly actualizado_en?: string;
+        };
+        PatchedSuplemento: {
+            /** Format: uuid */
+            readonly id?: string;
+            tipo?: string;
+            descripcion?: string;
+            cantidad?: string;
+            frecuencia?: string;
+            tiempo_uso?: string;
+            version?: number;
+        };
         Recuperar: {
             /** Format: email */
             correo: string;
         };
+        ReferenciaPacienteEntrada: {
+            /** Format: double */
+            referencia_min?: number | null;
+            /** Format: double */
+            referencia_max?: number | null;
+        };
         Renovacion: {
             renovacion: string;
+        };
+        ResultadoExamen: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            examen: string;
+            /** Format: uuid */
+            consulta?: string | null;
+            /** Format: date */
+            fecha: string;
+            /** Format: double */
+            valor?: number | null;
+            valores_curva?: unknown;
+            valor_texto?: string;
+            /** Format: double */
+            readonly referencia_min_usada: number;
+            /** Format: double */
+            readonly referencia_max_usada: number;
+            readonly estado: string | null;
+            readonly estados_curva: unknown;
+            readonly archivo_url: string;
+            /** Format: date-time */
+            readonly creado_en: string;
         };
         /**
          * @description * `administrador` - Administrador
@@ -630,6 +1178,42 @@ export interface components {
          * @enum {string}
          */
         SexoEnum: "femenino" | "masculino";
+        SignosVitales: {
+            /** Format: uuid */
+            readonly id: string;
+            presion_sistolica?: number | null;
+            presion_diastolica?: number | null;
+            /** Format: double */
+            glucosa_capilar?: number | null;
+            frecuencia_cardiaca?: number | null;
+            otros?: unknown;
+            version?: number;
+            /** Format: date-time */
+            readonly actualizado_en: string;
+        };
+        Suplemento: {
+            /** Format: uuid */
+            readonly id: string;
+            tipo: string;
+            descripcion?: string;
+            cantidad?: string;
+            frecuencia?: string;
+            tiempo_uso?: string;
+            version?: number;
+        };
+        /**
+         * @description * `enfermedad` - Enfermedad
+         *     * `cirugía` - Cirugía
+         * @enum {string}
+         */
+        TipoEnum: "enfermedad" | "cirugía";
+        /**
+         * @description * `numerico` - Numérico
+         *     * `curva` - Curva
+         *     * `cualitativo` - Cualitativo
+         * @enum {string}
+         */
+        TipoResultadoEnum: "numerico" | "curva" | "cualitativo";
         Tutor: {
             /** Format: uuid */
             readonly id: string;
@@ -828,6 +1412,459 @@ export interface operations {
             };
         };
     };
+    condiciones_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CondicionCatalogo"][];
+                };
+            };
+        };
+    };
+    condiciones_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CondicionCatalogo"];
+                "application/x-www-form-urlencoded": components["schemas"]["CondicionCatalogo"];
+                "multipart/form-data": components["schemas"]["CondicionCatalogo"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CondicionCatalogo"];
+                };
+            };
+        };
+    };
+    consultas_estilo_vida_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstiloVida"];
+                };
+            };
+        };
+    };
+    consultas_estilo_vida_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEstiloVida"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEstiloVida"];
+                "multipart/form-data": components["schemas"]["PatchedEstiloVida"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EstiloVida"];
+                };
+            };
+        };
+    };
+    consultas_historia_clinica_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoriaClinica"];
+                };
+            };
+        };
+    };
+    consultas_historia_clinica_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedHistoriaClinica"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedHistoriaClinica"];
+                "multipart/form-data": components["schemas"]["PatchedHistoriaClinica"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HistoriaClinica"];
+                };
+            };
+        };
+    };
+    consultas_medicamentos_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Medicamento"][];
+                };
+            };
+        };
+    };
+    consultas_medicamentos_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Medicamento"];
+                "application/x-www-form-urlencoded": components["schemas"]["Medicamento"];
+                "multipart/form-data": components["schemas"]["Medicamento"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Medicamento"];
+                };
+            };
+        };
+    };
+    consultas_medicamentos_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    consultas_medicamentos_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMedicamento"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMedicamento"];
+                "multipart/form-data": components["schemas"]["PatchedMedicamento"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Medicamento"];
+                };
+            };
+        };
+    };
+    consultas_nota_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotaConsulta"];
+                };
+            };
+        };
+    };
+    consultas_nota_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedNotaConsulta"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedNotaConsulta"];
+                "multipart/form-data": components["schemas"]["PatchedNotaConsulta"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotaConsulta"];
+                };
+            };
+        };
+    };
+    consultas_resumen_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    consultas_signos_vitales_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignosVitales"];
+                };
+            };
+        };
+    };
+    consultas_signos_vitales_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSignosVitales"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSignosVitales"];
+                "multipart/form-data": components["schemas"]["PatchedSignosVitales"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignosVitales"];
+                };
+            };
+        };
+    };
+    consultas_suplementos_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suplemento"][];
+                };
+            };
+        };
+    };
+    consultas_suplementos_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Suplemento"];
+                "application/x-www-form-urlencoded": components["schemas"]["Suplemento"];
+                "multipart/form-data": components["schemas"]["Suplemento"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suplemento"];
+                };
+            };
+        };
+    };
+    consultas_suplementos_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    consultas_suplementos_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSuplemento"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSuplemento"];
+                "multipart/form-data": components["schemas"]["PatchedSuplemento"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Suplemento"];
+                };
+            };
+        };
+    };
     consultas_retrieve: {
         parameters: {
             query?: never;
@@ -988,6 +2025,96 @@ export interface operations {
             };
         };
     };
+    examenes_catalogo_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamenCatalogo"][];
+                };
+            };
+        };
+    };
+    examenes_catalogo_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamenCatalogo"];
+                "application/x-www-form-urlencoded": components["schemas"]["ExamenCatalogo"];
+                "multipart/form-data": components["schemas"]["ExamenCatalogo"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamenCatalogo"];
+                };
+            };
+        };
+    };
+    examenes_catalogo_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedExamenCatalogo"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedExamenCatalogo"];
+                "multipart/form-data": components["schemas"]["PatchedExamenCatalogo"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamenCatalogo"];
+                };
+            };
+        };
+    };
+    notas_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotaConsulta"][];
+                };
+            };
+        };
+    };
     pacientes_list: {
         parameters: {
             query?: {
@@ -1086,6 +2213,192 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Consulta"];
+                };
+            };
+        };
+    };
+    pacientes_examenes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    pacientes_examenes_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamenesElegidosEntrada"];
+                "application/x-www-form-urlencoded": components["schemas"]["ExamenesElegidosEntrada"];
+                "multipart/form-data": components["schemas"]["ExamenesElegidosEntrada"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    pacientes_examenes_referencia_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                examen_id: string;
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReferenciaPacienteEntrada"];
+                "application/x-www-form-urlencoded": components["schemas"]["ReferenciaPacienteEntrada"];
+                "multipart/form-data": components["schemas"]["ReferenciaPacienteEntrada"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    pacientes_examenes_referencia_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                examen_id: string;
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    pacientes_resultados_list: {
+        parameters: {
+            query?: {
+                /** @description Id del examen */
+                examen?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+            };
+            header?: never;
+            path: {
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedResultadoExamenList"];
+                };
+            };
+        };
+    };
+    pacientes_resultados_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResultadoExamen"];
+                "application/x-www-form-urlencoded": components["schemas"]["ResultadoExamen"];
+                "multipart/form-data": components["schemas"]["ResultadoExamen"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultadoExamen"];
+                };
+            };
+        };
+    };
+    pacientes_resultados_archivo_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paciente_id: string;
+                resultado_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": Record<string, never>;
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
         };

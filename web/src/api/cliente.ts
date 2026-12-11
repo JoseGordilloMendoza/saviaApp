@@ -173,12 +173,19 @@ async function enviar(metodo: Metodo, ruta: string, opciones: Opciones, token: s
   const tope = setTimeout(() => control.abort(), ESPERA_MAXIMA_MS)
   try {
     const cabeceras: Record<string, string> = { Accept: 'application/json' }
-    if (opciones.cuerpo !== undefined) cabeceras['Content-Type'] = 'application/json'
+    // Un archivo (FormData) lo arma el navegador con su propio Content-Type y límite
+    const esArchivo = opciones.cuerpo instanceof FormData
+    if (opciones.cuerpo !== undefined && !esArchivo) cabeceras['Content-Type'] = 'application/json'
     if (token) cabeceras.Authorization = `Bearer ${token}`
     return await fetch(armarUrl(ruta, opciones.consulta), {
       method: metodo,
       headers: cabeceras,
-      body: opciones.cuerpo === undefined ? undefined : JSON.stringify(opciones.cuerpo),
+      body:
+        opciones.cuerpo === undefined
+          ? undefined
+          : esArchivo
+            ? (opciones.cuerpo as FormData)
+            : JSON.stringify(opciones.cuerpo),
       signal: control.signal,
     })
   } catch {

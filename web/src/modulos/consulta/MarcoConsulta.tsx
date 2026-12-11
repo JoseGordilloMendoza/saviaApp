@@ -3,6 +3,7 @@ import { NavLink, Outlet, useParams } from 'react-router'
 import { api } from '@/api/cliente'
 import { mensajeDe } from '@/componentes/errores'
 import { cn } from '@/lib/utils'
+import { HistorialConsultas } from './clinicos/HistorialConsultas'
 import { ColumnaDerecha } from './ColumnaDerecha'
 import { MenuLateral } from './MenuLateral'
 import { buscarModulo, MODULOS, primeraRuta } from './modulos'
@@ -63,6 +64,9 @@ export default function MarcoConsulta() {
             </span>
           </NavLink>
         ))}
+        <div className="ml-auto flex items-center">
+          <HistorialConsultas />
+        </div>
       </nav>
       <div className="flex min-h-0 flex-1">
         <MenuLateral modulo={modulo} />

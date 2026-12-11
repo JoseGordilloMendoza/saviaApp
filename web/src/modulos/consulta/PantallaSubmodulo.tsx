@@ -1,13 +1,26 @@
 import type { ComponentType } from 'react'
 import { Navigate, useParams } from 'react-router'
 import { buscarModulo, buscarSubmodulo, primeraRuta } from './modulos'
+import { EstiloVidaPantalla } from './clinicos/EstiloVida'
+import { ExamenesPantalla } from './clinicos/Examenes'
+import { HistoriaClinicaPantalla } from './clinicos/HistoriaClinica'
+import { MedicamentosPantalla } from './clinicos/Medicamentos'
+import { ResumenPantalla } from './clinicos/Resumen'
+import { SignosVitalesPantalla } from './clinicos/SignosVitales'
 import { PantallaEnDesarrollo } from './PantallaEnDesarrollo'
 
 /**
  * Pantallas ya construidas, por `modulo/submodulo`. Cada historia agrega las suyas aquí;
  * lo que no esté registrado se muestra como «En desarrollo».
  */
-export const PANTALLAS: Record<string, ComponentType> = {}
+export const PANTALLAS: Record<string, ComponentType> = {
+  'evaluacion/resumen': ResumenPantalla,
+  'evaluacion/signos-vitales': SignosVitalesPantalla,
+  'evaluacion/historia-clinica': HistoriaClinicaPantalla,
+  'evaluacion/medicamentos': MedicamentosPantalla,
+  'evaluacion/examenes': ExamenesPantalla,
+  'evaluacion/estilo-de-vida': EstiloVidaPantalla,
+}
 
 export function PantallaSubmodulo() {
   const { consultaId, modulo: rutaModulo, submodulo: rutaSubmodulo } = useParams()

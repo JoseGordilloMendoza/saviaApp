@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { mensajeDe } from '@/componentes/errores'
 import { guardarTodo } from '@/guardado/useGuardadoAutomatico'
 import { Cronometro } from './Cronometro'
+import { BuscadorNotas, NotaConsultaRica, NotaPermanente } from './NotaRica'
 import type { Consulta } from './tipos'
 
 /** Columna derecha de toda pantalla de consulta: cronómetro, terminar y notas (FR-013, FR-014). */
@@ -58,27 +59,9 @@ export function ColumnaDerecha({ consulta }: { consulta: Consulta }) {
         </p>
       )}
 
-      <NotaEnDesarrollo titulo="Nota permanente del paciente" />
-      <NotaEnDesarrollo titulo="Nota de esta consulta" />
+      <NotaPermanente pacienteId={consulta.paciente} />
+      <NotaConsultaRica consultaId={consulta.id} />
+      <BuscadorNotas pacienteId={consulta.paciente} />
     </aside>
-  )
-}
-
-/** Las notas se conectan en la historia 2; mientras tanto el área se ve pero no guarda. */
-function NotaEnDesarrollo({ titulo }: { titulo: string }) {
-  return (
-    <label className="flex flex-col gap-1.5 text-sm font-medium text-tinta">
-      <span className="flex items-center justify-between">
-        {titulo}
-        <span className="rounded-pildora bg-crema px-2 py-0.5 text-xs font-normal text-secundario">
-          En desarrollo
-        </span>
-      </span>
-      <textarea
-        disabled
-        rows={4}
-        className="resize-none rounded-campo border border-linea bg-salvia/50 p-2 text-sm font-normal"
-      />
-    </label>
   )
 }
