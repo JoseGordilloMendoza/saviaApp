@@ -199,5 +199,11 @@ ENDPOINTS += [
         cuerpo={"version": 1, "limite_inferior": 75},
         recurso_comun=True,
     ),
+    # App del paciente y del tutor (historia 6): se prueban en tests/api/test_app.py
+    Endpoint("app/pacientes/", ("GET",), alcance="app"),
+    Endpoint("app/pacientes/{paciente}/inicio/", ("GET",), alcance="app"),
+    Endpoint("app/pacientes/{paciente}/dieta/", ("GET",), alcance="app"),
+    Endpoint("app/pacientes/{paciente}/preparaciones/{item}/", ("GET",), alcance="app"),
+    Endpoint("app/pacientes/{paciente}/lista-compras/", ("GET",), alcance="app"),
 ]
 # Las rutas `app/` (alcance "app") se registran con la historia 6.

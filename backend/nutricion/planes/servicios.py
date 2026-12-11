@@ -6,7 +6,7 @@ from django.db import transaction
 from django.db.models import Max
 from django.utils import timezone
 
-from nutricion.alimentos.models import EquivalenciaMedida, FactorPropio
+from nutricion.alimentos.models import Alimento, EquivalenciaMedida, FactorPropio
 from nutricion.calculos import adecuacion as semaforo
 from nutricion.calculos import nutrientes as calc
 from nutricion.calculos import pesos
@@ -60,7 +60,7 @@ def requerimiento_actual(consulta) -> dict | None:
     return {k: None if v is None else float(v) for k, v in datos.items()}
 
 
-def _factores_propios(espacio) -> dict:
+def factores_propios(espacio) -> dict:
     return dict(
         FactorPropio.objects.filter(nutricionista=espacio).values_list(
             "alimento_id", "factor_correccion"
@@ -80,7 +80,7 @@ def armar_contenido(plan, *, tipo, alimento=None, receta=None, cantidad_g=None, 
             "nombre": alimento.nombre,
             "nutrientes": a_json(calc.por_cantidad(alimento, cantidad_g)),
             "pesos": pesos.pesos_de_item(
-                alimento, cantidad_g, _factores_propios(plan.nutricionista), equivalencias
+                alimento, cantidad_g, factores_propios(plan.nutricionista), equivalencias
             ),
             "ingredientes": [],
         }
@@ -177,3 +177,45 @@ def nueva_version(plan: PlanAlimentacion) -> PlanAlimentacion:
                 orden=item.orden,
             )
     return copia
+
+
+def _linea(alimento, neto_g, factores) -> dict:
+    """Una línea para la lista de compras: el cocido se agrupa bajo su crudo equivalente."""
+    base = alimento
+    if alimento.estado == "cocido" and alimento.crudo_equivalente_id:
+        base = alimento.crudo_equivalente
+    return {
+        "clave": str(base.pk),
+        "nombre": base.nombre,
+        "estado": alimento.estado,
+        "neto_g": neto_g,
+        "factor": pesos.factor_aplicable(alimento, factores),
+        "rendimiento": base.porcentaje_rendimiento,
+    }
+
+
+def lineas_de_compra(item: ItemPlan, repeticiones: int, factores) -> list[dict]:
+    """Líneas de compra de un ítem del plan repetido `repeticiones` veces en el rango."""
+    if item.tipo == TipoItem.ALIMENTO and item.alimento_id:
+        return [_linea(item.alimento, Decimal(item.cantidad_g) * repeticiones, factores)]
+    lineas = []
+    for ing in item.ingredientes:
+        alimento = (
+            Alimento.objects.filter(pk=ing.get("alimento")).first() if ing.get("alimento") else None
+        )
+        if alimento is None:  # receta anterior o alimento borrado: no se puede convertir
+            lineas.append(
+                {
+                    "clave": f"nombre:{ing['nombre']}",
+                    "nombre": ing["nombre"],
+                    "estado": "cocido",
+                    "neto_g": Decimal(str(ing["cantidad_g"])) * repeticiones,
+                    "factor": None,
+                    "rendimiento": None,
+                }
+            )
+        else:
+            lineas.append(
+                _linea(alimento, Decimal(str(ing["cantidad_g"])) * repeticiones, factores)
+            )
+    return lineas
