@@ -9,7 +9,11 @@ import ConfirmarRecuperacion from './sesion/ConfirmarRecuperacion'
 import Ingreso from './sesion/Ingreso'
 import Recuperar from './sesion/Recuperar'
 import { RutaProtegida } from './sesion/RutaProtegida'
+import AlimentosBase from '@/modulos/base-datos/Alimentos'
 import ExamenesBase from '@/modulos/base-datos/Examenes'
+import MarcoBaseDatos from '@/modulos/base-datos/MarcoBaseDatos'
+import MedidasCaseras from '@/modulos/base-datos/MedidasCaseras'
+import RecetasBase from '@/modulos/base-datos/Recetas'
 import MarcoConsulta from '@/modulos/consulta/MarcoConsulta'
 import Expediente from '@/modulos/pacientes/Expediente'
 import Listado from '@/modulos/pacientes/Listado'
@@ -51,7 +55,17 @@ export const rutas: RouteObject[] = [
               { path: 'pacientes/nuevo', element: <NuevoPaciente /> },
               { path: 'pacientes/:pacienteId', element: <Expediente /> },
               { path: 'agenda', element: <PaginaEnConstruccion titulo="Agenda" /> },
-              { path: 'base-de-datos', element: <Navigate to="/base-de-datos/examenes" replace /> },
+              {
+                path: 'base-de-datos',
+                element: <MarcoBaseDatos />,
+                children: [
+                  { index: true, element: <Navigate to="examenes" replace /> },
+                  { path: 'examenes', element: <ExamenesBase /> },
+                  { path: 'alimentos', element: <AlimentosBase /> },
+                  { path: 'recetas', element: <RecetasBase /> },
+                  { path: 'medidas-caseras', element: <MedidasCaseras /> },
+                ],
+              },
               { path: 'base-de-datos/examenes', element: <ExamenesBase /> },
               { path: 'configuracion', element: <PaginaEnConstruccion titulo="Configuración" /> },
               { path: 'cambiar-contrasena', element: <CambiarContrasena /> },

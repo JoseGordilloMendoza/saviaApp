@@ -4,6 +4,60 @@
  */
 
 export interface paths {
+    "/api/v1/alimentos/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET alimentos/?q=&estado=&origen=` y `POST alimentos/` (alimento propio). */
+        get: operations["alimentos_list"];
+        put?: never;
+        /** @description `GET alimentos/?q=&estado=&origen=` y `POST alimentos/` (alimento propio). */
+        post: operations["alimentos_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alimentos/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE alimentos/{id}/`: solo propios; sobre la base común responde 403. */
+        delete: operations["alimentos_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE alimentos/{id}/`: solo propios; sobre la base común responde 403. */
+        patch: operations["alimentos_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/alimentos/{id}/factor-propio/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** @description `PUT, DELETE alimentos/{id}/factor-propio/` (FR-054): solo para alimentos comunes. */
+        put: operations["alimentos_factor_propio_update"];
+        post?: never;
+        /** @description `PUT, DELETE alimentos/{id}/factor-propio/` (FR-054): solo para alimentos comunes. */
+        delete: operations["alimentos_factor_propio_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/cambiar-contrasena/": {
         parameters: {
             query?: never;
@@ -419,6 +473,42 @@ export interface paths {
         patch: operations["examenes_catalogo_partial_update"];
         trace?: never;
     };
+    "/api/v1/medidas-caseras/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST medidas-caseras/` */
+        get: operations["medidas_caseras_list"];
+        put?: never;
+        /** @description `GET, POST medidas-caseras/` */
+        post: operations["medidas_caseras_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/medidas-caseras/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE medidas-caseras/{id}/`: solo propias. */
+        delete: operations["medidas_caseras_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE medidas-caseras/{id}/`: solo propias. */
+        patch: operations["medidas_caseras_partial_update"];
+        trace?: never;
+    };
     "/api/v1/notas/": {
         parameters: {
             query?: never;
@@ -630,6 +720,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recetas/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST recetas/` */
+        get: operations["recetas_list"];
+        put?: never;
+        /** @description `GET, POST recetas/` */
+        post: operations["recetas_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recetas/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH, DELETE recetas/{id}/` */
+        get: operations["recetas_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description `GET, PATCH, DELETE recetas/{id}/` */
+        delete: operations["recetas_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH, DELETE recetas/{id}/` */
+        patch: operations["recetas_partial_update"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -640,6 +767,41 @@ export interface components {
          * @enum {string}
          */
         AccionEnum: "creada" | "reiniciada";
+        Alimento: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly codigo_fuente: string;
+            nombre: string;
+            estado: components["schemas"]["AlimentoEstadoEnum"];
+            grupo?: string;
+            /** Format: double */
+            energia_kcal?: number | null;
+            /** Format: double */
+            proteinas_g?: number | null;
+            /** Format: double */
+            carbohidratos_g?: number | null;
+            /** Format: double */
+            grasas_g?: number | null;
+            /** Format: double */
+            fibra_g?: number | null;
+            otros_nutrientes?: unknown;
+            /** Format: double */
+            porcentaje_rendimiento?: number | null;
+            /** Format: double */
+            factor_correccion?: number | null;
+            readonly factor_correccion_propio: number;
+            /** Format: uuid */
+            crudo_equivalente?: string | null;
+            readonly fuente: string;
+            readonly origen: string;
+            version?: number;
+        };
+        /**
+         * @description * `crudo` - Crudo
+         *     * `cocido` - Cocido
+         * @enum {string}
+         */
+        AlimentoEstadoEnum: "crudo" | "cocido";
         AntecedenteFamiliar: {
             condicion: string;
             parentesco: components["schemas"]["ParentescoEnum"];
@@ -728,6 +890,12 @@ export interface components {
             anios: number;
             meses: number;
         };
+        Equivalencia: {
+            /** Format: uuid */
+            alimento: string;
+            /** Format: double */
+            gramos: number;
+        };
         /**
          * @description * `abierta` - Abierta
          *     * `terminada` - Terminada
@@ -782,6 +950,10 @@ export interface components {
         ExamenesElegidosEntrada: {
             examenes: string[];
         };
+        FactorPropio: {
+            /** Format: double */
+            factor_correccion: number;
+        };
         /**
          * @description * `bebe_menor` - Bebé menor (0 a 11 meses)
          *     * `bebe_mayor` - Bebé mayor (1 año a 2 años 11 meses)
@@ -806,6 +978,12 @@ export interface components {
             version?: number;
             /** Format: date-time */
             readonly actualizado_en: string;
+        };
+        Ingrediente: {
+            /** Format: uuid */
+            alimento: string;
+            /** Format: double */
+            cantidad_g: number;
         };
         Ingreso: {
             /** Format: email */
@@ -849,6 +1027,14 @@ export interface components {
             readonly calculos: {
                 [key: string]: unknown;
             };
+            version?: number;
+        };
+        MedidaCasera: {
+            /** Format: uuid */
+            readonly id: string;
+            nombre: string;
+            equivalencias?: components["schemas"]["Equivalencia"][];
+            readonly origen: string;
             version?: number;
         };
         /**
@@ -966,6 +1152,21 @@ export interface components {
             readonly ultima_consulta: string | null;
             readonly estado: components["schemas"]["EstadoPacienteEnum"];
         };
+        PaginatedAlimentoList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Alimento"][];
+        };
         PaginatedConsultaList: {
             /** @example 123 */
             count: number;
@@ -996,6 +1197,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["PacienteLista"][];
         };
+        PaginatedRecetaList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Receta"][];
+        };
         PaginatedResultadoExamenList: {
             /** @example 123 */
             count: number;
@@ -1021,6 +1237,35 @@ export interface components {
          * @enum {string}
          */
         ParentescoEnum: "madre" | "padre" | "hermano/a" | "tío/a" | "primo/a" | "abuelo/a";
+        PatchedAlimento: {
+            /** Format: uuid */
+            readonly id?: string;
+            readonly codigo_fuente?: string;
+            nombre?: string;
+            estado?: components["schemas"]["AlimentoEstadoEnum"];
+            grupo?: string;
+            /** Format: double */
+            energia_kcal?: number | null;
+            /** Format: double */
+            proteinas_g?: number | null;
+            /** Format: double */
+            carbohidratos_g?: number | null;
+            /** Format: double */
+            grasas_g?: number | null;
+            /** Format: double */
+            fibra_g?: number | null;
+            otros_nutrientes?: unknown;
+            /** Format: double */
+            porcentaje_rendimiento?: number | null;
+            /** Format: double */
+            factor_correccion?: number | null;
+            readonly factor_correccion_propio?: number;
+            /** Format: uuid */
+            crudo_equivalente?: string | null;
+            readonly fuente?: string;
+            readonly origen?: string;
+            version?: number;
+        };
         PatchedConsulta: {
             /** Format: uuid */
             readonly id?: string;
@@ -1129,6 +1374,14 @@ export interface components {
             };
             version?: number;
         };
+        PatchedMedidaCasera: {
+            /** Format: uuid */
+            readonly id?: string;
+            nombre?: string;
+            equivalencias?: components["schemas"]["Equivalencia"][];
+            readonly origen?: string;
+            version?: number;
+        };
         PatchedNotaConsulta: {
             /** Format: uuid */
             readonly id?: string;
@@ -1179,6 +1432,19 @@ export interface components {
             readonly actualizado_en?: string;
             version?: number;
         };
+        PatchedReceta: {
+            /** Format: uuid */
+            readonly id?: string;
+            nombre?: string;
+            preparacion?: string;
+            /** Format: int64 */
+            porciones?: number;
+            ingredientes?: components["schemas"]["Ingrediente"][];
+            readonly nutrientes?: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         PatchedSignosVitales: {
             /** Format: uuid */
             readonly id?: string;
@@ -1200,6 +1466,19 @@ export interface components {
             cantidad?: string;
             frecuencia?: string;
             tiempo_uso?: string;
+            version?: number;
+        };
+        Receta: {
+            /** Format: uuid */
+            readonly id: string;
+            nombre: string;
+            preparacion?: string;
+            /** Format: int64 */
+            porciones?: number;
+            ingredientes?: components["schemas"]["Ingrediente"][];
+            readonly nutrientes: {
+                [key: string]: unknown;
+            };
             version?: number;
         };
         Recuperar: {
@@ -1314,6 +1593,155 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    alimentos_list: {
+        parameters: {
+            query?: {
+                /** @description crudo o cocido */
+                estado?: string;
+                /** @description comun o propio */
+                origen?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+                /** @description Texto a buscar, sin acentos ni mayúsculas */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedAlimentoList"];
+                };
+            };
+        };
+    };
+    alimentos_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Alimento"];
+                "application/x-www-form-urlencoded": components["schemas"]["Alimento"];
+                "multipart/form-data": components["schemas"]["Alimento"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alimento"];
+                };
+            };
+        };
+    };
+    alimentos_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    alimentos_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAlimento"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAlimento"];
+                "multipart/form-data": components["schemas"]["PatchedAlimento"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Alimento"];
+                };
+            };
+        };
+    };
+    alimentos_factor_propio_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FactorPropio"];
+                "application/x-www-form-urlencoded": components["schemas"]["FactorPropio"];
+                "multipart/form-data": components["schemas"]["FactorPropio"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FactorPropio"];
+                };
+            };
+        };
+    };
+    alimentos_factor_propio_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     auth_cambiar_contrasena_create: {
         parameters: {
             query?: never;
@@ -2218,6 +2646,97 @@ export interface operations {
             };
         };
     };
+    medidas_caseras_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedidaCasera"][];
+                };
+            };
+        };
+    };
+    medidas_caseras_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MedidaCasera"];
+                "application/x-www-form-urlencoded": components["schemas"]["MedidaCasera"];
+                "multipart/form-data": components["schemas"]["MedidaCasera"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedidaCasera"];
+                };
+            };
+        };
+    };
+    medidas_caseras_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    medidas_caseras_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMedidaCasera"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMedidaCasera"];
+                "multipart/form-data": components["schemas"]["PatchedMedidaCasera"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedidaCasera"];
+                };
+            };
+        };
+    };
     notas_list: {
         parameters: {
             query?: never;
@@ -2694,6 +3213,123 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Paciente"];
+                };
+            };
+        };
+    };
+    recetas_list: {
+        parameters: {
+            query?: {
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedRecetaList"];
+                };
+            };
+        };
+    };
+    recetas_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Receta"];
+                "application/x-www-form-urlencoded": components["schemas"]["Receta"];
+                "multipart/form-data": components["schemas"]["Receta"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receta"];
+                };
+            };
+        };
+    };
+    recetas_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receta"];
+                };
+            };
+        };
+    };
+    recetas_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    recetas_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedReceta"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedReceta"];
+                "multipart/form-data": components["schemas"]["PatchedReceta"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Receta"];
                 };
             };
         };
