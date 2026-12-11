@@ -327,12 +327,12 @@ comparar totales y puntaje con un cálculo aprobado.
 
 ### Tests for User Story 8
 
-- [ ] T133 [P] [US8] Escribir pruebas de citas: un cruce devuelve `cruces` sin bloquear; las citas pasadas se conservan; otra nutricionista no ve las citas, en `backend/tests/api/test_citas.py`
+- [X] T133 [P] [US8] Escribir pruebas de citas: un cruce devuelve `cruces` sin bloquear; las citas pasadas se conservan; otra nutricionista no ve las citas, en `backend/tests/api/test_citas.py`
 
 ### Implementation for User Story 8
 
-- [ ] T134 [US8] Crear `Cita` (`paciente`, `inicio`, `fin`, `nota`, con historial) y los endpoints `citas/` con filtros `desde`/`hasta`, y registrarlos en `backend/tests/aislamiento/endpoints.py`, en `backend/pacientes/citas.py`
-- [ ] T135 [US8] Crear la agenda por día y semana con nombre y edad en cada cita, navegación a fechas pasadas y aviso de cruce antes de guardar, en `web/src/modulos/agenda/Agenda.tsx`
+- [X] T134 [US8] Crear `Cita` (`paciente`, `inicio`, `fin`, `nota`, con historial) y los endpoints `citas/` con filtros `desde`/`hasta`, y registrarlos en `backend/tests/aislamiento/endpoints.py`, en `backend/pacientes/citas.py`
+- [X] T135 [US8] Crear la agenda por día y semana con nombre y edad en cada cita, navegación a fechas pasadas y aviso de cruce antes de guardar, en `web/src/modulos/agenda/Agenda.tsx`
 
 **Checkpoint**: All user stories should now be independently functional
 
