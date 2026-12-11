@@ -67,9 +67,11 @@ en la transcripción y las preguntas 9 a 18 no se trataron.
   rojo suave de más de 110 % a 120 % y rojo intenso por encima de 120 %. Reemplaza los límites
   de la sesión 2026-11-30.
 - Q: ¿Confirma la lista de exámenes estándar? → A: Sí, y agrega la curva de tolerancia a la
-  glucosa y la curva de respuesta de insulina (mediciones en ayunas y a los 30, 60, 120 y 180
-  minutos). El examen de orina y el de heces van en "Otros exámenes". La nutricionista puede
-  agregar cualquier examen con sus rangos.
+  glucosa y la curva de respuesta de insulina (mediciones en ayunas y a los 30, 60, 120 y 190
+  minutos; por confirmar si es 180). En "Otros exámenes" van el examen de heces y los exámenes de
+  imágenes; el de orina aparece en las dos listas y falta confirmar dónde va. La nutricionista
+  puede agregar cualquier examen con sus rangos. Prevalece lo que dijo la clienta sobre lo que
+  el equipo había supuesto.
 - Q: ¿Qué tabla de alimentos se usa y de dónde salen los factores? → A: La Tabla Peruana de
   Alimentos 2025 del MINSA, de uso libre; la clienta la envía en Excel. Los factores salen de la
   tabla de dosificación, que también envía. El porcentaje de rendimiento convierte el peso bruto
@@ -528,13 +530,16 @@ y que no llega al paciente sin aprobación.
   mostrar solo los exámenes elegidos para cada paciente y graficar su evolución: la gráfica de
   un examen se abre desde su ícono, y una opción muestra todas a la vez.
 - **FR-055**: Cada nutricionista MUST tener un catálogo de exámenes en su base de datos, que
-  parte de una lista estándar. Análisis bioquímicos (17): hemograma completo, glucosa en
-  ayunas, hemoglobina glicosilada HbA1c, insulina basal, perfil lipídico, perfil hepático,
-  creatinina, urea, ácido úrico, TSH y T4 libre, ferritina, vitamina D, vitamina B12, albúmina,
-  proteína C reactiva, curva de tolerancia a la glucosa y curva de respuesta de insulina (estas
-  dos con un valor en ayunas y a los 30, 60, 120 y 180 minutos). Otros exámenes (2): examen de
-  orina y examen de heces (componentes, parásitos y forma según la escala que entregará la
-  clienta). Fuentes: documento de cambios de maquetas, pantalla 1.4, y reunión del 2026-12-05.
+  parte de una lista estándar. Análisis estándar (18): hemograma completo, glucosa en ayunas,
+  hemoglobina glicosilada HbA1c, insulina basal, perfil lipídico, perfil hepático, creatinina,
+  urea, ácido úrico, TSH y T4 libre, ferritina, vitamina D, vitamina B12, albúmina, examen de
+  orina, proteína C reactiva, y dos curvas: tolerancia a la glucosa y respuesta de insulina
+  (un valor en ayunas y a los 30, 60, 120 y 190 minutos, según la clienta; ella pidió confirmar
+  si el último es a los 180, P-07). Otros exámenes: examen de heces (componentes, parásitos y
+  forma según la escala que entregará la clienta) y exámenes de imágenes. La clienta nombró el
+  examen de orina en las dos listas y falta confirmar dónde va (P-07); mientras tanto queda en
+  los análisis estándar. Fuentes: respuestas de la clienta en la reunión del 2026-12-05 y
+  documento de cambios de maquetas, pantalla 1.4.
   En el catálogo, la nutricionista MUST poder agregar cualquier examen (nombre, unidad y
   rango de referencia), ocultarlos y actualizar referencias para todos sus pacientes. Además
   MUST poder ajustar la referencia de un paciente sin afectar a los demás; la referencia del
@@ -796,7 +801,7 @@ No son requisitos hasta que la clienta los aclare. Bloquean la parte indicada.
 | P-03 | Fórmulas, fuentes y puntos de corte de las mediciones básicas, factores de actividad por sexo (OMS) y METs. La clienta enviará las tablas por edad y sexo, y los METs en PDF para pasarlos a formato editable | FR-021, FR-023, FR-024, FR-026, FR-035 |
 | P-05 | Campos de bioimpedancia, signos físicos y pruebas físicas (quedan solo con estructura; en bioimpedancia ya se sabe que kg y % se calculan entre sí). La clienta reenviará los campos y el detalle de antecedentes dietéticos | Módulo 2, FR-057 |
 | P-06 | Estructura de cambio de hábitos, educación nutricional, prescripción de actividad física (con cálculos), cuestionario de seguimiento, cumplimiento de actividad, seguimiento de educación y coaching, que la clienta enviará. El plan rápido ya está descrito en FR-047 | Módulos 4 y 5 |
-| P-07 | Unidades y valores de referencia de los exámenes estándar; escala de forma de las heces; confirmar que la última medición de las curvas es a los 180 minutos (la transcripción dice 190) | FR-019, FR-055 |
+| P-07 | Unidades y valores de referencia de los exámenes estándar; escala de forma de las heces; confirmar si la última medición de las curvas es a los 180 minutos (la clienta dijo 190); confirmar si el examen de orina va en los análisis estándar o en «Otros exámenes» | FR-019, FR-055 |
 | P-08 | Envío de la Tabla Peruana de Alimentos 2025 en Excel y de la tabla de dosificación (porcentaje de rendimiento y factor de corrección). Edición y permiso de uso ya confirmados | FR-036, FR-040, FR-054 |
 | P-09 | Reglas del borrador PES | FR-034 |
 | P-10 | Documento de identidad de pacientes sin DNI | FR-006 |

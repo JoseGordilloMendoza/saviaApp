@@ -161,13 +161,14 @@ Interacciones pendientes (P-15).
 
 - **ExamenCatalogo [T][H]**: `nombre`, `unidad`, `referencia_min`, `referencia_max`,
   `categoria` (`bioquímico`, `imagen`, `otro`), `tipo_resultado` (`numerico`, `curva`,
-  `cualitativo`), `visible`. Cada espacio nuevo recibe la lista estándar de FR-055: 17
-  bioquímicos (dos de ellos curvas) y 2 en "otro" (orina y heces). Unidades y referencias: P-07.
+  `cualitativo`), `visible`. Cada espacio nuevo recibe la lista estándar de FR-055: 18
+  análisis estándar (dos de ellos curvas; incluye orina, provisional) y en "otro" las heces y
+  los exámenes de imágenes (categoría `imagen`). Unidades y referencias: P-07.
 - **ReferenciaExamenPaciente [T][H]**: `paciente`, `examen`, `referencia_min`,
   `referencia_max`. Prevalece sobre el catálogo (FR-055).
 - **ExamenPaciente [T]**: qué exámenes del catálogo se muestran para un paciente (FR-019).
 - **ResultadoExamen [T][H]**: `paciente`, `examen`, `consulta` opcional, `fecha`, `valor`
-  (exámenes `numerico`), `valores_curva` JSON con los minutos 0, 30, 60, 120 y 180 (exámenes
+  (exámenes `numerico`), `valores_curva` JSON con los minutos 0, 30, 60, 120 y 190 (por confirmar 180, P-07) (exámenes
   `curva`), `valor_texto` (exámenes `cualitativo`, como la forma de las heces),
   `referencia_min_usada`, `referencia_max_usada` (copiadas al registrar), `archivo` opcional
   (PDF o foto). Estado calculado (bajo, normal o alto) solo para valores numéricos con
