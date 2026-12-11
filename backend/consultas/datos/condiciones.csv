@@ -1,0 +1,36 @@
+nombre,tipo
+Aparentemente sano/a,enfermedad
+Gastritis activa sin Helicobacter pylori,enfermedad
+Gastritis activa con Helicobacter pylori,enfermedad
+Diabetes mellitus tipo 1,enfermedad
+Diabetes mellitus tipo 2,enfermedad
+Prediabetes,enfermedad
+Hipertensión arterial,enfermedad
+Sobrepeso,enfermedad
+Obesidad,enfermedad
+Dislipidemia,enfermedad
+Hipercolesterolemia,enfermedad
+Hipertrigliceridemia,enfermedad
+Hipotiroidismo,enfermedad
+Hipertiroidismo,enfermedad
+Anemia,enfermedad
+Anemia ferropénica,enfermedad
+Enfermedad renal crónica,enfermedad
+Esteatosis hepática,enfermedad
+Síndrome de ovario poliquístico,enfermedad
+Síndrome de intestino irritable,enfermedad
+Enfermedad celíaca,enfermedad
+Reflujo gastroesofágico,enfermedad
+Estreñimiento crónico,enfermedad
+Asma,enfermedad
+Osteoporosis,enfermedad
+Gota,enfermedad
+Insuficiencia cardíaca,enfermedad
+Apendicectomía,cirugía
+Colecistectomía,cirugía
+Cesárea,cirugía
+Cirugía bariátrica,cirugía
+Amigdalectomía,cirugía
+Hernia inguinal,cirugía
+Histerectomía,cirugía
+Tiroidectomía,cirugía

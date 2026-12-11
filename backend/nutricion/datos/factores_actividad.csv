@@ -1,0 +1,7 @@
+nivel,nombre,descripcion,factor_femenino,factor_masculino
+sedentario,Sedentario,Menos de 2 horas de ejercicio por semana,1.2,1.2
+muy_poco_activo,Muy poco activo,Ejercicio ligero 1 o 2 veces por semana,1.3,1.3
+poco_activo,Poco activo,Ejercicio ligero a moderado 2 o 3 veces por semana,1.375,1.375
+moderadamente_activo,Moderadamente activo,Ejercicio moderado 3 a 5 veces por semana,1.55,1.55
+activo,Activo,Ejercicio intenso 5 o 6 veces por semana,1.725,1.725
+muy_activo,Muy activo,Ejercicio muy intenso a diario o trabajo físico exigente,1.9,1.9

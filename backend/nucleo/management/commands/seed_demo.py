@@ -13,6 +13,12 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
+from consultas import servicios
+from consultas.modelos.estilo_vida import EstiloVida
+from consultas.modelos.examenes import ExamenCatalogo, ResultadoExamen
+from consultas.modelos.historia_clinica import HistoriaClinica
+from consultas.modelos.medicamentos import Medicamento
+from consultas.modelos.signos_vitales import SignosVitales
 from cuentas.models import Nutricionista, Rol, Usuario
 from pacientes import consentimiento
 from pacientes.etiquetas import crear_predefinidas
@@ -157,6 +163,55 @@ class Command(BaseCommand):
                     tutor=True,
                 )
         self.stdout.write(f"Pacientes ficticios creados: {creados}")
+        self._sembrar_consultas()
+
+    def _sembrar_consultas(self):
+        """Dos consultas por paciente demo (la segunda copia los datos de la primera)."""
+        hoy = timezone.localdate()
+        creadas = 0
+        for paciente in Paciente.objects.filter(dni__startswith="9000", consultas__isnull=True):
+            nutri = paciente.nutricionista
+            primera = servicios.crear_consulta(
+                paciente=paciente, fecha=hoy - timedelta(days=30), inicio=None
+            )
+            SignosVitales.objects.create(
+                nutricionista=nutri,
+                consulta=primera,
+                presion_sistolica=122,
+                presion_diastolica=79,
+                glucosa_capilar=96,
+            )
+            historia = HistoriaClinica.objects.create(
+                nutricionista=nutri, consulta=primera, motivo="Control de peso (demo)"
+            )
+            historia.condiciones.create(nutricionista=nutri, condicion="Sobrepeso")
+            Medicamento.objects.create(
+                nutricionista=nutri, consulta=primera, nombre_generico="Vitamina C (demo)"
+            )
+            EstiloVida.objects.create(nutricionista=nutri, consulta=primera, nivel="poco_activo")
+            segunda = servicios.crear_consulta(paciente=paciente, fecha=hoy)
+            SignosVitales.objects.create(
+                nutricionista=nutri, consulta=segunda, presion_sistolica=118, presion_diastolica=76
+            )
+            glucosa = ExamenCatalogo.objects.filter(nutricionista=nutri, clave="glucosa_ayunas")
+            examen = glucosa.first()
+            if examen:
+                for fecha, valor in (
+                    (hoy - timedelta(days=60), 104),
+                    (hoy - timedelta(days=5), 92),
+                ):
+                    ResultadoExamen.objects.create(
+                        nutricionista=nutri,
+                        paciente=paciente,
+                        examen=examen,
+                        fecha=fecha,
+                        valor=valor,
+                        referencia_min_usada=examen.referencia_min,
+                        referencia_max_usada=examen.referencia_max,
+                    )
+                paciente.examenes.get_or_create(examen=examen, defaults={"nutricionista": nutri})
+            creadas += 2
+        self.stdout.write(f"Consultas ficticias creadas: {creadas}")
 
     def _paciente(
         self, nutri, nombres, apellidos, nacimiento, sexo, dni, telefono, etiquetas, tutor=False

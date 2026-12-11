@@ -1,0 +1,21 @@
+clave,nombre,unidad,referencia_min,referencia_max,categoria,tipo_resultado
+hemograma,Hemograma completo,,,,bioquimico,cualitativo
+glucosa_ayunas,Glucosa en ayunas,mg/dL,70,99,bioquimico,numerico
+hba1c,Hemoglobina glicosilada HbA1c,%,4.0,5.6,bioquimico,numerico
+insulina_basal,Insulina basal,µIU/mL,2,25,bioquimico,numerico
+perfil_lipidico,Perfil lipídico,,,,bioquimico,cualitativo
+perfil_hepatico,Perfil hepático,,,,bioquimico,cualitativo
+creatinina,Creatinina,mg/dL,0.6,1.3,bioquimico,numerico
+urea,Urea,mg/dL,15,45,bioquimico,numerico
+acido_urico,Ácido úrico,mg/dL,3.5,7.2,bioquimico,numerico
+tsh_t4_libre,TSH y T4 libre,,,,bioquimico,cualitativo
+ferritina,Ferritina,ng/mL,15,300,bioquimico,numerico
+vitamina_d,Vitamina D (25-OH),ng/mL,30,100,bioquimico,numerico
+vitamina_b12,Vitamina B12,pg/mL,200,900,bioquimico,numerico
+albumina,Albúmina,g/dL,3.5,5.0,bioquimico,numerico
+orina,Examen de orina,,,,bioquimico,cualitativo
+pcr,Proteína C reactiva,mg/L,0,5,bioquimico,numerico
+curva_glucosa,Curva de tolerancia a la glucosa,mg/dL,,,bioquimico,curva
+curva_insulina,Curva de respuesta de insulina,µIU/mL,,,bioquimico,curva
+heces,Examen de heces,,,,otro,cualitativo
+imagenes,Exámenes de imágenes,,,,imagen,cualitativo
