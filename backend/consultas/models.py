@@ -50,6 +50,7 @@ class Consulta(ModeloEspacio):
 
 # Módulos de la consulta: se importan al final porque dependen de `Consulta`.
 from .modelos import (  # noqa: E402, F401
+    diagnostico,
     estilo_vida,
     examenes,
     historia_clinica,
