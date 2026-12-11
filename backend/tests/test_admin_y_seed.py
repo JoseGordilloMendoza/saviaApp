@@ -70,3 +70,18 @@ def test_seed_demo_crea_dos_cuentas_y_escribe_las_claves_solo_en_env_demo(db, tm
     # repetirlo no cambia contraseñas
     call_command("seed_demo", stdout=StringIO())
     assert Usuario.objects.get(correo="nutricionista1@demo.savia.test").check_password(clave)
+
+
+def test_seed_demo_crea_pacientes_ficticios_sin_duplicar(db, tmp_path, settings):
+    from pacientes.models import Paciente
+
+    settings.BASE_DIR = tmp_path
+    call_command("seed_demo", stdout=StringIO())
+    total = Paciente.objects.count()
+    assert total == 7
+    menor = Paciente.objects.get(dni="90000005")
+    assert menor.tutores.count() == 1
+    assert menor.consentimientos.get().otorgado_por == "tutor"
+    assert Paciente.objects.get(dni="90000003").etiquetas.count() == 2
+    call_command("seed_demo", stdout=StringIO())
+    assert Paciente.objects.count() == total

@@ -169,6 +169,11 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SCHEMA_PATH_PREFIX": r"/api/v1",
+    # `estado` se llama igual en pacientes y consultas: nombres claros para el cliente generado
+    "ENUM_NAME_OVERRIDES": {
+        "EstadoPacienteEnum": "pacientes.models.EstadoPaciente",
+        "EstadoConsultaEnum": "consultas.models.EstadoConsulta",
+    },
     # El esquema solo es público en desarrollo (lo usa `npm run tipos` del portal)
     "SERVE_PERMISSIONS": [
         "rest_framework.permissions.AllowAny" if DEBUG else "rest_framework.permissions.IsAdminUser"

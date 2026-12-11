@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.db import models
 from django.db.models import Q
+from django.db.models.functions import Lower
 from django.utils import timezone
 
 from nucleo.historial import historial
@@ -21,6 +22,25 @@ class Sexo(models.TextChoices):
 class EstadoPaciente(models.TextChoices):
     ACTIVO = "activo", "Activo"
     ARCHIVADO = "archivado", "Archivado"
+
+
+class Etiqueta(ModeloEspacio):
+    """Etiqueta de organización del espacio (FR-009). Cada espacio nace con cinco predefinidas
+    (ver `etiquetas.py`) y puede crear otras."""
+
+    nombre = models.CharField(max_length=50)
+
+    class Meta:
+        ordering = ["nombre"]
+        constraints = [
+            # Único por espacio sin distinguir mayúsculas: «Fitness» y «fitness» son la misma
+            models.UniqueConstraint(
+                Lower("nombre"), "nutricionista", name="etiqueta_unica_por_espacio"
+            ),
+        ]
+
+    def __str__(self):
+        return self.nombre
 
 
 class Paciente(ModeloEspacio):
@@ -54,6 +74,7 @@ class Paciente(ModeloEspacio):
         related_name="paciente_app",
         help_text="Solo para pacientes de 18 años o más",
     )
+    etiquetas = models.ManyToManyField(Etiqueta, related_name="pacientes", blank=True)
 
     history = historial()
 
@@ -144,3 +165,18 @@ class Consentimiento(ModeloEspacio):
                 name="consentimiento_del_tutor_indica_tutor",
             ),
         ]
+
+
+class NotaPermanente(ModeloEspacio):
+    """Nota del paciente visible en todas sus consultas (FR-014). Una por paciente."""
+
+    paciente = models.OneToOneField(
+        Paciente, on_delete=models.PROTECT, related_name="nota_permanente"
+    )
+    # Se limpia en la API con `nucleo.html.limpiar_html` (research R-13)
+    contenido_html = models.TextField(blank=True)
+
+    history = historial()
+
+    def __str__(self):
+        return f"Nota permanente de {self.paciente}"

@@ -5,22 +5,87 @@ al repositorio (constitución II). Los datos son ficticios.
 """
 
 import secrets
+from datetime import date, timedelta
 from pathlib import Path
 
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils import timezone
 
 from cuentas.models import Nutricionista, Rol, Usuario
+from pacientes import consentimiento
+from pacientes.etiquetas import crear_predefinidas
+from pacientes.models import Etiqueta, Paciente, Tutor
 
 DEMO = [
     ("nutricionista1@demo.savia.test", "Nutricionista Demo Uno", "Nutrición clínica"),
     ("nutricionista2@demo.savia.test", "Nutricionista Demo Dos", "Nutrición deportiva"),
 ]
 
+# Pacientes ficticios (DNI inventados que empiezan con 9). Cada fila:
+# (nombres, apellidos, nacimiento, sexo, dni, telefono, etiquetas)
+PACIENTES = {
+    "nutricionista1@demo.savia.test": [
+        (
+            "Ana",
+            "Quispe Demo",
+            date(1991, 3, 14),
+            "femenino",
+            "90000001",
+            "900000001",
+            ["Control de peso"],
+        ),
+        (
+            "Luis",
+            "Mamani Demo",
+            date(1985, 11, 2),
+            "masculino",
+            "90000002",
+            "900000002",
+            ["Paciente clínico"],
+        ),
+        (
+            "Carla",
+            "Flores Demo",
+            date(1998, 7, 21),
+            "femenino",
+            "90000003",
+            "900000003",
+            ["Paciente fitness", "Paciente online"],
+        ),
+        ("Jorge", "Ramos Demo", date(1972, 1, 30), "masculino", "90000004", "900000004", []),
+    ],
+    "nutricionista2@demo.savia.test": [
+        (
+            "Rosa",
+            "Huamán Demo",
+            date(1988, 9, 9),
+            "femenino",
+            "90000011",
+            "900000011",
+            ["Paciente sano"],
+        ),
+        (
+            "Pedro",
+            "Salas Demo",
+            date(1995, 5, 5),
+            "masculino",
+            "90000012",
+            "900000012",
+            ["Paciente online"],
+        ),
+    ],
+}
+# Un menor con su tutor, solo para la primera nutricionista
+MENOR = ("Mateo", "Quispe Demo", "masculino", "90000005", ["Control de peso"])
+TUTOR = ("Rosa Demo Quispe", "90000101", "madre", "900000101")
+
 
 class Command(BaseCommand):
-    help = "Crea dos nutricionistas ficticias y escribe sus contraseñas en backend/.env.demo"
+    help = (
+        "Crea dos nutricionistas ficticias con pacientes de prueba y sus contraseñas en .env.demo"
+    )
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -56,8 +121,71 @@ class Command(BaseCommand):
                 f"NUTRICIONISTA_{numero}_CLAVE={contrasena}",
             ]
 
+        self._sembrar_pacientes()
+
         if len(lineas) > 1:
             destino = Path(settings.BASE_DIR) / ".env.demo"
             destino.write_text("\n".join(lineas) + "\n", encoding="utf-8")
             destino.chmod(0o600)
             self.stdout.write(self.style.SUCCESS(f"Contraseñas escritas en {destino.name}"))
+
+    def _sembrar_pacientes(self):
+        """Pacientes ficticios, sin duplicar si el comando se corre otra vez."""
+        creados = 0
+        for correo, filas in PACIENTES.items():
+            nutri = Nutricionista.objects.filter(usuario__correo=correo).first()
+            if nutri is None:
+                continue
+            crear_predefinidas(nutri)
+            for nombres, apellidos, nacimiento, sexo, dni, telefono, etiquetas in filas:
+                creados += self._paciente(
+                    nutri, nombres, apellidos, nacimiento, sexo, dni, telefono, etiquetas
+                )
+            if correo == "nutricionista1@demo.savia.test":
+                hoy = timezone.localdate()
+                nacimiento = hoy - timedelta(days=365 * 9 + 60)  # unos 9 años
+                nombres, apellidos, sexo, dni, etiquetas = MENOR
+                creados += self._paciente(
+                    nutri,
+                    nombres,
+                    apellidos,
+                    nacimiento,
+                    sexo,
+                    dni,
+                    TUTOR[3],
+                    etiquetas,
+                    tutor=True,
+                )
+        self.stdout.write(f"Pacientes ficticios creados: {creados}")
+
+    def _paciente(
+        self, nutri, nombres, apellidos, nacimiento, sexo, dni, telefono, etiquetas, tutor=False
+    ):
+        if Paciente.objects.filter(nutricionista=nutri, dni=dni).exists():
+            return 0
+        paciente = Paciente.objects.create(
+            nutricionista=nutri,
+            nombres=nombres,
+            apellidos=apellidos,
+            fecha_nacimiento=nacimiento,
+            sexo=sexo,
+            dni=dni,
+            telefono=telefono,
+        )
+        paciente.etiquetas.set(Etiqueta.objects.filter(nutricionista=nutri, nombre__in=etiquetas))
+        if tutor:
+            nombres_tutor, dni_tutor, parentesco, telefono_tutor = TUTOR
+            responsable, _ = Tutor.objects.get_or_create(
+                nutricionista=nutri,
+                dni=dni_tutor,
+                defaults={
+                    "nombres": nombres_tutor,
+                    "parentesco": parentesco,
+                    "telefono": telefono_tutor,
+                },
+            )
+            responsable.pacientes.add(paciente)
+            consentimiento.registrar(paciente, "tutor", responsable)
+        else:
+            consentimiento.registrar(paciente, "paciente")
+        return 1
