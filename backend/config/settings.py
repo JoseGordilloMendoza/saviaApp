@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     "cuentas",
     "pacientes",
     "consultas",
+    "nutricion.alimentos",
 ]
 
 AUTH_USER_MODEL = "cuentas.Usuario"

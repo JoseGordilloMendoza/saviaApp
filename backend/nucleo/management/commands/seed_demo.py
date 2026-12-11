@@ -9,6 +9,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from django.conf import settings
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
@@ -164,6 +165,7 @@ class Command(BaseCommand):
                 )
         self.stdout.write(f"Pacientes ficticios creados: {creados}")
         self._sembrar_consultas()
+        call_command("importar_alimentos", stdout=self.stdout)  # base común de demostración
 
     def _sembrar_consultas(self):
         """Dos consultas por paciente demo (la segunda copia los datos de la primera)."""
