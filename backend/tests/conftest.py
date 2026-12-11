@@ -8,6 +8,8 @@ from consultas.modelos.historia_clinica import CondicionCatalogo
 from consultas.modelos.medicamentos import Medicamento, Suplemento
 from consultas.modelos.notas import NotaConsulta
 from cuentas.models import Rol
+from nutricion.alimentos.models import Alimento, MedidaCasera
+from nutricion.alimentos.recetas import Receta
 from pacientes.models import Etiqueta
 
 from .factories import (
@@ -98,6 +100,17 @@ def _armar_espacio(nombre):
                 referencia_min_usada=examen.referencia_min,
                 referencia_max_usada=examen.referencia_max,
             ),
+            "alimento": Alimento.objects.create(
+                nutricionista=nutri,
+                nombre=f"Alimento de {nombre}",
+                estado="crudo",
+                energia_kcal=100,
+            ),
+            "alimento_comun": Alimento.objects.create(
+                nutricionista=None, nombre=f"Común de {nombre}", estado="crudo", energia_kcal=50
+            ),
+            "receta": Receta.objects.create(nutricionista=nutri, nombre=f"Receta de {nombre}"),
+            "medida": MedidaCasera.objects.create(nutricionista=nutri, nombre=f"Taza de {nombre}"),
             "cliente": cliente_de(nutri.usuario),
         },
     )

@@ -23,6 +23,10 @@ def _url(endpoint, espacio):
         suplemento=espacio.suplemento.pk,
         examen=espacio.examen.pk,
         resultado=espacio.resultado.pk,
+        alimento=espacio.alimento.pk,
+        alimento_comun=espacio.alimento_comun.pk,
+        receta=espacio.receta.pk,
+        medida=espacio.medida.pk,
     )
 
 
@@ -44,6 +48,8 @@ def test_otro_espacio_recibe_404(endpoint, metodo, espacio_a, espacio_b):
     """La nutricionista B pide un recurso de la A: no existe para ella."""
     if endpoint.coleccion:
         pytest.skip("Sin id: lo cubre test_las_colecciones_solo_listan_lo_propio")
+    if endpoint.recurso_comun:
+        pytest.skip("Recurso común a todos los espacios: solo se guarda lo propio")
     r = _llamar(espacio_b.cliente, metodo, _url(endpoint, espacio_a), endpoint, espacio_a)
     assert r.status_code == 404, f"{metodo} {endpoint.plantilla} dejó pasar a otro espacio"
     assert r.data["codigo"] == "no_encontrado"
@@ -92,8 +98,9 @@ def test_las_colecciones_solo_listan_lo_propio(endpoint, espacio_a, espacio_b):
     assert ids_de_a, "El control no sirve si el espacio A no tiene filas"
     if endpoint.compartida:
         # hay filas comunes a todos; lo propio de A (su condición agregada) no debe llegar a B
-        assert str(espacio_a.condicion.pk) in ids_de_a
-        assert str(espacio_a.condicion.pk) not in ids_de_b
+        propio = str(getattr(espacio_a, endpoint.propio).pk)
+        assert propio in ids_de_a
+        assert propio not in ids_de_b
         return
     assert not (ids_de_a & ids_de_b)
 

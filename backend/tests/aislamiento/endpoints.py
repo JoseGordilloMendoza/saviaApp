@@ -31,6 +31,10 @@ class Endpoint:
     compartida: bool = False
     # el cuerpo es un archivo (multipart) y no JSON
     multipart: bool = False
+    # atributo del espacio que es «lo propio» en una colección compartida
+    propio: str = "condicion"
+    # el recurso es común a todos los espacios (solo cambia lo propio): no tiene prueba de 404
+    recurso_comun: bool = False
 
 
 PACIENTE_NUEVO = {
@@ -136,5 +140,31 @@ ENDPOINTS += [
         cuerpo=lambda e: {"examen": str(e.examen.pk), "fecha": "2026-01-10", "valor": 90},
     ),
     Endpoint("pacientes/{paciente}/resultados/{resultado}/archivo/", ("POST",), multipart=True),
+    # Alimentos y recetas (historia 4)
+    Endpoint(
+        "alimentos/",
+        ("GET", "POST"),
+        cuerpo={"nombre": "Camote", "estado": "crudo"},
+        coleccion=True,
+        compartida=True,
+        propio="alimento",
+    ),
+    Endpoint(
+        "alimentos/{alimento}/", ("PATCH", "DELETE"), cuerpo={"version": 1, "grupo": "Tubérculos"}
+    ),
+    Endpoint(
+        "alimentos/{alimento_comun}/factor-propio/",
+        ("PUT", "DELETE"),
+        cuerpo={"factor_correccion": 1.2},
+        recurso_comun=True,
+    ),
+    Endpoint("medidas-caseras/", ("GET", "POST"), cuerpo={"nombre": "Cucharada"}, coleccion=True),
+    Endpoint(
+        "medidas-caseras/{medida}/", ("PATCH", "DELETE"), cuerpo={"version": 1, "nombre": "Taza"}
+    ),
+    Endpoint("recetas/", ("GET", "POST"), cuerpo={"nombre": "Ensalada"}, coleccion=True),
+    Endpoint(
+        "recetas/{receta}/", ("GET", "PATCH", "DELETE"), cuerpo={"version": 1, "porciones": 2}
+    ),
 ]
 # Las rutas `app/` (alcance "app") se registran con la historia 6.
