@@ -14,6 +14,9 @@ import {
 import { MedicamentosPantalla } from './clinicos/Medicamentos'
 import { ResumenPantalla } from './clinicos/Resumen'
 import { SignosVitalesPantalla } from './clinicos/SignosVitales'
+import { AntecedentesDieteticosPantalla } from './dietetica/AntecedentesDieteticos'
+import { FrecuenciaConsumoPantalla } from './dietetica/FrecuenciaConsumo'
+import { RecordatorioPantalla } from './dietetica/Recordatorio'
 import { DiagnosticoPantalla } from './intervencion/Diagnostico'
 import { PlanAlimentacionPantalla } from './intervencion/PlanAlimentacion'
 import { RequerimientosPantalla } from './intervencion/Requerimientos'
@@ -41,6 +44,9 @@ export const PANTALLAS: Record<string, ComponentType> = {
   'fisica/bioimpedancia': Bioimpedancia,
   'fisica/signos-fisicos': SignosFisicos,
   'fisica/pruebas-fisicas': PruebasFisicas,
+  'dietetica/antecedentes': AntecedentesDieteticosPantalla,
+  'dietetica/recordatorio-24h': RecordatorioPantalla,
+  'dietetica/frecuencia-consumo': FrecuenciaConsumoPantalla,
   'intervencion/diagnostico': DiagnosticoPantalla,
   'intervencion/requerimientos': RequerimientosPantalla,
   'intervencion/plan-alimentacion': PlanAlimentacionPantalla,

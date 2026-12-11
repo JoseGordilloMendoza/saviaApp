@@ -58,6 +58,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/app/pacientes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET app/pacientes/` */
+        get: operations["app_pacientes_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/pacientes/{paciente_id}/dieta/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET app/pacientes/{id}/dieta/?fecha=`: comidas del día; 204 si no hay plan. */
+        get: operations["app_pacientes_dieta_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/pacientes/{paciente_id}/inicio/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET app/pacientes/{id}/inicio/`: la nutricionista y si ya hay plan publicado. */
+        get: operations["app_pacientes_inicio_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/pacientes/{paciente_id}/lista-compras/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET app/pacientes/{id}/lista-compras/?desde=&hasta=` */
+        get: operations["app_pacientes_lista_compras_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/pacientes/{paciente_id}/preparaciones/{item_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET app/pacientes/{id}/preparaciones/{item}/` */
+        get: operations["app_pacientes_preparaciones_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/cambiar-contrasena/": {
         parameters: {
             query?: never;
@@ -241,6 +326,24 @@ export interface paths {
         patch: operations["configuracion_semaforo_partial_update"];
         trace?: never;
     };
+    "/api/v1/consultas/{consulta_id}/antecedentes-dieteticos/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/antecedentes-dieteticos/` */
+        get: operations["consultas_antecedentes_dieteticos_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/antecedentes-dieteticos/` */
+        patch: operations["consultas_antecedentes_dieteticos_partial_update"];
+        trace?: never;
+    };
     "/api/v1/consultas/{consulta_id}/diagnostico/": {
         parameters: {
             query?: never;
@@ -292,6 +395,24 @@ export interface paths {
         head?: never;
         /** @description `GET, PATCH consultas/{id}/estilo-vida/` */
         patch: operations["consultas_estilo_vida_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/frecuencia-consumo/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/frecuencia-consumo/`: incluye el IAS (pendiente hasta P-02). */
+        get: operations["consultas_frecuencia_consumo_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/frecuencia-consumo/`: incluye el IAS (pendiente hasta P-02). */
+        patch: operations["consultas_frecuencia_consumo_partial_update"];
         trace?: never;
     };
     "/api/v1/consultas/{consulta_id}/historia-clinica/": {
@@ -400,6 +521,60 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/recordatorio/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/recordatorio/`: incluye ítems, totales y porcentajes. */
+        get: operations["consultas_recordatorio_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/recordatorio/`: incluye ítems, totales y porcentajes. */
+        patch: operations["consultas_recordatorio_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/recordatorio/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST consultas/{id}/recordatorio/items/` */
+        get: operations["consultas_recordatorio_items_list"];
+        put?: never;
+        /** @description `GET, POST consultas/{id}/recordatorio/items/` */
+        post: operations["consultas_recordatorio_items_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/consultas/{consulta_id}/recordatorio/items/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE consultas/{id}/recordatorio/items/{item}/` */
+        delete: operations["consultas_recordatorio_items_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE consultas/{id}/recordatorio/items/{item}/` */
+        patch: operations["consultas_recordatorio_items_partial_update"];
         trace?: never;
     };
     "/api/v1/consultas/{consulta_id}/requerimiento/": {
@@ -1034,6 +1209,12 @@ export interface components {
             condicion: string;
             parentesco: components["schemas"]["ParentescoEnum"];
         };
+        AntecedentesDieteticos: {
+            /** Format: uuid */
+            readonly id: string;
+            respuestas?: unknown;
+            version?: number;
+        };
         /** @enum {unknown} */
         BlankEnum: "";
         CambiarContrasena: {
@@ -1234,6 +1415,16 @@ export interface components {
             /** Format: double */
             factor_correccion: number;
         };
+        FrecuenciaConsumo: {
+            /** Format: uuid */
+            readonly id: string;
+            respuestas?: unknown;
+            version_estructura?: string;
+            readonly ias: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         /**
          * @description * `bebe_menor` - Bebé menor (0 a 11 meses)
          *     * `bebe_mayor` - Bebé mayor (1 año a 2 años 11 meses)
@@ -1275,7 +1466,7 @@ export interface components {
             readonly id: string;
             /** Format: uuid */
             readonly comida: string;
-            tipo: components["schemas"]["ItemPlanTipoEnum"];
+            tipo: components["schemas"]["Tipo9a7Enum"];
             /** Format: uuid */
             alimento?: string | null;
             /** Format: uuid */
@@ -1293,12 +1484,23 @@ export interface components {
             orden?: number;
             version?: number;
         };
-        /**
-         * @description * `alimento` - Alimento
-         *     * `receta` - Receta
-         * @enum {string}
-         */
-        ItemPlanTipoEnum: "alimento" | "receta";
+        ItemRecordatorio: {
+            /** Format: uuid */
+            readonly id: string;
+            tiempo_comida: string;
+            tipo: components["schemas"]["Tipo9a7Enum"];
+            /** Format: uuid */
+            alimento?: string | null;
+            /** Format: uuid */
+            receta?: string | null;
+            readonly nombre: string;
+            /** Format: double */
+            cantidad_g?: number | null;
+            /** Format: double */
+            porciones?: number | null;
+            readonly nutrientes: unknown;
+            version?: number;
+        };
         Medicamento: {
             /** Format: uuid */
             readonly id: string;
@@ -1575,6 +1777,12 @@ export interface components {
             readonly origen?: string;
             version?: number;
         };
+        PatchedAntecedentesDieteticos: {
+            /** Format: uuid */
+            readonly id?: string;
+            respuestas?: unknown;
+            version?: number;
+        };
         PatchedComidaPlan: {
             /** Format: uuid */
             readonly id?: string;
@@ -1664,6 +1872,16 @@ export interface components {
             readonly referencia_provisional?: boolean;
             version?: number;
         };
+        PatchedFrecuenciaConsumo: {
+            /** Format: uuid */
+            readonly id?: string;
+            respuestas?: unknown;
+            version_estructura?: string;
+            readonly ias?: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         /** @description Las listas, si vienen en el PATCH, reemplazan a las guardadas; si no vienen, no se tocan. */
         PatchedHistoriaClinica: {
             /** Format: uuid */
@@ -1682,7 +1900,7 @@ export interface components {
             readonly id?: string;
             /** Format: uuid */
             readonly comida?: string;
-            tipo?: components["schemas"]["ItemPlanTipoEnum"];
+            tipo?: components["schemas"]["Tipo9a7Enum"];
             /** Format: uuid */
             alimento?: string | null;
             /** Format: uuid */
@@ -1698,6 +1916,23 @@ export interface components {
             readonly ingredientes?: unknown;
             /** Format: int64 */
             orden?: number;
+            version?: number;
+        };
+        PatchedItemRecordatorio: {
+            /** Format: uuid */
+            readonly id?: string;
+            tiempo_comida?: string;
+            tipo?: components["schemas"]["Tipo9a7Enum"];
+            /** Format: uuid */
+            alimento?: string | null;
+            /** Format: uuid */
+            receta?: string | null;
+            readonly nombre?: string;
+            /** Format: double */
+            cantidad_g?: number | null;
+            /** Format: double */
+            porciones?: number | null;
+            readonly nutrientes?: unknown;
             version?: number;
         };
         PatchedMedicamento: {
@@ -1810,6 +2045,21 @@ export interface components {
             };
             version?: number;
         };
+        PatchedRecordatorio: {
+            /** Format: uuid */
+            readonly id?: string;
+            comentario?: string;
+            readonly items?: components["schemas"]["ItemRecordatorio"][];
+            /** @description Total del día: kcal y gramos; un valor ausente deja el total «no disponible». */
+            readonly totales?: {
+                [key: string]: unknown;
+            };
+            /** @description % de la energía por macronutriente (Atwater), para el gráfico circular. */
+            readonly porcentajes?: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         PatchedRequerimiento: {
             /** Format: uuid */
             readonly id?: string;
@@ -1897,6 +2147,21 @@ export interface components {
             porciones?: number;
             ingredientes?: components["schemas"]["Ingrediente"][];
             readonly nutrientes: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
+        Recordatorio: {
+            /** Format: uuid */
+            readonly id: string;
+            comentario?: string;
+            readonly items: components["schemas"]["ItemRecordatorio"][];
+            /** @description Total del día: kcal y gramos; un valor ausente deja el total «no disponible». */
+            readonly totales: {
+                [key: string]: unknown;
+            };
+            /** @description % de la energía por macronutriente (Atwater), para el gráfico circular. */
+            readonly porcentajes: {
                 [key: string]: unknown;
             };
             version?: number;
@@ -1994,6 +2259,12 @@ export interface components {
             tiempo_uso?: string;
             version?: number;
         };
+        /**
+         * @description * `alimento` - Alimento
+         *     * `receta` - Receta
+         * @enum {string}
+         */
+        Tipo9a7Enum: "alimento" | "receta";
         /**
          * @description * `numerico` - Numérico
          *     * `curva` - Curva
@@ -2173,6 +2444,140 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    app_pacientes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>[];
+                };
+            };
+        };
+    };
+    app_pacientes_dieta_retrieve: {
+        parameters: {
+            query?: {
+                /** @description AAAA-MM-DD; por defecto hoy */
+                fecha?: string;
+            };
+            header?: never;
+            path: {
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    app_pacientes_inicio_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    app_pacientes_lista_compras_retrieve: {
+        parameters: {
+            query?: {
+                /** @description AAAA-MM-DD; por defecto hoy */
+                desde?: string;
+                /** @description AAAA-MM-DD; por defecto una semana */
+                hasta?: string;
+            };
+            header?: never;
+            path: {
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    app_pacientes_preparaciones_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+                paciente_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
             };
         };
     };
@@ -2510,6 +2915,54 @@ export interface operations {
             };
         };
     };
+    consultas_antecedentes_dieteticos_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AntecedentesDieteticos"];
+                };
+            };
+        };
+    };
+    consultas_antecedentes_dieteticos_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedAntecedentesDieteticos"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedAntecedentesDieteticos"];
+                "multipart/form-data": components["schemas"]["PatchedAntecedentesDieteticos"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AntecedentesDieteticos"];
+                };
+            };
+        };
+    };
     consultas_diagnostico_retrieve: {
         parameters: {
             query?: never;
@@ -2623,6 +3076,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EstiloVida"];
+                };
+            };
+        };
+    };
+    consultas_frecuencia_consumo_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrecuenciaConsumo"];
+                };
+            };
+        };
+    };
+    consultas_frecuencia_consumo_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFrecuenciaConsumo"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedFrecuenciaConsumo"];
+                "multipart/form-data": components["schemas"]["PatchedFrecuenciaConsumo"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FrecuenciaConsumo"];
                 };
             };
         };
@@ -2912,6 +3413,151 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlanLista"];
+                };
+            };
+        };
+    };
+    consultas_recordatorio_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recordatorio"];
+                };
+            };
+        };
+    };
+    consultas_recordatorio_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedRecordatorio"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedRecordatorio"];
+                "multipart/form-data": components["schemas"]["PatchedRecordatorio"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recordatorio"];
+                };
+            };
+        };
+    };
+    consultas_recordatorio_items_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemRecordatorio"][];
+                };
+            };
+        };
+    };
+    consultas_recordatorio_items_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemRecordatorio"];
+                "application/x-www-form-urlencoded": components["schemas"]["ItemRecordatorio"];
+                "multipart/form-data": components["schemas"]["ItemRecordatorio"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemRecordatorio"];
+                };
+            };
+        };
+    };
+    consultas_recordatorio_items_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    consultas_recordatorio_items_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedItemRecordatorio"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedItemRecordatorio"];
+                "multipart/form-data": components["schemas"]["PatchedItemRecordatorio"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ItemRecordatorio"];
                 };
             };
         };
