@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frecuencia de consumo, versión 1: frecuencia elegida por cada fila de la estructura",
+  "type": "object",
+  "maxProperties": 200,
+  "propertyNames": {"pattern": "^[a-z0-9_]{1,60}$"},
+  "additionalProperties": {
+    "type": ["string", "null"],
+    "enum": ["diario", "casi_diario", "semanal", "mensual", "nunca", null]
+  }
+}

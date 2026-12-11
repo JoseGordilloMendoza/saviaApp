@@ -1,0 +1,8 @@
+{
+  "definido": false,
+  "nota": "Provisional (P-02). Mientras no haya reglas definitivas de la clienta, el IAS se informa como pendiente_definicion. Para activarlo: llenar los puntos por frecuencia, las filas que cuentan, el puntaje máximo y las categorías, y poner definido en true.",
+  "puntos_por_frecuencia": {},
+  "filas_ias": [],
+  "puntaje_maximo": null,
+  "categorias": []
+}

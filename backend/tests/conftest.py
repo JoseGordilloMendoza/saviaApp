@@ -7,6 +7,7 @@ from consultas.modelos.examenes import ExamenCatalogo, ResultadoExamen
 from consultas.modelos.historia_clinica import CondicionCatalogo
 from consultas.modelos.medicamentos import Medicamento, Suplemento
 from consultas.modelos.notas import NotaConsulta
+from consultas.modelos.recordatorio import ItemRecordatorio
 from cuentas.models import Rol
 from nutricion.alimentos.models import Alimento, MedidaCasera
 from nutricion.alimentos.recetas import Receta
@@ -134,6 +135,16 @@ def agregar_planes(espacio):
     espacio.item = ItemPlan.objects.create(
         nutricionista=nutri,
         comida=espacio.comida,
+        tipo="alimento",
+        alimento=espacio.alimento,
+        nombre="Pan",
+        cantidad_g=50,
+        nutrientes={"energia_kcal": 120.0},
+    )
+    espacio.item_recordatorio = ItemRecordatorio.objects.create(
+        nutricionista=nutri,
+        consulta=espacio.consulta,
+        tiempo_comida="Desayuno",
         tipo="alimento",
         alimento=espacio.alimento,
         nombre="Pan",

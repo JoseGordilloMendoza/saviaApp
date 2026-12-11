@@ -199,6 +199,37 @@ ENDPOINTS += [
         cuerpo={"version": 1, "limite_inferior": 75},
         recurso_comun=True,
     ),
+    # Dietética (historia 7)
+    Endpoint(
+        "consultas/{consulta}/antecedentes-dieteticos/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "respuestas": {"preferencias": "Sin picante"}},
+    ),
+    Endpoint(
+        "consultas/{consulta}/recordatorio/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "comentario": "Día típico"},
+    ),
+    Endpoint(
+        "consultas/{consulta}/recordatorio/items/",
+        ("GET", "POST"),
+        cuerpo=lambda e: {
+            "tiempo_comida": "Desayuno",
+            "tipo": "alimento",
+            "alimento": str(e.alimento.pk),
+            "cantidad_g": 100,
+        },
+    ),
+    Endpoint(
+        "consultas/{consulta}/recordatorio/items/{item_recordatorio}/",
+        ("PATCH", "DELETE"),
+        cuerpo={"version": 1, "cantidad_g": 80},
+    ),
+    Endpoint(
+        "consultas/{consulta}/frecuencia-consumo/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "respuestas": {"lacteos": "diario"}},
+    ),
     # App del paciente y del tutor (historia 6): se prueban en tests/api/test_app.py
     Endpoint("app/pacientes/", ("GET",), alcance="app"),
     Endpoint("app/pacientes/{paciente}/inicio/", ("GET",), alcance="app"),
