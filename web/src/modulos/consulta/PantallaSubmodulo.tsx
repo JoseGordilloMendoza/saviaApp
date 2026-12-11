@@ -1,0 +1,24 @@
+import type { ComponentType } from 'react'
+import { Navigate, useParams } from 'react-router'
+import { buscarModulo, buscarSubmodulo, primeraRuta } from './modulos'
+import { PantallaEnDesarrollo } from './PantallaEnDesarrollo'
+
+/**
+ * Pantallas ya construidas, por `modulo/submodulo`. Cada historia agrega las suyas aquí;
+ * lo que no esté registrado se muestra como «En desarrollo».
+ */
+export const PANTALLAS: Record<string, ComponentType> = {}
+
+export function PantallaSubmodulo() {
+  const { consultaId, modulo: rutaModulo, submodulo: rutaSubmodulo } = useParams()
+  // Rutas absolutas: una relativa se sumaría a la dirección equivocada que se está corrigiendo.
+  const base = `/consulta/${consultaId}`
+  const modulo = buscarModulo(rutaModulo)
+  if (!modulo)
+    return <Navigate to={`${base}/${primeraRuta(buscarModulo('evaluacion')!)}`} replace />
+  const submodulo = buscarSubmodulo(modulo, rutaSubmodulo)
+  if (!submodulo) return <Navigate to={`${base}/${primeraRuta(modulo)}`} replace />
+
+  const Pantalla = PANTALLAS[`${modulo.ruta}/${submodulo.ruta}`]
+  return Pantalla ? <Pantalla /> : <PantallaEnDesarrollo submodulo={submodulo} />
+}
