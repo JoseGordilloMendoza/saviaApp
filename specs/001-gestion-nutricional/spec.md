@@ -425,8 +425,8 @@ y que no llega al paciente sin aprobación.
 
 - DNI ya registrado en el mismo espacio: se advierte y no se crea un duplicado.
 - Fecha de nacimiento futura: se rechaza.
-- Paciente de 4 años y 10 u 11 meses: se registra y atiende, pero figura sin grupo definido
-  (P-01).
+- Paciente de 4 años y 10 u 11 meses: pertenece al grupo infante (la clienta confirmó que
+  infante llega a menos de 5 años y niño empieza a los 5).
 - Paciente que cambia de grupo entre consultas: cada consulta conserva el grupo que tenía en su
   fecha.
 - Puntaje IAS entre 50 y 51 o entre 79 y 80: queda sin categoría (ver pendientes).
@@ -480,7 +480,7 @@ y que no llega al paciente sin aprobación.
   nombre y edad del paciente.
 - **FR-052**: El sistema MUST permitir registrar y atender pacientes de cualquier edad e
   identificar su grupo en la fecha de cada consulta: bebé menor (0 a 11 meses), bebé mayor (1
-  año a 2 años 11 meses), infante (3 años a 4 años 9 meses), niño (5 a 11 años 11 meses),
+  año a 2 años 11 meses), infante (3 años a 4 años 11 meses), niño (5 a 11 años 11 meses),
   adolescente (12 a 17 años 11 meses), adulto (18 a 59 años 11 meses), adulto mayor (60 años o
   más), y gestante o mujer que da de lactar, según indique la nutricionista. Los índices, la
   composición corporal, las estimaciones de requerimientos, el IAS, el borrador del
@@ -791,7 +791,7 @@ No son requisitos hasta que la clienta los aclare. Bloquean la parte indicada.
 
 | N.º | Pendiente | Afecta |
 |---|---|---|
-| P-01 | Datos y cálculos propios de los grupos distintos del adulto (versiones posteriores) y grupo para 4 años 10 a 11 meses. La clienta marcó los grupos etarios como importantes | FR-052 |
+| P-01 | Datos y cálculos propios de los grupos distintos del adulto (versiones posteriores). La clienta marcó los grupos etarios como importantes | FR-052 |
 | P-02 | Tabla de grupos y puntajes del IAS, que la clienta enviará con la nueva estructura (el redondeo ya está resuelto) | FR-029, FR-030 |
 | P-03 | Fórmulas, fuentes y puntos de corte de las mediciones básicas, factores de actividad por sexo (OMS) y METs. La clienta enviará las tablas por edad y sexo, y los METs en PDF para pasarlos a formato editable | FR-021, FR-023, FR-024, FR-026, FR-035 |
 | P-05 | Campos de bioimpedancia, signos físicos y pruebas físicas (quedan solo con estructura; en bioimpedancia ya se sabe que kg y % se calculan entre sí). La clienta reenviará los campos y el detalle de antecedentes dietéticos | Módulo 2, FR-057 |

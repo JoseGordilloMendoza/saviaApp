@@ -75,7 +75,7 @@ Alimento (base común, sin nutricionista)
 
 **Reglas**: menor de 18 años exige un Tutor y su Consentimiento antes de guardar (FR-053);
 adulto exige su propio Consentimiento (FR-005). El grupo etario se calcula con la fecha de
-nacimiento y la fecha de la consulta (FR-052); 4 años 10 a 11 meses da "sin grupo definido".
+nacimiento y la fecha de la consulta (FR-052); infante llega hasta los 4 años 11 meses y niño empieza a los 5.
 
 ### Tutor [T][H]
 
