@@ -85,3 +85,21 @@ def test_seed_demo_crea_pacientes_ficticios_sin_duplicar(db, tmp_path, settings)
     assert Paciente.objects.get(dni="90000003").etiquetas.count() == 2
     call_command("seed_demo", stdout=StringIO())
     assert Paciente.objects.count() == total
+
+
+def test_seed_demo_crea_dos_consultas_por_paciente_con_datos_y_no_las_repite(
+    db, tmp_path, settings
+):
+    from consultas.modelos.examenes import ResultadoExamen
+    from consultas.modelos.historia_clinica import HistoriaClinica
+    from consultas.models import Consulta
+
+    settings.BASE_DIR = tmp_path
+    call_command("seed_demo", stdout=StringIO())
+    assert Consulta.objects.count() == 14
+    assert Consulta.objects.filter(numero=2).count() == 7
+    # la segunda consulta copió la historia clínica de la primera
+    assert HistoriaClinica.objects.filter(consulta__numero=2).count() == 7
+    assert ResultadoExamen.objects.count() == 14
+    call_command("seed_demo", stdout=StringIO())
+    assert Consulta.objects.count() == 14

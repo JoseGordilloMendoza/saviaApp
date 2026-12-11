@@ -2,6 +2,11 @@ import pytest
 from django.core.cache import cache
 from rest_framework.test import APIClient
 
+from archivos.servicio import ServicioArchivos
+from consultas.modelos.examenes import ExamenCatalogo, ResultadoExamen
+from consultas.modelos.historia_clinica import CondicionCatalogo
+from consultas.modelos.medicamentos import Medicamento, Suplemento
+from consultas.modelos.notas import NotaConsulta
 from cuentas.models import Rol
 from pacientes.models import Etiqueta
 
@@ -20,6 +25,32 @@ def limpiar_cache():
     cache.clear()
 
 
+class ServicioArchivosFalso:
+    """Almacenamiento en memoria: las pruebas no tocan Supabase (constitución II)."""
+
+    def __init__(self):
+        self.subidos = {}
+
+    def subir(self, *, carpeta, contenido, tipo_mime):
+        ServicioArchivos.validar(contenido, tipo_mime)
+        ruta = f"{carpeta}/prueba-{len(self.subidos) + 1}"
+        self.subidos[ruta] = contenido
+        return ruta
+
+    def url_firmada(self, ruta):
+        return f"https://firmada.test/{ruta}"
+
+    def borrar(self, ruta):
+        self.subidos.pop(ruta, None)
+
+
+@pytest.fixture(autouse=True)
+def almacenamiento_falso(monkeypatch):
+    servicio = ServicioArchivosFalso()
+    monkeypatch.setattr(ServicioArchivos, "desde_ajustes", classmethod(lambda cls: servicio))
+    return servicio
+
+
 def cliente_de(usuario):
     cliente = APIClient()
     cliente.force_authenticate(user=usuario)
@@ -31,12 +62,12 @@ def cliente_anonimo():
     return APIClient()
 
 
-@pytest.fixture
-def espacio_a(db):
-    """Primera nutricionista con un paciente y una consulta."""
-    nutri = NutricionistaFactory(nombres="Nutricionista A")
+def _armar_espacio(nombre):
+    """Una nutricionista con un paciente, una consulta y un dato de cada módulo."""
+    nutri = NutricionistaFactory(nombres=nombre)
     paciente = PacienteFactory(nutricionista=nutri)
     consulta = ConsultaFactory(paciente=paciente)
+    examen = ExamenCatalogo.objects.get(nutricionista=nutri, clave="glucosa_ayunas")
     return type(
         "Espacio",
         (),
@@ -45,28 +76,43 @@ def espacio_a(db):
             "paciente": paciente,
             "consulta": consulta,
             "etiqueta": Etiqueta.objects.filter(nutricionista=nutri).first(),
+            "nota": NotaConsulta.objects.create(
+                nutricionista=nutri, consulta=consulta, contenido_html="<p>Nota de prueba</p>"
+            ),
+            "medicamento": Medicamento.objects.create(
+                nutricionista=nutri, consulta=consulta, nombre_generico="Metformina"
+            ),
+            "suplemento": Suplemento.objects.create(
+                nutricionista=nutri, consulta=consulta, tipo="Vitamina D"
+            ),
+            "condicion": CondicionCatalogo.objects.create(
+                nutricionista=nutri, nombre=f"Condición de {nombre}", tipo="enfermedad"
+            ),
+            "examen": examen,
+            "resultado": ResultadoExamen.objects.create(
+                nutricionista=nutri,
+                paciente=paciente,
+                examen=examen,
+                fecha="2026-01-05",
+                valor=95,
+                referencia_min_usada=examen.referencia_min,
+                referencia_max_usada=examen.referencia_max,
+            ),
             "cliente": cliente_de(nutri.usuario),
         },
     )
+
+
+@pytest.fixture
+def espacio_a(db):
+    """Primera nutricionista con un paciente y una consulta."""
+    return _armar_espacio("Nutricionista A")
 
 
 @pytest.fixture
 def espacio_b(db):
     """Segunda nutricionista, con su propio paciente y consulta."""
-    nutri = NutricionistaFactory(nombres="Nutricionista B")
-    paciente = PacienteFactory(nutricionista=nutri)
-    consulta = ConsultaFactory(paciente=paciente)
-    return type(
-        "Espacio",
-        (),
-        {
-            "nutricionista": nutri,
-            "paciente": paciente,
-            "consulta": consulta,
-            "etiqueta": Etiqueta.objects.filter(nutricionista=nutri).first(),
-            "cliente": cliente_de(nutri.usuario),
-        },
-    )
+    return _armar_espacio("Nutricionista B")
 
 
 @pytest.fixture

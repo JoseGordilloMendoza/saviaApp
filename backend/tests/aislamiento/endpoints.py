@@ -8,11 +8,14 @@ Cada entrada dice qué recurso toca y cómo armar la URL con los datos de un esp
 - `plantilla`: ruta con llaves, por ejemplo `consultas/{consulta}/`.
 - `metodos`: métodos que se prueban.
 - `alcance`: `nutricionista` (rutas del portal) o `app` (rutas `app/`, para paciente o tutor).
+- `compartida`: la colección mezcla filas comunes con las propias (p. ej. `condiciones/`).
+- `multipart`: el cuerpo es un archivo de prueba.
 - `coleccion`: ruta sin id (`pacientes/`): no hay recurso ajeno que pedir, así que en vez de
   404 se prueba que la lista solo muestre lo propio
   (ver `test_las_colecciones_solo_listan_lo_propio`).
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 
@@ -21,8 +24,13 @@ class Endpoint:
     plantilla: str
     metodos: tuple[str, ...]
     alcance: str = "nutricionista"
-    cuerpo: dict | None = None  # cuerpo válido para POST, PATCH y PUT
+    # cuerpo válido para POST, PATCH y PUT; puede ser una función del espacio de prueba
+    cuerpo: dict | Callable | None = None
     coleccion: bool = False
+    # la lista incluye filas comunes a todos los espacios; solo se prueba que lo propio no se filtre
+    compartida: bool = False
+    # el cuerpo es un archivo (multipart) y no JSON
+    multipart: bool = False
 
 
 PACIENTE_NUEVO = {
@@ -57,5 +65,71 @@ ENDPOINTS: list[Endpoint] = [
         "consultas/{consulta}/", ("GET", "PATCH"), cuerpo={"version": 1, "fecha": "2026-01-10"}
     ),
     Endpoint("consultas/{consulta}/terminar/", ("POST",)),
+]
+ENDPOINTS += [
+    Endpoint("consultas/{consulta}/resumen/", ("GET",)),
+    Endpoint(
+        "consultas/{consulta}/nota/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "contenido_html": "<p>Nota</p>"},
+    ),
+    Endpoint("notas/", ("GET",), coleccion=True),
+    Endpoint(
+        "consultas/{consulta}/signos-vitales/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "presion_sistolica": 120, "presion_diastolica": 80},
+    ),
+    Endpoint(
+        "consultas/{consulta}/historia-clinica/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "motivo": "Control", "cirugias": [{"nombre": "Cesárea"}]},
+    ),
+    Endpoint(
+        "condiciones/",
+        ("GET", "POST"),
+        cuerpo={"nombre": "Lupus", "tipo": "enfermedad"},
+        coleccion=True,
+        compartida=True,
+    ),
+    Endpoint(
+        "consultas/{consulta}/medicamentos/",
+        ("GET", "POST"),
+        cuerpo={"nombre_generico": "Metformina"},
+    ),
+    Endpoint(
+        "consultas/{consulta}/medicamentos/{medicamento}/",
+        ("PATCH", "DELETE"),
+        cuerpo={"version": 1, "dosis": "850 mg"},
+    ),
+    Endpoint("consultas/{consulta}/suplementos/", ("GET", "POST"), cuerpo={"tipo": "Vitamina D"}),
+    Endpoint(
+        "consultas/{consulta}/suplementos/{suplemento}/",
+        ("PATCH", "DELETE"),
+        cuerpo={"version": 1, "cantidad": "1 cápsula"},
+    ),
+    Endpoint(
+        "consultas/{consulta}/estilo-vida/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "nivel": "activo"},
+    ),
+    Endpoint(
+        "examenes-catalogo/",
+        ("GET", "POST"),
+        cuerpo={"nombre": "Examen nuevo", "categoria": "otro", "tipo_resultado": "cualitativo"},
+        coleccion=True,
+    ),
+    Endpoint("examenes-catalogo/{examen}/", ("PATCH",), cuerpo={"version": 1, "unidad": "mg/dL"}),
+    Endpoint("pacientes/{paciente}/examenes/", ("GET", "PUT"), cuerpo={"examenes": []}),
+    Endpoint(
+        "pacientes/{paciente}/examenes/{examen}/referencia/",
+        ("PUT", "DELETE"),
+        cuerpo={"referencia_min": 1, "referencia_max": 2},
+    ),
+    Endpoint(
+        "pacientes/{paciente}/resultados/",
+        ("GET", "POST"),
+        cuerpo=lambda e: {"examen": str(e.examen.pk), "fecha": "2026-01-10", "valor": 90},
+    ),
+    Endpoint("pacientes/{paciente}/resultados/{resultado}/archivo/", ("POST",), multipart=True),
 ]
 # Las rutas `app/` (alcance "app") se registran con la historia 6.

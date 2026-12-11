@@ -3,6 +3,7 @@
 import re
 
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import URLPattern, URLResolver, get_resolver
 
 from tests.conftest import cliente_de
@@ -15,12 +16,22 @@ IDS = [f"{m} {e.plantilla}" for e, m in PRUEBAS]
 
 def _url(endpoint, espacio):
     return "/api/v1/" + endpoint.plantilla.format(
-        paciente=espacio.paciente.pk, consulta=espacio.consulta.pk, etiqueta=espacio.etiqueta.pk
+        paciente=espacio.paciente.pk,
+        consulta=espacio.consulta.pk,
+        etiqueta=espacio.etiqueta.pk,
+        medicamento=espacio.medicamento.pk,
+        suplemento=espacio.suplemento.pk,
+        examen=espacio.examen.pk,
+        resultado=espacio.resultado.pk,
     )
 
 
-def _llamar(cliente, metodo, url, endpoint):
-    cuerpo = endpoint.cuerpo if metodo in ("POST", "PATCH", "PUT") else None
+def _llamar(cliente, metodo, url, endpoint, espacio):
+    if endpoint.multipart:
+        archivo = SimpleUploadedFile("examen.pdf", b"%PDF-1.4 prueba", "application/pdf")
+        return getattr(cliente, metodo.lower())(url, {"archivo": archivo}, format="multipart")
+    cuerpo = endpoint.cuerpo(espacio) if callable(endpoint.cuerpo) else endpoint.cuerpo
+    cuerpo = cuerpo if metodo in ("POST", "PATCH", "PUT") else None
     return (
         getattr(cliente, metodo.lower())(url, cuerpo, format="json")
         if cuerpo is not None
@@ -33,7 +44,7 @@ def test_otro_espacio_recibe_404(endpoint, metodo, espacio_a, espacio_b):
     """La nutricionista B pide un recurso de la A: no existe para ella."""
     if endpoint.coleccion:
         pytest.skip("Sin id: lo cubre test_las_colecciones_solo_listan_lo_propio")
-    r = _llamar(espacio_b.cliente, metodo, _url(endpoint, espacio_a), endpoint)
+    r = _llamar(espacio_b.cliente, metodo, _url(endpoint, espacio_a), endpoint, espacio_a)
     assert r.status_code == 404, f"{metodo} {endpoint.plantilla} dejó pasar a otro espacio"
     assert r.data["codigo"] == "no_encontrado"
 
@@ -41,26 +52,28 @@ def test_otro_espacio_recibe_404(endpoint, metodo, espacio_a, espacio_b):
 @pytest.mark.parametrize("endpoint, metodo", PRUEBAS, ids=IDS)
 def test_el_propio_espacio_si_accede(endpoint, metodo, espacio_a):
     """Control: el mismo endpoint funciona para su dueña (evita pruebas que pasan por error)."""
-    r = _llamar(espacio_a.cliente, metodo, _url(endpoint, espacio_a), endpoint)
+    r = _llamar(espacio_a.cliente, metodo, _url(endpoint, espacio_a), endpoint, espacio_a)
     assert r.status_code in (200, 201, 204), (metodo, endpoint.plantilla, r.status_code, r.data)
 
 
 @pytest.mark.parametrize("endpoint, metodo", PRUEBAS, ids=IDS)
 def test_administrador_recibe_403(endpoint, metodo, espacio_a, administrador):
-    r = _llamar(cliente_de(administrador), metodo, _url(endpoint, espacio_a), endpoint)
+    r = _llamar(cliente_de(administrador), metodo, _url(endpoint, espacio_a), endpoint, espacio_a)
     assert r.status_code == 403
     assert r.data["codigo"] == "sin_permiso"
 
 
 @pytest.mark.parametrize("endpoint, metodo", PRUEBAS, ids=IDS)
 def test_paciente_y_tutor_no_entran_al_portal(endpoint, metodo, espacio_a, tutor):
-    r = _llamar(cliente_de(tutor.usuario_app), metodo, _url(endpoint, espacio_a), endpoint)
+    r = _llamar(
+        cliente_de(tutor.usuario_app), metodo, _url(endpoint, espacio_a), endpoint, espacio_a
+    )
     assert r.status_code == 403
 
 
 @pytest.mark.parametrize("endpoint, metodo", PRUEBAS, ids=IDS)
 def test_sin_sesion_recibe_401(endpoint, metodo, espacio_a, cliente_anonimo):
-    r = _llamar(cliente_anonimo, metodo, _url(endpoint, espacio_a), endpoint)
+    r = _llamar(cliente_anonimo, metodo, _url(endpoint, espacio_a), endpoint, espacio_a)
     assert r.status_code == 401
 
 
@@ -77,6 +90,11 @@ def test_las_colecciones_solo_listan_lo_propio(endpoint, espacio_a, espacio_b):
         str(f["id"]) for f in _filas(espacio_b.cliente.get("/api/v1/" + endpoint.plantilla))
     }
     assert ids_de_a, "El control no sirve si el espacio A no tiene filas"
+    if endpoint.compartida:
+        # hay filas comunes a todos; lo propio de A (su condición agregada) no debe llegar a B
+        assert str(espacio_a.condicion.pk) in ids_de_a
+        assert str(espacio_a.condicion.pk) not in ids_de_b
+        return
     assert not (ids_de_a & ids_de_b)
 
 
