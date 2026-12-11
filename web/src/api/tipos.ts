@@ -255,6 +255,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/citas/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST citas/` (`?desde=&hasta=`): la respuesta de alta y de cambio trae `cruces`. */
+        get: operations["citas_list"];
+        put?: never;
+        /** @description `GET, POST citas/` (`?desde=&hasta=`): la respuesta de alta y de cambio trae `cruces`. */
+        post: operations["citas_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/citas/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE citas/{id}/` */
+        delete: operations["citas_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE citas/{id}/` */
+        patch: operations["citas_partial_update"];
+        trace?: never;
+    };
     "/api/v1/comidas/{comida_id}/items/": {
         parameters: {
             query?: never;
@@ -1233,6 +1269,39 @@ export interface components {
             /** Format: int64 */
             anio?: number | null;
         };
+        Cita: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            paciente: string;
+            readonly paciente_nombre: string;
+            readonly paciente_edad: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            inicio: string;
+            /** Format: date-time */
+            fin: string;
+            nota?: string;
+            version?: number;
+        };
+        CitaConCruces: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: uuid */
+            paciente: string;
+            readonly paciente_nombre: string;
+            readonly paciente_edad: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            inicio: string;
+            /** Format: date-time */
+            fin: string;
+            nota?: string;
+            version?: number;
+            readonly cruces: components["schemas"]["Cita"][];
+        };
         ComidaPlan: {
             /** Format: uuid */
             readonly id: string;
@@ -1678,6 +1747,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Alimento"][];
         };
+        PaginatedCitaList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["Cita"][];
+        };
         PaginatedConsultaList: {
             /** @example 123 */
             count: number;
@@ -1782,6 +1866,23 @@ export interface components {
             readonly id?: string;
             respuestas?: unknown;
             version?: number;
+        };
+        PatchedCitaConCruces: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: uuid */
+            paciente?: string;
+            readonly paciente_nombre?: string;
+            readonly paciente_edad?: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            inicio?: string;
+            /** Format: date-time */
+            fin?: string;
+            nota?: string;
+            version?: number;
+            readonly cruces?: components["schemas"]["Cita"][];
         };
         PatchedComidaPlan: {
             /** Format: uuid */
@@ -2749,6 +2850,106 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Usuario"];
+                };
+            };
+        };
+    };
+    citas_list: {
+        parameters: {
+            query?: {
+                /** @description Primer día, inclusive. */
+                desde?: string;
+                /** @description Último día, inclusive. */
+                hasta?: string;
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCitaList"];
+                };
+            };
+        };
+    };
+    citas_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CitaConCruces"];
+                "application/x-www-form-urlencoded": components["schemas"]["CitaConCruces"];
+                "multipart/form-data": components["schemas"]["CitaConCruces"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitaConCruces"];
+                };
+            };
+        };
+    };
+    citas_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    citas_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedCitaConCruces"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedCitaConCruces"];
+                "multipart/form-data": components["schemas"]["PatchedCitaConCruces"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitaConCruces"];
                 };
             };
         };

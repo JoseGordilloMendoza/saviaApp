@@ -9,6 +9,7 @@ import ConfirmarRecuperacion from './sesion/ConfirmarRecuperacion'
 import Ingreso from './sesion/Ingreso'
 import Recuperar from './sesion/Recuperar'
 import { RutaProtegida } from './sesion/RutaProtegida'
+import Agenda from '@/modulos/agenda/Agenda'
 import AlimentosBase from '@/modulos/base-datos/Alimentos'
 import ExamenesBase from '@/modulos/base-datos/Examenes'
 import MarcoBaseDatos from '@/modulos/base-datos/MarcoBaseDatos'
@@ -54,7 +55,7 @@ export const rutas: RouteObject[] = [
               { path: 'pacientes', element: <Listado /> },
               { path: 'pacientes/nuevo', element: <NuevoPaciente /> },
               { path: 'pacientes/:pacienteId', element: <Expediente /> },
-              { path: 'agenda', element: <PaginaEnConstruccion titulo="Agenda" /> },
+              { path: 'agenda', element: <Agenda /> },
               {
                 path: 'base-de-datos',
                 element: <MarcoBaseDatos />,
