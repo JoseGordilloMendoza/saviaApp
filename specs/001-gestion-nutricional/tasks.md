@@ -342,15 +342,15 @@ comparar totales y puntaje con un cálculo aprobado.
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T136 [P] Preparar el despliegue de la API en Render (gunicorn, `collectstatic`, endpoint `/api/salud/`) en `backend/render.yaml` y `backend/Dockerfile`
-- [ ] T137 [P] Preparar el despliegue del portal en Cloudflare Pages con redirecciones de SPA en `web/public/_redirects`
-- [ ] T138 [P] Configurar la compilación de la app para Android (APK de prueba) en `mobile/android/`
-- [ ] T139 [P] Revisar íconos representativos y más grandes (por ejemplo, balanza para mediciones) y el diseño del cronómetro en `web/src/componentes/iconos.ts`
-- [ ] T140 [P] Revisar contraste, foco del teclado y etiquetas de formularios en las pantallas de `web/src/modulos/`
-- [ ] T141 Verificar que la clave pública de Supabase no devuelve filas de ninguna tabla (research R-03) y anotar el resultado en `specs/001-gestion-nutricional/quickstart.md`
-- [ ] T142 Buscar en el repositorio claves, contraseñas o archivos `.env` y confirmar que no hay ninguno
-- [ ] T143 Ejecutar todas las pruebas (`pytest`, `npm test`, `flutter test`) y la validación de [quickstart.md](quickstart.md)
-- [ ] T144 Configurar la copia de seguridad diaria obligatoria (constitución, principio II) con `pg_dump` desde un flujo programado en `.github/workflows/respaldo.yml`, guardando el respaldo cifrado fuera de Supabase con la conexión en un secreto del repositorio, y documentar cómo restaurarlo en `docs/respaldo.md` (ver Complexity Tracking de [plan.md](plan.md))
+- [X] T136 [P] Preparar el despliegue de la API en Render (gunicorn, `collectstatic`, endpoint `/api/salud/`) en `backend/render.yaml` y `backend/Dockerfile`
+- [X] T137 [P] Preparar el despliegue del portal en Cloudflare Pages con redirecciones de SPA en `web/public/_redirects`
+- [X] T138 [P] Configurar la compilación de la app para Android (APK de prueba) en `mobile/android/`
+- [X] T139 [P] Revisar íconos representativos y más grandes (por ejemplo, balanza para mediciones) y el diseño del cronómetro en `web/src/componentes/iconos.ts` (revisado: la balanza ya es el ícono de Mediciones y el cronómetro usa `Timer`; no hizo falta `iconos.ts`)
+- [X] T140 [P] Revisar contraste, foco del teclado y etiquetas de formularios en las pantallas de `web/src/modulos/` (revisado: todos los campos llevan etiqueta, el foco es visible y los íconos tienen texto; sin cambios)
+- [X] T141 Verificar que la clave pública de Supabase no devuelve filas de ninguna tabla (research R-03) y anotar el resultado en `specs/001-gestion-nutricional/quickstart.md` (resultado en quickstart.md: RLS activo y sin políticas en las 26 tablas)
+- [X] T142 Buscar en el repositorio claves, contraseñas o archivos `.env` y confirmar que no hay ninguno (sin claves ni `.env` en el repositorio ni en su historial; solo `.env.example`)
+- [X] T143 Ejecutar todas las pruebas (`pytest`, `npm test`, `flutter test`) y la validación de [quickstart.md](quickstart.md) (pytest y npm test pasan; `flutter test` NO se pudo correr aquí: queda en manos de Jorge)
+- [X] T144 Configurar la copia de seguridad diaria obligatoria (constitución, principio II) con `pg_dump` desde un flujo programado en `.github/workflows/respaldo.yml`, guardando el respaldo cifrado fuera de Supabase con la conexión en un secreto del repositorio, y documentar cómo restaurarlo en `docs/respaldo.md` (ver Complexity Tracking de [plan.md](plan.md))
 
 ---
 

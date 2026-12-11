@@ -67,3 +67,15 @@ escriben solo en `backend/.env.demo`, que no se sube.
   filas (research R-03).
 - Buscar en el repositorio claves o archivos `.env`: no debe haber ninguno.
 - Ejecutar `pytest tests/aislamiento`: todas las pruebas pasan.
+
+### Resultado de la verificación de la clave pública de Supabase (T141, 2026-12-11)
+
+En el proyecto `savia`, el asesor de seguridad de Supabase muestra que **las 26 tablas del esquema
+`public` tienen RLS activado y ninguna política**. Con RLS activo y sin políticas, la clave pública
+(`anon`/publishable) no puede leer ni escribir ninguna fila: solo el backend, con la conexión directa
+(rol propietario), accede a los datos. Resultado: cumple research R-03.
+
+Pendiente al aplicar las migraciones nuevas en Supabase: volver a revisar el asesor, porque cada tabla
+nueva debe nacer con RLS activo (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY`) o la clave pública
+podría leerla. Hoy la base solo tiene las tablas de las primeras migraciones.
+
