@@ -3,6 +3,7 @@ from django.core.cache import cache
 from rest_framework.test import APIClient
 
 from cuentas.models import Rol
+from pacientes.models import Etiqueta
 
 from .factories import (
     ConsultaFactory,
@@ -43,6 +44,7 @@ def espacio_a(db):
             "nutricionista": nutri,
             "paciente": paciente,
             "consulta": consulta,
+            "etiqueta": Etiqueta.objects.filter(nutricionista=nutri).first(),
             "cliente": cliente_de(nutri.usuario),
         },
     )
@@ -61,6 +63,7 @@ def espacio_b(db):
             "nutricionista": nutri,
             "paciente": paciente,
             "consulta": consulta,
+            "etiqueta": Etiqueta.objects.filter(nutricionista=nutri).first(),
             "cliente": cliente_de(nutri.usuario),
         },
     )
