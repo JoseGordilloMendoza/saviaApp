@@ -103,21 +103,21 @@ encontrarlos y etiquetarlos, y comprobar que la otra no puede verlos.
 
 ### Tests for User Story 1
 
-- [ ] T039 [P] [US1] Escribir pruebas de alta de paciente: adulto con consentimiento → 201; dato obligatorio faltante → 400 con `campos`; menor sin tutor o sin consentimiento → 400; DNI repetido en el espacio → 409; fecha de nacimiento futura → 400; mismo DNI en otro espacio → 201, en `backend/tests/api/test_pacientes.py`
-- [ ] T040 [P] [US1] Escribir pruebas del administrador: 403 en `pacientes/` y el panel no lista modelos de pacientes, en `backend/tests/api/test_administrador.py`
+- [X] T039 [P] [US1] Escribir pruebas de alta de paciente: adulto con consentimiento → 201; dato obligatorio faltante → 400 con `campos`; menor sin tutor o sin consentimiento → 400; DNI repetido en el espacio → 409; fecha de nacimiento futura → 400; mismo DNI en otro espacio → 201, en `backend/tests/api/test_pacientes.py`
+- [X] T040 [P] [US1] Escribir pruebas del administrador: 403 en `pacientes/` y el panel no lista modelos de pacientes, en `backend/tests/api/test_administrador.py`
 
 ### Implementation for User Story 1
 
-- [ ] T041 [P] [US1] Crear el modelo `Tutor` ("nombres, dni, parentesco, telefono, correo", obligatorios salvo un medio de contacto; `usuario_app` rol `tutor`; muchos a muchos con Paciente, "solo menores del mismo espacio") en `backend/pacientes/models.py`
-- [ ] T042 [P] [US1] Crear el modelo `Consentimiento` (`paciente`, `otorgado_por` `paciente`/`tutor`, `tutor` obligatorio si lo otorga el tutor, `version_texto`, `fecha`) en `backend/pacientes/consentimiento.py`
-- [ ] T043 [P] [US1] Crear el modelo `Etiqueta` ("nombre único por espacio, sin distinguir mayúsculas") con relación muchos a muchos con Paciente, y la señal que crea las cinco predefinidas (Control de peso, Paciente clínico, Paciente sano, Paciente fitness, Paciente online) al crear una nutricionista, en `backend/pacientes/etiquetas.py`
-- [ ] T044 [P] [US1] Crear el modelo `NotaPermanente` (una por paciente, `contenido_html` limpiado con `backend/nucleo/html.py`) en `backend/pacientes/notas.py`
-- [ ] T045 [US1] Crear el serializador de paciente con todas las validaciones de T022, consentimiento obligatorio y tutor obligatorio para menores de 18 años (FR-053), en `backend/pacientes/serializers.py`
-- [ ] T046 [US1] Crear los endpoints de pacientes (listado con filtros `q`, `etiqueta`, `estado` y columnas foto, nombre, edad, etiquetas, cumplimiento `null` y última consulta; detalle; `archivar`/`restaurar`; `etiquetas/`; `nota-permanente/`; `cuenta-app/` con contraseña temporal) y registrarlos en `backend/tests/aislamiento/endpoints.py`, en `backend/pacientes/views.py` y `backend/pacientes/urls.py`
-- [ ] T047 [P] [US1] Crear el listado de pacientes con filtros y, por fila, cumplimiento ("Sin datos"), edad, etiquetas y última consulta destacados, en `web/src/modulos/pacientes/Listado.tsx`
-- [ ] T048 [P] [US1] Crear el formulario "Nuevo paciente" centrado y sin panel lateral, con etiquetas múltiples y "Crear etiqueta", sección de tutor que aparece si es menor, consentimiento y salidas "Iniciar consulta ahora", "Agendar cita" y "Solo guardar", en `web/src/modulos/pacientes/NuevoPaciente.tsx`
-- [ ] T049 [P] [US1] Crear el expediente (ver y editar, archivar y restaurar, generar cuenta de la app mostrando la contraseña temporal una sola vez) en `web/src/modulos/pacientes/Expediente.tsx`
-- [ ] T050 [US1] Ampliar `seed_demo` con pacientes adultos ficticios, un menor con su tutor y etiquetas, en `backend/nucleo/management/commands/seed_demo.py`
+- [X] T041 [P] [US1] Crear el modelo `Tutor` ("nombres, dni, parentesco, telefono, correo", obligatorios salvo un medio de contacto; `usuario_app` rol `tutor`; muchos a muchos con Paciente, "solo menores del mismo espacio") en `backend/pacientes/models.py`
+- [X] T042 [P] [US1] Crear el modelo `Consentimiento` (`paciente`, `otorgado_por` `paciente`/`tutor`, `tutor` obligatorio si lo otorga el tutor, `version_texto`, `fecha`) en `backend/pacientes/models.py`; el registro y la versión del texto (`borrador-1`, pendiente P-12) están en `backend/pacientes/consentimiento.py`
+- [X] T043 [P] [US1] Crear el modelo `Etiqueta` ("nombre único por espacio, sin distinguir mayúsculas") con relación muchos a muchos con Paciente, y la señal que crea las cinco predefinidas (Control de peso, Paciente clínico, Paciente sano, Paciente fitness, Paciente online) al crear una nutricionista, en `backend/pacientes/etiquetas.py`
+- [X] T044 [P] [US1] Crear el modelo `NotaPermanente` (una por paciente, `contenido_html` limpiado con `backend/nucleo/html.py`) en `backend/pacientes/models.py` (se dejó junto a los demás modelos del paquete; no hay `notas.py`)
+- [X] T045 [US1] Crear el serializador de paciente con todas las validaciones de T022, consentimiento obligatorio y tutor obligatorio para menores de 18 años (FR-053), en `backend/pacientes/serializers.py`
+- [X] T046 [US1] Crear los endpoints de pacientes (listado con filtros `q`, `etiqueta`, `estado` y columnas foto, nombre, edad, etiquetas, cumplimiento `null` y última consulta; detalle; `archivar`/`restaurar`; `etiquetas/`; `nota-permanente/`; `cuenta-app/` con contraseña temporal) y registrarlos en `backend/tests/aislamiento/endpoints.py`, en `backend/pacientes/views.py` y `backend/pacientes/urls.py`
+- [X] T047 [P] [US1] Crear el listado de pacientes con filtros y, por fila, cumplimiento ("Sin datos"), edad, etiquetas y última consulta destacados, en `web/src/modulos/pacientes/Listado.tsx`
+- [X] T048 [P] [US1] Crear el formulario "Nuevo paciente" centrado y sin panel lateral, con etiquetas múltiples y "Crear etiqueta", sección de tutor que aparece si es menor, consentimiento y salidas "Iniciar consulta ahora", "Agendar cita" y "Solo guardar", en `web/src/modulos/pacientes/NuevoPaciente.tsx`
+- [X] T049 [P] [US1] Crear el expediente (ver y editar, archivar y restaurar, generar cuenta de la app mostrando la contraseña temporal una sola vez) en `web/src/modulos/pacientes/Expediente.tsx`
+- [X] T050 [US1] Ampliar `seed_demo` con pacientes adultos ficticios, un menor con su tutor y etiquetas, en `backend/nucleo/management/commands/seed_demo.py`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
