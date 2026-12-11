@@ -1,0 +1,142 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:savia/api/almacen_tokens.dart';
+import 'package:savia/api/cliente.dart';
+import 'package:savia/app.dart';
+import 'package:savia/datos/datos_app.dart';
+import 'package:savia/sesion/estado_sesion.dart';
+import 'package:savia/sesion/proveedores.dart';
+
+class AdaptadorFalso implements HttpClientAdapter {
+  AdaptadorFalso(this.rutas);
+
+  final Map<String, (int, Object?)> rutas;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    final clave = '${options.method} ${options.path.replaceFirst('/api/v1/', '')}';
+    final (estado, cuerpo) = rutas[clave] ??
+        (404, {'codigo': 'no_encontrado', 'mensaje': 'No existe', 'campos': {}});
+    return ResponseBody.fromString(
+      cuerpo == null ? '' : jsonEncode(cuerpo),
+      estado,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+Future<void> montar(
+  WidgetTester tester,
+  String rol,
+  Map<String, (int, Object?)> rutas,
+) async {
+  final almacen = AlmacenTokensMemoria();
+  await almacen.guardar(acceso: 'a', renovacion: 'r');
+  final adaptador = AdaptadorFalso({
+    'GET auth/yo/': (200, {'id': 'u1', 'correo': 'x@demo.test', 'rol': rol}),
+    ...rutas,
+  });
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        almacenTokensProvider.overrideWithValue(almacen),
+        clienteApiProvider.overrideWith((ref) {
+          final cliente = ClienteApi(
+            almacen: almacen,
+            urlBase: 'http://prueba/api/v1',
+            adaptador: adaptador,
+          );
+          ref.onDispose(cliente.cerrar);
+          return cliente;
+        }),
+      ],
+      child: const SaviaApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  test('textoCantidad no inventa números', () {
+    expect(textoCantidad({'valor': 150.0, 'unidad': 'g'}), '150 g');
+    expect(textoCantidad({'valor': 12.5, 'unidad': 'g'}), '12.5 g');
+    expect(textoCantidad({'valor': null, 'motivo': 'sin_factor'}), 'sin factor');
+    expect(textoMedida({'valor': null, 'motivo': 'sin_medida'}), 'sin medida');
+    expect(textoMedida({'medida': 'taza', 'cantidad': 1.5}), '1.5 taza');
+  });
+
+  test('la sesión decide la pantalla', () {
+    expect(redirigirSegunSesion(const SesionAnonima(), '/dieta'), '/ingreso');
+    expect(redirigirSegunSesion(const SesionAnonima(), '/recuperar'), isNull);
+    expect(
+      redirigirSegunSesion(
+        const SesionAutenticada(Usuario(id: '1', correo: 'a', rol: 'paciente')),
+        '/ingreso',
+      ),
+      '/inicio',
+    );
+  });
+
+  testWidgets('sin plan publicado la dieta avisa que aún no hay plan', (tester) async {
+    await montar(tester, 'paciente', {
+      'GET app/pacientes/': (
+        200,
+        [
+          {'id': 'p1', 'nombres': 'Ana', 'apellidos': 'Prueba'},
+        ],
+      ),
+      'GET app/pacientes/p1/inicio/': (
+        200,
+        {
+          'paciente': {'id': 'p1', 'nombres': 'Ana'},
+          'nutricionista': {'nombres': 'Dra. Rosa', 'contacto': ''},
+          'proxima_cita': null,
+          'tiene_plan': false,
+        },
+      ),
+      'GET app/pacientes/p1/dieta/': (204, null),
+    });
+    expect(find.text('Tu nutricionista aún no publica tu plan'), findsOneWidget);
+    await tester.tap(find.text('Dieta'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tu nutricionista aún no publica tu plan'), findsOneWidget);
+  });
+
+  testWidgets('un tutor con dos menores ve el selector de paciente', (tester) async {
+    await montar(tester, 'tutor', {
+      'GET app/pacientes/': (
+        200,
+        [
+          {'id': 'p1', 'nombres': 'Luis', 'apellidos': 'Prueba'},
+          {'id': 'p2', 'nombres': 'Eva', 'apellidos': 'Prueba'},
+        ],
+      ),
+      'GET app/pacientes/p1/inicio/': (
+        200,
+        {
+          'paciente': {'id': 'p1', 'nombres': 'Luis'},
+          'nutricionista': {'nombres': 'Dra. Rosa', 'contacto': ''},
+          'proxima_cita': null,
+          'tiene_plan': true,
+        },
+      ),
+    });
+    expect(find.byKey(const Key('selector-paciente')), findsOneWidget);
+    expect(find.text('Hola, Luis'), findsOneWidget);
+  });
+}
