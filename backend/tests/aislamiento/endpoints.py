@@ -166,5 +166,38 @@ ENDPOINTS += [
     Endpoint(
         "recetas/{receta}/", ("GET", "PATCH", "DELETE"), cuerpo={"version": 1, "porciones": 2}
     ),
+    # Intervención y plan de alimentación (historia 5)
+    Endpoint(
+        "consultas/{consulta}/diagnostico/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "problema": "Exceso de peso"},
+    ),
+    Endpoint("consultas/{consulta}/diagnostico/confirmar/", ("POST",)),
+    Endpoint(
+        "consultas/{consulta}/requerimiento/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "energia_kcal": 2000},
+    ),
+    Endpoint("consultas/{consulta}/planes/", ("GET", "POST"), cuerpo={}),
+    Endpoint("planes/{plan}/", ("GET", "DELETE")),
+    Endpoint("planes/{plan}/comidas/", ("POST",), cuerpo={"dia": 2, "tiempo_comida": "Almuerzo"}),
+    Endpoint("planes/{plan}/publicar/", ("POST",)),
+    Endpoint("planes/{plan_publicado}/nueva-version/", ("POST",)),
+    Endpoint("planes/{plan}/impresion/", ("GET",)),
+    Endpoint(
+        "comidas/{comida}/", ("PATCH", "DELETE"), cuerpo={"version": 1, "tiempo_comida": "Cena"}
+    ),
+    Endpoint(
+        "comidas/{comida}/items/",
+        ("POST",),
+        cuerpo=lambda e: {"tipo": "alimento", "alimento": str(e.alimento.pk), "cantidad_g": 100},
+    ),
+    Endpoint("items/{item}/", ("PATCH", "DELETE"), cuerpo={"version": 1, "cantidad_g": 80}),
+    Endpoint(
+        "configuracion/semaforo/",
+        ("GET", "PATCH"),
+        cuerpo={"version": 1, "limite_inferior": 75},
+        recurso_comun=True,
+    ),
 ]
 # Las rutas `app/` (alcance "app") se registran con la historia 6.

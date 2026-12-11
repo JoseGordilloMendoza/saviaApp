@@ -166,6 +166,63 @@ class Command(BaseCommand):
         self.stdout.write(f"Pacientes ficticios creados: {creados}")
         self._sembrar_consultas()
         call_command("importar_alimentos", stdout=self.stdout)  # base común de demostración
+        self._sembrar_planes()
+
+    def _sembrar_planes(self):
+        """Requerimiento manual y un plan semanal publicado en la última consulta de cada demo."""
+        from consultas.modelos.diagnostico import Requerimiento
+        from nutricion.alimentos.models import Alimento
+        from nutricion.planes import servicios as planes
+        from nutricion.planes.models import ComidaPlan, ItemPlan, PlanAlimentacion
+
+        creados = 0
+        comidas = [
+            ("Desayuno", [("D004", 150)]),
+            ("Almuerzo", [("D002", 200), ("D004", 150)]),
+            ("Cena", [("D002", 120)]),
+        ]
+        for paciente in Paciente.objects.filter(dni__startswith="9000", consultas__isnull=False):
+            consulta = paciente.consultas.order_by("-fecha", "-creado_en").first()
+            nutri = paciente.nutricionista
+            if PlanAlimentacion.objects.filter(consulta=consulta).exists():
+                continue
+            Requerimiento.objects.get_or_create(
+                consulta=consulta,
+                defaults={
+                    "nutricionista": nutri,
+                    "energia_kcal": 1800,
+                    "proteinas_g": 70,
+                    "carbohidratos_g": 250,
+                    "grasas_g": 55,
+                    "agua_ml": 2000,
+                },
+            )
+            plan = PlanAlimentacion.objects.create(nutricionista=nutri, consulta=consulta)
+            for dia in range(1, 8):
+                for orden, (tiempo, items) in enumerate(comidas):
+                    comida = ComidaPlan.objects.create(
+                        nutricionista=nutri, plan=plan, dia=dia, tiempo_comida=tiempo, orden=orden
+                    )
+                    for codigo, gramos in items:
+                        alimento = Alimento.objects.filter(
+                            nutricionista=None, codigo_fuente=codigo
+                        ).first()
+                        if alimento is None:
+                            continue
+                        contenido = planes.armar_contenido(
+                            plan, tipo="alimento", alimento=alimento, cantidad_g=gramos
+                        )
+                        ItemPlan.objects.create(
+                            nutricionista=nutri,
+                            comida=comida,
+                            tipo="alimento",
+                            alimento=alimento,
+                            cantidad_g=gramos,
+                            **contenido,
+                        )
+            planes.publicar(plan)
+            creados += 1
+        self.stdout.write(f"Planes de alimentación demo creados: {creados}")
 
     def _sembrar_consultas(self):
         """Dos consultas por paciente demo (la segunda copia los datos de la primera)."""

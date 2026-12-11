@@ -8,7 +8,19 @@ from django.urls import URLPattern, URLResolver, get_resolver
 
 from tests.conftest import cliente_de
 
+from ..conftest import agregar_planes
 from .endpoints import ENDPOINTS
+
+
+@pytest.fixture
+def espacio_a(espacio_a):
+    return agregar_planes(espacio_a)
+
+
+@pytest.fixture
+def espacio_b(espacio_b):
+    return agregar_planes(espacio_b)
+
 
 PRUEBAS = [(e, m) for e in ENDPOINTS for m in e.metodos if e.alcance == "nutricionista"]
 IDS = [f"{m} {e.plantilla}" for e, m in PRUEBAS]
@@ -27,6 +39,10 @@ def _url(endpoint, espacio):
         alimento_comun=espacio.alimento_comun.pk,
         receta=espacio.receta.pk,
         medida=espacio.medida.pk,
+        plan=espacio.plan.pk,
+        plan_publicado=espacio.plan_publicado.pk,
+        comida=espacio.comida.pk,
+        item=espacio.item.pk,
     )
 
 

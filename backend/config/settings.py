@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "pacientes",
     "consultas",
     "nutricion.alimentos",
+    "nutricion.planes",
 ]
 
 AUTH_USER_MODEL = "cuentas.Usuario"
@@ -174,6 +175,8 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "EstadoPacienteEnum": "pacientes.models.EstadoPaciente",
         "EstadoConsultaEnum": "consultas.models.EstadoConsulta",
+        "EstadoPlanEnum": "nutricion.planes.models.EstadoPlan",
+        "EstadoDiagnosticoEnum": "consultas.modelos.diagnostico.EstadoDiagnostico",
     },
     # El esquema solo es público en desarrollo (lo usa `npm run tipos` del portal)
     "SERVE_PERMISSIONS": [

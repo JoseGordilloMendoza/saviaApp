@@ -10,6 +10,7 @@ from consultas.modelos.notas import NotaConsulta
 from cuentas.models import Rol
 from nutricion.alimentos.models import Alimento, MedidaCasera
 from nutricion.alimentos.recetas import Receta
+from nutricion.planes.models import ComidaPlan, ItemPlan, PlanAlimentacion
 from pacientes.models import Etiqueta
 
 from .factories import (
@@ -70,6 +71,9 @@ def _armar_espacio(nombre):
     paciente = PacienteFactory(nutricionista=nutri)
     consulta = ConsultaFactory(paciente=paciente)
     examen = ExamenCatalogo.objects.get(nutricionista=nutri, clave="glucosa_ayunas")
+    alimento = Alimento.objects.create(
+        nutricionista=nutri, nombre=f"Alimento de {nombre}", estado="crudo", energia_kcal=100
+    )
     return type(
         "Espacio",
         (),
@@ -100,12 +104,7 @@ def _armar_espacio(nombre):
                 referencia_min_usada=examen.referencia_min,
                 referencia_max_usada=examen.referencia_max,
             ),
-            "alimento": Alimento.objects.create(
-                nutricionista=nutri,
-                nombre=f"Alimento de {nombre}",
-                estado="crudo",
-                energia_kcal=100,
-            ),
+            "alimento": alimento,
             "alimento_comun": Alimento.objects.create(
                 nutricionista=None, nombre=f"Común de {nombre}", estado="crudo", energia_kcal=50
             ),
@@ -114,6 +113,34 @@ def _armar_espacio(nombre):
             "cliente": cliente_de(nutri.usuario),
         },
     )
+
+
+def agregar_planes(espacio):
+    """Plan en borrador y plan publicado, en otro paciente para no alterar el historial."""
+    nutri = espacio.nutricionista
+    otro = PacienteFactory(nutricionista=nutri)
+    espacio.plan = PlanAlimentacion.objects.create(
+        nutricionista=nutri, consulta=ConsultaFactory(paciente=otro)
+    )
+    espacio.plan_publicado = PlanAlimentacion.objects.create(
+        nutricionista=nutri,
+        consulta=ConsultaFactory(paciente=otro),
+        estado="publicado",
+        limites_semaforo={"inferior": 80, "superior": 120},
+    )
+    espacio.comida = ComidaPlan.objects.create(
+        nutricionista=nutri, plan=espacio.plan, dia=1, tiempo_comida="Desayuno"
+    )
+    espacio.item = ItemPlan.objects.create(
+        nutricionista=nutri,
+        comida=espacio.comida,
+        tipo="alimento",
+        alimento=espacio.alimento,
+        nombre="Pan",
+        cantidad_g=50,
+        nutrientes={"energia_kcal": 120.0},
+    )
+    return espacio
 
 
 @pytest.fixture
