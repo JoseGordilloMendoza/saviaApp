@@ -269,21 +269,21 @@ abrir una preparación y revisar la lista de compras.
 
 ### Tests for User Story 6
 
-- [ ] T111 [P] [US6] Escribir pruebas de la app: el tutor ve solo a sus menores; otro paciente → 404; sin plan publicado → 204; un borrador no aparece, en `backend/tests/api/test_app.py`
-- [ ] T112 [P] [US6] Escribir pruebas de la lista de compras: suma de cantidades por alimento y rango de fechas; alimento sin factor marcado "sin factor de conversión", en `backend/tests/calculos/test_lista_compras.py`
+- [X] T111 [P] [US6] Escribir pruebas de la app: el tutor ve solo a sus menores; otro paciente → 404; sin plan publicado → 204; un borrador no aparece, en `backend/tests/api/test_app.py`
+- [X] T112 [P] [US6] Escribir pruebas de la lista de compras: suma de cantidades por alimento y rango de fechas; alimento sin factor marcado "sin factor de conversión", en `backend/tests/calculos/test_lista_compras.py`
 
 ### Implementation for User Story 6
 
-- [ ] T113 [US6] Implementar la lista de compras agrupando cantidades y marcando alimentos sin factor, en `backend/nutricion/calculos/lista_compras.py`
-- [ ] T114 [US6] ⛔ BLOQUEADA (P-08) Expresar la lista de compras en peso bruto: de cocido a crudo con el factor de corrección (crudo = cocido / factor) y de peso neto a bruto con el porcentaje de rendimiento (bruto = neto × 100 / rendimiento) (FR-040, RF-11), con los valores de la tabla de dosificación que envía la clienta, en `backend/nutricion/calculos/lista_compras.py`, con pruebas de casos conocidos y valores límite (factor o rendimiento ausente, cero, rendimiento de 100 %) en `backend/tests/calculos/test_lista_compras.py`
-- [ ] T115 [US6] Crear los endpoints `app/pacientes/`, `inicio/`, `dieta/`, `preparaciones/{item}/` y `lista-compras/`, y registrarlos en `backend/tests/aislamiento/endpoints.py`, en `backend/nutricion/planes/vistas_app.py`
-- [ ] T116 [P] [US6] Crear las pantallas de ingreso y recuperar contraseña en `mobile/lib/pantallas/ingreso.dart` y `mobile/lib/pantallas/recuperar.dart`
-- [ ] T117 [P] [US6] Crear la pantalla de inicio con selector de paciente para tutores en `mobile/lib/pantallas/inicio.dart`
-- [ ] T118 [P] [US6] Crear la pantalla Dieta del día, con peso crudo, peso cocido y medida casera de cada alimento, y con el mensaje "Tu nutricionista aún no publica tu plan" si no hay plan, en `mobile/lib/pantallas/dieta_dia.dart`
-- [ ] T119 [P] [US6] Crear la pantalla Detalle de preparación en `mobile/lib/pantallas/preparacion.dart`
-- [ ] T120 [P] [US6] Crear la pantalla Lista de compras con los ítems sin factor marcados en `mobile/lib/pantallas/lista_compras.dart`
-- [ ] T121 [US6] Crear la navegación con go_router y la barra inferior (Inicio, Dieta, Compras) en `mobile/lib/app.dart`
-- [ ] T122 [P] [US6] Escribir pruebas de la app (sesión, dieta vacía, selector del tutor) en `mobile/test/`
+- [X] T113 [US6] Implementar la lista de compras agrupando cantidades y marcando alimentos sin factor, en `backend/nutricion/calculos/lista_compras.py`
+- [X] T114 [US6] ⛔ BLOQUEADA (P-08) Expresar la lista de compras en peso bruto: de cocido a crudo con el factor de corrección (crudo = cocido / factor) y de peso neto a bruto con el porcentaje de rendimiento (bruto = neto × 100 / rendimiento) (FR-040, RF-11), con los valores de la tabla de dosificación que envía la clienta, en `backend/nutricion/calculos/lista_compras.py`, con pruebas de casos conocidos y valores límite (factor o rendimiento ausente, cero, rendimiento de 100 %) en `backend/tests/calculos/test_lista_compras.py` ✅ BASE PROVISIONAL (P-08: usa los factores y rendimientos que tenga cada alimento; sin ellos se marca «sin factor de conversión» o «sin rendimiento»)
+- [X] T115 [US6] Crear los endpoints `app/pacientes/`, `inicio/`, `dieta/`, `preparaciones/{item}/` y `lista-compras/`, y registrarlos en `backend/tests/aislamiento/endpoints.py`, en `backend/nutricion/planes/vistas_app.py`
+- [X] T116 [P] [US6] Crear las pantallas de ingreso y recuperar contraseña en `mobile/lib/pantallas/ingreso.dart` y `mobile/lib/pantallas/recuperar.dart` ✅ escrito sin poder ejecutar Flutter aquí: falta `flutter analyze` y `flutter test` (T038)
+- [X] T117 [P] [US6] Crear la pantalla de inicio con selector de paciente para tutores en `mobile/lib/pantallas/inicio.dart` ✅ escrito sin poder ejecutar Flutter aquí: falta `flutter analyze` y `flutter test` (T038)
+- [X] T118 [P] [US6] Crear la pantalla Dieta del día, con peso crudo, peso cocido y medida casera de cada alimento, y con el mensaje "Tu nutricionista aún no publica tu plan" si no hay plan, en `mobile/lib/pantallas/dieta_dia.dart` ✅ escrito sin poder ejecutar Flutter aquí: falta `flutter analyze` y `flutter test` (T038)
+- [X] T119 [P] [US6] Crear la pantalla Detalle de preparación en `mobile/lib/pantallas/preparacion.dart` ✅ escrito sin poder ejecutar Flutter aquí: falta `flutter analyze` y `flutter test` (T038)
+- [X] T120 [P] [US6] Crear la pantalla Lista de compras con los ítems sin factor marcados en `mobile/lib/pantallas/lista_compras.dart` ✅ escrito sin poder ejecutar Flutter aquí: falta `flutter analyze` y `flutter test` (T038)
+- [X] T121 [US6] Crear la navegación con go_router y la barra inferior (Inicio, Dieta, Compras) en `mobile/lib/app.dart` ✅ escrito sin poder ejecutar Flutter aquí: falta `flutter analyze` y `flutter test` (T038)
+- [X] T122 [P] [US6] Escribir pruebas de la app (sesión, dieta vacía, selector del tutor) en `mobile/test/` ✅ escrito sin poder ejecutar Flutter aquí: falta `flutter analyze` y `flutter test` (T038)
 
 **Checkpoint**: Portal y app funcionan juntos con un plan publicado
 
