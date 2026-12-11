@@ -10,6 +10,9 @@ import Ingreso from './sesion/Ingreso'
 import Recuperar from './sesion/Recuperar'
 import { RutaProtegida } from './sesion/RutaProtegida'
 import MarcoConsulta from '@/modulos/consulta/MarcoConsulta'
+import Expediente from '@/modulos/pacientes/Expediente'
+import Listado from '@/modulos/pacientes/Listado'
+import NuevoPaciente from '@/modulos/pacientes/NuevoPaciente'
 
 function Raiz() {
   return (
@@ -43,7 +46,9 @@ export const rutas: RouteObject[] = [
                   />
                 ),
               },
-              { path: 'pacientes', element: <PaginaEnConstruccion titulo="Pacientes" /> },
+              { path: 'pacientes', element: <Listado /> },
+              { path: 'pacientes/nuevo', element: <NuevoPaciente /> },
+              { path: 'pacientes/:pacienteId', element: <Expediente /> },
               { path: 'agenda', element: <PaginaEnConstruccion titulo="Agenda" /> },
               { path: 'base-de-datos', element: <PaginaEnConstruccion titulo="Base de datos" /> },
               { path: 'configuracion', element: <PaginaEnConstruccion titulo="Configuración" /> },

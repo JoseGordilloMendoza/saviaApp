@@ -151,6 +151,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/etiquetas/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST etiquetas/`. Lista corta del espacio: sin paginar. */
+        get: operations["etiquetas_list"];
+        put?: never;
+        /** @description `GET, POST etiquetas/`. Lista corta del espacio: sin paginar. */
+        post: operations["etiquetas_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/etiquetas/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description `PATCH, DELETE etiquetas/{id}/`. Borrarla la quita de los pacientes, no los borra. */
+        delete: operations["etiquetas_destroy"];
+        options?: never;
+        head?: never;
+        /** @description `PATCH, DELETE etiquetas/{id}/`. Borrarla la quita de los pacientes, no los borra. */
+        patch: operations["etiquetas_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/pacientes/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, POST pacientes/` */
+        get: operations["pacientes_list"];
+        put?: never;
+        /** @description `GET, POST pacientes/` */
+        post: operations["pacientes_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pacientes/{paciente_id}/consultas/": {
         parameters: {
             query?: never;
@@ -169,10 +223,103 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pacientes/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH pacientes/{id}/` */
+        get: operations["pacientes_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH pacientes/{id}/` */
+        patch: operations["pacientes_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/archivar/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST pacientes/{id}/archivar/`: no borra nada, solo lo saca del listado. */
+        post: operations["pacientes_archivar_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/cuenta-app/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST pacientes/{id}/cuenta-app/`: crea o reinicia la cuenta con contraseña temporal. */
+        post: operations["pacientes_cuenta_app_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/nota-permanente/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PUT pacientes/{id}/nota-permanente/` */
+        get: operations["pacientes_nota_permanente_retrieve"];
+        /** @description `GET, PUT pacientes/{id}/nota-permanente/` */
+        put: operations["pacientes_nota_permanente_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/pacientes/{id}/restaurar/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST pacientes/{id}/restaurar/` */
+        post: operations["pacientes_restaurar_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * @description * `creada` - creada
+         *     * `reiniciada` - reiniciada
+         * @enum {string}
+         */
+        AccionEnum: "creada" | "reiniciada";
         CambiarContrasena: {
             contrasena_actual: string;
             contrasena_nueva: string;
@@ -181,6 +328,16 @@ export interface components {
             uid: string;
             token: string;
             contrasena_nueva: string;
+        };
+        /** @description Quién acepta el tratamiento de datos. La versión del texto la fija el servidor. */
+        ConsentimientoEntrada: {
+            otorgado_por: components["schemas"]["OtorgadoPorEnum"];
+        };
+        ConsentimientoSalida: {
+            readonly otorgado_por: components["schemas"]["OtorgadoPorEnum"];
+            readonly version_texto: string;
+            /** Format: date-time */
+            readonly fecha: string;
         };
         Consulta: {
             /** Format: uuid */
@@ -196,7 +353,7 @@ export interface components {
             readonly fin: string | null;
             readonly grupo_etario: components["schemas"]["GrupoEtarioEnum"];
             readonly grupo_etario_nombre: string;
-            readonly estado: components["schemas"]["EstadoEnum"];
+            readonly estado: components["schemas"]["EstadoConsultaEnum"];
             readonly duracion_segundos: number | null;
             /** Format: date-time */
             readonly creado_en: string;
@@ -204,12 +361,46 @@ export interface components {
             readonly actualizado_en: string;
             version?: number;
         };
+        CuentaAppEntrada: {
+            /** Format: email */
+            correo?: string;
+            /** Format: uuid */
+            tutor?: string;
+        };
+        CuentaAppSalida: {
+            /** Format: email */
+            correo: string;
+            rol: string;
+            accion: components["schemas"]["AccionEnum"];
+            contrasena_temporal: string;
+        };
+        Edad: {
+            anios: number;
+            meses: number;
+        };
         /**
          * @description * `abierta` - Abierta
          *     * `terminada` - Terminada
          * @enum {string}
          */
-        EstadoEnum: "abierta" | "terminada";
+        EstadoConsultaEnum: "abierta" | "terminada";
+        /**
+         * @description * `activo` - Activo
+         *     * `archivado` - Archivado
+         * @enum {string}
+         */
+        EstadoPacienteEnum: "activo" | "archivado";
+        Etiqueta: {
+            /** Format: uuid */
+            readonly id: string;
+            nombre: string;
+            version?: number;
+        };
+        EtiquetaResumen: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly nombre: string;
+        };
         /**
          * @description * `bebe_menor` - Bebé menor (0 a 11 meses)
          *     * `bebe_mayor` - Bebé mayor (1 año a 2 años 11 meses)
@@ -226,6 +417,16 @@ export interface components {
             /** Format: email */
             correo: string;
             contrasena: string;
+        };
+        NotaPermanenteEntrada: {
+            contenido_html: string;
+            version?: number;
+        };
+        NotaPermanenteSalida: {
+            contenido_html: string;
+            version: number | null;
+            /** Format: date-time */
+            actualizado_en: string | null;
         };
         Nutricionista: {
             /** Format: uuid */
@@ -244,6 +445,70 @@ export interface components {
              */
             readonly limite_superior: string;
         };
+        /**
+         * @description * `paciente` - Paciente
+         *     * `tutor` - Tutor
+         * @enum {string}
+         */
+        OtorgadoPorEnum: "paciente" | "tutor";
+        /** @description Alta, expediente y edición. El alta exige consentimiento y, si es menor, tutor. */
+        Paciente: {
+            /** Format: uuid */
+            readonly id: string;
+            nombres: string;
+            apellidos: string;
+            readonly nombre_completo: string;
+            /** Format: date */
+            fecha_nacimiento: string;
+            readonly edad: components["schemas"]["Edad"];
+            readonly es_menor: boolean;
+            sexo: components["schemas"]["SexoEnum"];
+            dni: string;
+            telefono?: string;
+            whatsapp?: string;
+            correo?: string;
+            direccion?: string;
+            distrito?: string;
+            provincia?: string;
+            region?: string;
+            pais?: string;
+            motivo?: string;
+            anotaciones?: string;
+            gestante?: boolean;
+            lactancia?: boolean;
+            readonly estado: components["schemas"]["EstadoPacienteEnum"];
+            etiquetas?: string[];
+            readonly tutores: components["schemas"]["Tutor"][];
+            tutor?: components["schemas"]["Tutor"];
+            consentimiento?: components["schemas"]["ConsentimientoEntrada"];
+            readonly consentimiento_vigente: components["schemas"]["ConsentimientoSalida"] | null;
+            readonly tiene_cuenta_app: boolean;
+            /** Format: double */
+            readonly cumplimiento: number | null;
+            /** Format: date */
+            readonly ultima_consulta: string | null;
+            /** Format: date-time */
+            readonly creado_en: string;
+            /** Format: date-time */
+            readonly actualizado_en: string;
+            version?: number;
+        };
+        /** @description Fila del listado (FR-008): nombre, edad, etiquetas, cumplimiento y última consulta. */
+        PacienteLista: {
+            /** Format: uuid */
+            readonly id: string;
+            readonly nombres: string;
+            readonly apellidos: string;
+            readonly nombre_completo: string;
+            readonly edad: components["schemas"]["Edad"];
+            readonly es_menor: boolean;
+            readonly etiquetas: components["schemas"]["EtiquetaResumen"][];
+            /** Format: double */
+            readonly cumplimiento: number | null;
+            /** Format: date */
+            readonly ultima_consulta: string | null;
+            readonly estado: components["schemas"]["EstadoPacienteEnum"];
+        };
         PaginatedConsultaList: {
             /** @example 123 */
             count: number;
@@ -259,6 +524,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Consulta"][];
         };
+        PaginatedPacienteListaList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["PacienteLista"][];
+        };
         PatchedConsulta: {
             /** Format: uuid */
             readonly id?: string;
@@ -273,8 +553,56 @@ export interface components {
             readonly fin?: string | null;
             readonly grupo_etario?: components["schemas"]["GrupoEtarioEnum"];
             readonly grupo_etario_nombre?: string;
-            readonly estado?: components["schemas"]["EstadoEnum"];
+            readonly estado?: components["schemas"]["EstadoConsultaEnum"];
             readonly duracion_segundos?: number | null;
+            /** Format: date-time */
+            readonly creado_en?: string;
+            /** Format: date-time */
+            readonly actualizado_en?: string;
+            version?: number;
+        };
+        PatchedEtiqueta: {
+            /** Format: uuid */
+            readonly id?: string;
+            nombre?: string;
+            version?: number;
+        };
+        /** @description Alta, expediente y edición. El alta exige consentimiento y, si es menor, tutor. */
+        PatchedPaciente: {
+            /** Format: uuid */
+            readonly id?: string;
+            nombres?: string;
+            apellidos?: string;
+            readonly nombre_completo?: string;
+            /** Format: date */
+            fecha_nacimiento?: string;
+            readonly edad?: components["schemas"]["Edad"];
+            readonly es_menor?: boolean;
+            sexo?: components["schemas"]["SexoEnum"];
+            dni?: string;
+            telefono?: string;
+            whatsapp?: string;
+            correo?: string;
+            direccion?: string;
+            distrito?: string;
+            provincia?: string;
+            region?: string;
+            pais?: string;
+            motivo?: string;
+            anotaciones?: string;
+            gestante?: boolean;
+            lactancia?: boolean;
+            readonly estado?: components["schemas"]["EstadoPacienteEnum"];
+            etiquetas?: string[];
+            readonly tutores?: components["schemas"]["Tutor"][];
+            tutor?: components["schemas"]["Tutor"];
+            consentimiento?: components["schemas"]["ConsentimientoEntrada"];
+            readonly consentimiento_vigente?: components["schemas"]["ConsentimientoSalida"] | null;
+            readonly tiene_cuenta_app?: boolean;
+            /** Format: double */
+            readonly cumplimiento?: number | null;
+            /** Format: date */
+            readonly ultima_consulta?: string | null;
             /** Format: date-time */
             readonly creado_en?: string;
             /** Format: date-time */
@@ -296,6 +624,21 @@ export interface components {
          * @enum {string}
          */
         RolEnum: "administrador" | "nutricionista" | "paciente" | "tutor";
+        /**
+         * @description * `femenino` - Femenino
+         *     * `masculino` - Masculino
+         * @enum {string}
+         */
+        SexoEnum: "femenino" | "masculino";
+        Tutor: {
+            /** Format: uuid */
+            readonly id: string;
+            nombres: string;
+            dni: string;
+            parentesco: string;
+            telefono?: string;
+            correo?: string;
+        };
         Usuario: {
             /** Format: uuid */
             readonly id: string;
@@ -554,6 +897,146 @@ export interface operations {
             };
         };
     };
+    etiquetas_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Etiqueta"][];
+                };
+            };
+        };
+    };
+    etiquetas_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Etiqueta"];
+                "application/x-www-form-urlencoded": components["schemas"]["Etiqueta"];
+                "multipart/form-data": components["schemas"]["Etiqueta"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Etiqueta"];
+                };
+            };
+        };
+    };
+    etiquetas_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    etiquetas_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEtiqueta"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEtiqueta"];
+                "multipart/form-data": components["schemas"]["PatchedEtiqueta"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Etiqueta"];
+                };
+            };
+        };
+    };
+    pacientes_list: {
+        parameters: {
+            query?: {
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedPacienteListaList"];
+                };
+            };
+        };
+    };
+    pacientes_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Paciente"];
+                "application/x-www-form-urlencoded": components["schemas"]["Paciente"];
+                "multipart/form-data": components["schemas"]["Paciente"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Paciente"];
+                };
+            };
+        };
+    };
     pacientes_consultas_list: {
         parameters: {
             query?: {
@@ -603,6 +1086,179 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Consulta"];
+                };
+            };
+        };
+    };
+    pacientes_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Paciente"];
+                };
+            };
+        };
+    };
+    pacientes_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPaciente"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPaciente"];
+                "multipart/form-data": components["schemas"]["PatchedPaciente"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Paciente"];
+                };
+            };
+        };
+    };
+    pacientes_archivar_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Paciente"];
+                };
+            };
+        };
+    };
+    pacientes_cuenta_app_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CuentaAppEntrada"];
+                "application/x-www-form-urlencoded": components["schemas"]["CuentaAppEntrada"];
+                "multipart/form-data": components["schemas"]["CuentaAppEntrada"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CuentaAppSalida"];
+                };
+            };
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CuentaAppSalida"];
+                };
+            };
+        };
+    };
+    pacientes_nota_permanente_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotaPermanenteSalida"];
+                };
+            };
+        };
+    };
+    pacientes_nota_permanente_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotaPermanenteEntrada"];
+                "application/x-www-form-urlencoded": components["schemas"]["NotaPermanenteEntrada"];
+                "multipart/form-data": components["schemas"]["NotaPermanenteEntrada"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NotaPermanenteSalida"];
+                };
+            };
+        };
+    };
+    pacientes_restaurar_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Paciente"];
                 };
             };
         };
