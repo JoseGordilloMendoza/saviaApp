@@ -4,6 +4,13 @@ import { buscarModulo, buscarSubmodulo, primeraRuta } from './modulos'
 import { EstiloVidaPantalla } from './clinicos/EstiloVida'
 import { ExamenesPantalla } from './clinicos/Examenes'
 import { HistoriaClinicaPantalla } from './clinicos/HistoriaClinica'
+import { MedicionesPantalla } from './clinicos/Mediciones'
+import {
+  Bioimpedancia,
+  ComposicionCorporal,
+  PruebasFisicas,
+  SignosFisicos,
+} from './estructura/Modulo2'
 import { MedicamentosPantalla } from './clinicos/Medicamentos'
 import { ResumenPantalla } from './clinicos/Resumen'
 import { SignosVitalesPantalla } from './clinicos/SignosVitales'
@@ -20,6 +27,11 @@ export const PANTALLAS: Record<string, ComponentType> = {
   'evaluacion/medicamentos': MedicamentosPantalla,
   'evaluacion/examenes': ExamenesPantalla,
   'evaluacion/estilo-de-vida': EstiloVidaPantalla,
+  'fisica/mediciones': MedicionesPantalla,
+  'fisica/composicion-corporal': ComposicionCorporal,
+  'fisica/bioimpedancia': Bioimpedancia,
+  'fisica/signos-fisicos': SignosFisicos,
+  'fisica/pruebas-fisicas': PruebasFisicas,
 }
 
 export function PantallaSubmodulo() {

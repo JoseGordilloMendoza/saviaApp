@@ -134,4 +134,83 @@ describe('módulos clínicos', () => {
     montar('/consulta/c1/evaluacion/estilo-de-vida')
     expect(await screen.findAllByText(/Provisional \(P-03\)/)).not.toHaveLength(0)
   })
+
+  it('mediciones: muestra el IMC provisional y avisa si el paciente no es adulto', async () => {
+    const base = {
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+    }
+    const medida = {
+      id: 'm1',
+      talla_cm: 158.5,
+      peso_actual: 68.4,
+      peso_usual: null,
+      peso_minimo: null,
+      peso_maximo: null,
+      cintura: null,
+      cadera: null,
+      muneca: null,
+      diametro_humeral: null,
+      metodo_peso_ideal: '',
+      version: 1,
+    }
+    simular({
+      ...base,
+      'GET consultas/c1/mediciones/': {
+        ...medida,
+        calculos: {
+          disponible: true,
+          imc: { valor: 27.2, unidad: 'kg/m²', clasificacion: 'Sobrepeso', provisional: true },
+          diferencia_peso_usual: { valor: null, motivo: 'falta_peso_usual' },
+          peso_inicial: { valor: 68.4, unidad: 'kg' },
+          variacion: { valor: 0, unidad: 'kg' },
+          amplitud: { valor: null, motivo: 'falta_peso_maximo' },
+          cintura: { valor: null, motivo: 'falta_cintura' },
+          cintura_talla: { valor: null, motivo: 'falta_cintura' },
+          cintura_cadera: { valor: null, motivo: 'falta_cintura' },
+          complexion: { valor: null, motivo: 'falta_muneca' },
+          porcentaje_grasa: {
+            rfm: { valor: null, motivo: 'falta_cintura' },
+            indice_antropometrico: { valor: null, motivo: 'pendiente_definicion' },
+            promedio: { valor: null, motivo: 'falta_cintura' },
+            clasificacion: null,
+            escala: [],
+          },
+          peso_ideal: { valor: null, motivo: 'elige_un_metodo' },
+          metodos_peso_ideal: ['imc', 'grasa_ideal', 'frisancho'],
+        },
+      },
+    })
+    montar('/consulta/c1/fisica/mediciones')
+    expect(await screen.findByText(/Sobrepeso/)).toBeInTheDocument()
+    expect(screen.getAllByText('Provisional').length).toBeGreaterThan(0)
+  })
+
+  it('mediciones: un grupo no adulto guarda medidas pero no muestra cálculos', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+      'GET consultas/c1/mediciones/': {
+        id: 'm1',
+        talla_cm: 120,
+        peso_actual: 25,
+        peso_usual: null,
+        peso_minimo: null,
+        peso_maximo: null,
+        cintura: null,
+        cadera: null,
+        muneca: null,
+        diametro_humeral: null,
+        metodo_peso_ideal: '',
+        version: 1,
+        calculos: { disponible: false, motivo: 'solo_adultos' },
+      },
+    })
+    montar('/consulta/c1/fisica/mediciones')
+    expect(
+      await screen.findByText(/no hay cálculos ni interpretación automáticos/),
+    ).toBeInTheDocument()
+  })
 })

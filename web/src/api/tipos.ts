@@ -206,6 +206,24 @@ export interface paths {
         patch: operations["consultas_medicamentos_partial_update"];
         trace?: never;
     };
+    "/api/v1/consultas/{consulta_id}/mediciones/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET, PATCH consultas/{id}/mediciones/`: medidas y cálculos (solo adultos). */
+        get: operations["consultas_mediciones_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET, PATCH consultas/{id}/mediciones/`: medidas y cálculos (solo adultos). */
+        patch: operations["consultas_mediciones_partial_update"];
+        trace?: never;
+    };
     "/api/v1/consultas/{consulta_id}/nota/": {
         parameters: {
             query?: never;
@@ -805,6 +823,34 @@ export interface components {
             tiempo_uso?: string;
             version?: number;
         };
+        MedicionBasica: {
+            /** Format: uuid */
+            readonly id: string;
+            /** Format: double */
+            talla_cm?: number | null;
+            /** Format: double */
+            peso_actual?: number | null;
+            /** Format: double */
+            peso_usual?: number | null;
+            /** Format: double */
+            peso_minimo?: number | null;
+            /** Format: double */
+            peso_maximo?: number | null;
+            /** Format: double */
+            cintura?: number | null;
+            /** Format: double */
+            cadera?: number | null;
+            /** Format: double */
+            muneca?: number | null;
+            /** Format: double */
+            diametro_humeral?: number | null;
+            metodo_peso_ideal?: string;
+            confirmar_fuera_de_rango?: boolean;
+            readonly calculos: {
+                [key: string]: unknown;
+            };
+            version?: number;
+        };
         /**
          * @description * `estandar` - Estándar
          *     * `especifico` - Específico
@@ -1053,6 +1099,34 @@ export interface components {
             frecuencia?: string;
             horario?: string;
             tiempo_uso?: string;
+            version?: number;
+        };
+        PatchedMedicionBasica: {
+            /** Format: uuid */
+            readonly id?: string;
+            /** Format: double */
+            talla_cm?: number | null;
+            /** Format: double */
+            peso_actual?: number | null;
+            /** Format: double */
+            peso_usual?: number | null;
+            /** Format: double */
+            peso_minimo?: number | null;
+            /** Format: double */
+            peso_maximo?: number | null;
+            /** Format: double */
+            cintura?: number | null;
+            /** Format: double */
+            cadera?: number | null;
+            /** Format: double */
+            muneca?: number | null;
+            /** Format: double */
+            diametro_humeral?: number | null;
+            metodo_peso_ideal?: string;
+            confirmar_fuera_de_rango?: boolean;
+            readonly calculos?: {
+                [key: string]: unknown;
+            };
             version?: number;
         };
         PatchedNotaConsulta: {
@@ -1645,6 +1719,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Medicamento"];
+                };
+            };
+        };
+    };
+    consultas_mediciones_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedicionBasica"];
+                };
+            };
+        };
+    };
+    consultas_mediciones_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                consulta_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMedicionBasica"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMedicionBasica"];
+                "multipart/form-data": components["schemas"]["PatchedMedicionBasica"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MedicionBasica"];
                 };
             };
         };
