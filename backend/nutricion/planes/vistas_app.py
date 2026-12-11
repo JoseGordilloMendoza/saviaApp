@@ -4,6 +4,7 @@ from datetime import date, timedelta
 
 from django.db.models import Q
 from django.http import Http404
+from django.utils import timezone
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -90,6 +91,7 @@ class InicioDeAppVista(_VistaDeApp):
         paciente = self.paciente()
         nutricionista = paciente.nutricionista
         plan = plan_publicado(paciente)
+        cita = paciente.citas.filter(fin__gte=timezone.now()).order_by("inicio").first()
         return Response(
             {
                 "paciente": {"id": str(paciente.id), "nombres": paciente.nombres},
@@ -97,7 +99,9 @@ class InicioDeAppVista(_VistaDeApp):
                     "nombres": nutricionista.nombres,
                     "contacto": nutricionista.contacto,
                 },
-                "proxima_cita": None,  # llega con la agenda (historia 8)
+                "proxima_cita": (
+                    {"inicio": cita.inicio, "fin": cita.fin, "nota": cita.nota} if cita else None
+                ),
                 "tiene_plan": plan is not None,
             }
         )

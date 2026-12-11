@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import citas, views
 
 urlpatterns = [
     path("pacientes/", views.PacientesVista.as_view(), name="pacientes"),
@@ -25,6 +25,8 @@ urlpatterns = [
         views.CuentaAppVista.as_view(),
         name="paciente-cuenta-app",
     ),
+    path("citas/", citas.CitasVista.as_view(), name="citas"),
+    path("citas/<uuid:pk>/", citas.CitaDetalleVista.as_view(), name="cita-detalle"),
     path("etiquetas/", views.EtiquetasVista.as_view(), name="etiquetas"),
     path("etiquetas/<uuid:pk>/", views.EtiquetaDetalleVista.as_view(), name="etiqueta-detalle"),
 ]

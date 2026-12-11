@@ -60,6 +60,17 @@ ENDPOINTS: list[Endpoint] = [
     Endpoint(
         "pacientes/{paciente}/cuenta-app/", ("POST",), cuerpo={"correo": "cuenta@ejemplo.test"}
     ),
+    Endpoint(
+        "citas/",
+        ("GET", "POST"),
+        cuerpo=lambda e: {
+            "paciente": str(e.paciente.pk),
+            "inicio": "2030-01-10T10:00:00-05:00",
+            "fin": "2030-01-10T10:30:00-05:00",
+        },
+        coleccion=True,
+    ),
+    Endpoint("citas/{cita}/", ("PATCH", "DELETE"), cuerpo={"version": 1, "nota": "Cambio"}),
     Endpoint("etiquetas/", ("GET", "POST"), cuerpo={"nombre": "Etiqueta nueva"}, coleccion=True),
     Endpoint(
         "etiquetas/{etiqueta}/", ("PATCH", "DELETE"), cuerpo={"version": 1, "nombre": "Renombrada"}

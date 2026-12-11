@@ -43,6 +43,7 @@ def _url(endpoint, espacio):
         plan_publicado=espacio.plan_publicado.pk,
         comida=espacio.comida.pk,
         item=espacio.item.pk,
+        cita=espacio.cita.pk,
         item_recordatorio=espacio.item_recordatorio.pk,
     )
 

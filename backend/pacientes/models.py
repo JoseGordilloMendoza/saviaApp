@@ -180,3 +180,6 @@ class NotaPermanente(ModeloEspacio):
 
     def __str__(self):
         return f"Nota permanente de {self.paciente}"
+
+
+from . import citas  # noqa: E402, F401  (registra el modelo Cita)

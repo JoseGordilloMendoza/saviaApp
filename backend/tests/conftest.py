@@ -12,6 +12,7 @@ from cuentas.models import Rol
 from nutricion.alimentos.models import Alimento, MedidaCasera
 from nutricion.alimentos.recetas import Receta
 from nutricion.planes.models import ComidaPlan, ItemPlan, PlanAlimentacion
+from pacientes.citas import Cita
 from pacientes.models import Etiqueta
 
 from .factories import (
@@ -140,6 +141,12 @@ def agregar_planes(espacio):
         nombre="Pan",
         cantidad_g=50,
         nutrientes={"energia_kcal": 120.0},
+    )
+    espacio.cita = Cita.objects.create(
+        nutricionista=nutri,
+        paciente=espacio.paciente,
+        inicio="2030-02-01T09:00:00-05:00",
+        fin="2030-02-01T09:30:00-05:00",
     )
     espacio.item_recordatorio = ItemRecordatorio.objects.create(
         nutricionista=nutri,
