@@ -9,3 +9,5 @@ dj-database-url==3.1.2
 environs==15.2.0
 nh3==0.3.8
 supabase==2.34.1
+gunicorn==27.0.1
+whitenoise==6.12.0
