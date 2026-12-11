@@ -1,0 +1,51 @@
+# Copia de seguridad diaria de la base de datos (constitución, principio II).
+# Se guarda cifrada como artefacto de GitHub, es decir, FUERA de Supabase.
+# Secretos del repositorio (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL  conexión directa a PostgreSQL de Supabase (nunca se escribe en este archivo)
+#   RESPALDO_CLAVE   frase larga con la que se cifra el respaldo; guárdala también fuera de GitHub
+name: Respaldo diario
+
+on:
+  schedule:
+    - cron: "17 7 * * *" # 02:17 hora de Perú
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Instalar pg_dump 17 (debe ser igual o más nuevo que el servidor)
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -q
+          sudo apt-get install -y -q postgresql-client-17
+
+      - name: Volcar y cifrar
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          RESPALDO_CLAVE: ${{ secrets.RESPALDO_CLAVE }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL" && test -n "$RESPALDO_CLAVE"
+          fecha=$(date -u +%Y%m%d-%H%M)
+          # Solo el esquema `public` (los datos de SAVIA); sin dueños ni permisos de Supabase
+          pg_dump "$SUPABASE_DB_URL" --schema=public --no-owner --no-privileges --format=custom --file=savia.dump
+          test -s savia.dump
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$RESPALDO_CLAVE" \
+              --symmetric --cipher-algo AES256 --output "savia-$fecha.dump.gpg" savia.dump
+          rm -f savia.dump
+          echo "ARCHIVO=savia-$fecha.dump.gpg" >> "$GITHUB_ENV"
+
+      - name: Guardar fuera de Supabase
+        uses: actions/upload-artifact@v4
+        with:
+          name: respaldo-savia
+          path: ${{ env.ARCHIVO }}
+          retention-days: 30
+          if-no-files-found: error
