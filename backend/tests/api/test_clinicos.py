@@ -1,5 +1,9 @@
 """Módulos 1.1 a 1.5 y resumen de la consulta (historia 2)."""
 
+from django.utils import timezone
+
+from nutricion.planes.models import ComidaPlan, ItemPlan, PlanAlimentacion
+
 BASE = "/api/v1/consultas"
 
 
@@ -234,3 +238,59 @@ def test_resumen_con_datos_y_sin_datos(espacio_a):
     assert d["diagnosticos"][0]["condicion"] == "Hipotiroidismo"
     assert d["medicamentos"] == ["Metformina"] and d["suplementos"] == ["Vitamina D"]
     assert d["actividad_fisica"]["nivel"] == "Activo"
+
+
+def test_resumen_trae_las_medidas_y_la_dieta_vigente_como_promedio_diario(espacio_a):
+    assert espacio_a.cliente.get(_url(espacio_a, "resumen")).data["intervencion"] is None
+    _patch(espacio_a, "mediciones", talla_cm=160, peso_actual=70, cintura=80)
+
+    plan = PlanAlimentacion.objects.create(
+        nutricionista=espacio_a.nutricionista,
+        consulta=espacio_a.consulta,
+        estado="publicado",
+        publicado_en=timezone.now(),
+    )
+    for dia, energia in ((1, 1000), (2, 2000)):
+        comida = ComidaPlan.objects.create(
+            nutricionista=espacio_a.nutricionista, plan=plan, dia=dia, tiempo_comida="Almuerzo"
+        )
+        ItemPlan.objects.create(
+            nutricionista=espacio_a.nutricionista,
+            comida=comida,
+            tipo="alimento",
+            nombre="Ficticio",
+            cantidad_g=100,
+            nutrientes={
+                "energia_kcal": energia,
+                "proteinas_g": 50,
+                "carbohidratos_g": 100,
+                "grasas_g": None,
+                "fibra_g": 0,
+            },
+        )
+
+    datos = espacio_a.cliente.get(_url(espacio_a, "resumen")).data
+    medidas = datos["antropometria"]
+    assert medidas["talla"]["valor"] == 160 and medidas["cintura_medida"]["valor"] == 80
+    assert medidas["porcentaje_grasa"]["valor"] == 36
+    assert medidas["porcentaje_grasa"]["clasificacion"] == "Alto"
+
+    dieta = datos["intervencion"]
+    assert dieta["dias"] == 2
+    assert dieta["promedio_diario"]["energia_kcal"]["valor"] == 1500
+    assert dieta["promedio_diario"]["proteinas_g"]["valor"] == 50
+    # Un macronutriente sin dato nunca cuenta como cero.
+    assert dieta["promedio_diario"]["grasas_g"]["valor"] is None
+    assert dieta["porcentajes"]["proteinas_g"]["valor"] is None
+
+
+def test_resumen_muestra_la_actividad_del_modo_vigente(espacio_a):
+    _patch(espacio_a, "estilo-vida", nivel="poco_activo")
+    _patch(
+        espacio_a,
+        "estilo-vida",
+        modo="especifico",
+        actividades=[{"tipo": "Dormir", "horas": 8}],
+    )
+    actual = espacio_a.cliente.get(_url(espacio_a, "resumen")).data["actividad_fisica"]
+    assert actual["nivel"] is None and actual["horas"] == 8

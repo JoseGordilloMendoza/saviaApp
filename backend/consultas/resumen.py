@@ -1,9 +1,10 @@
 """Datos del resumen de la consulta (FR-012), ya calculados para mostrarlos."""
 
-from nutricion.calculos import actividad
+from nutricion.calculos import actividad, grasa, nutrientes
 from nutricion.calculos import antropometria as antro
+from nutricion.planes.servicios import plan_publicado, promedio_diario
 
-from .modelos.estilo_vida import EstiloVida
+from .modelos.estilo_vida import EstiloVida, ModoActividad
 from .modelos.historia_clinica import HistoriaClinica
 from .modelos.mediciones import MedicionBasica
 from .modelos.signos_vitales import SignosVitales
@@ -14,14 +15,51 @@ def _sin_dato(motivo: str) -> dict:
     return {"valor": None, "motivo": motivo}
 
 
+def _medida(valor, unidad: str, motivo: str) -> dict:
+    return _sin_dato(motivo) if valor is None else antro.con_valor(valor, unidad)
+
+
 def _antropometria(consulta: Consulta, medicion) -> dict | None:
-    """IMC y cintura para el resumen; `None` si no hay medidas o el paciente no es adulto."""
-    if medicion is None or consulta.grupo_etario != "adulto":
+    """Medidas del resumen (FR-012). Lo calculado solo se entrega para adultos."""
+    if medicion is None:
         return None
     sexo = consulta.paciente.sexo
+    medidas = {
+        "talla": _medida(medicion.talla_cm, "cm", "falta_talla"),
+        "cintura_medida": _medida(medicion.cintura, "cm", "falta_cintura"),
+    }
+    if consulta.grupo_etario != "adulto":
+        solo_adultos = _sin_dato("solo_adultos")
+        return {
+            **medidas,
+            "imc": solo_adultos,
+            "cintura": solo_adultos,
+            "porcentaje_grasa": solo_adultos,
+        }
+    estimada = grasa.porcentaje_grasa(medicion.talla_cm, medicion.cintura, sexo)
     return {
+        **medidas,
         "imc": antro.imc(medicion.peso_actual, medicion.talla_cm),
         "cintura": antro.riesgo_por_cintura(medicion.cintura, sexo),
+        "porcentaje_grasa": {
+            **estimada["promedio"],
+            "clasificacion": estimada["clasificacion"],
+            "provisional": estimada["provisional"],
+        },
+    }
+
+
+def _intervencion(consulta: Consulta) -> dict | None:
+    """La dieta vigente: su energía y macronutrientes como promedio diario del plan."""
+    plan = plan_publicado(consulta.paciente)
+    if plan is None:
+        return None
+    dias, promedio = promedio_diario(plan)
+    return {
+        "publicado_en": plan.publicado_en,
+        "dias": dias,
+        "promedio_diario": nutrientes.a_respuesta(promedio),
+        "porcentajes": nutrientes.porcentajes_a_respuesta(nutrientes.porcentaje_energia(promedio)),
     }
 
 
@@ -40,7 +78,9 @@ def construir_resumen(consulta: Consulta) -> dict:
         if historia
         else []
     )
-    nivel = next((n for n in actividad.niveles() if estilo and n["nivel"] == estilo.nivel), None)
+    # El nivel y las horas se conservan al cambiar de modo: el resumen muestra solo el vigente.
+    estandar = estilo is not None and estilo.modo == ModoActividad.ESTANDAR
+    nivel = next((n for n in actividad.niveles() if estandar and n["nivel"] == estilo.nivel), None)
     return {
         "consulta": {
             "id": consulta.pk,
@@ -74,10 +114,10 @@ def construir_resumen(consulta: Consulta) -> dict:
             "nivel": nivel["nombre"] if nivel else None,
             "factor": actividad.factor(estilo.nivel, paciente.sexo) if nivel else None,
             "horas": float(actividad.suma_horas(estilo.actividades))
-            if estilo and estilo.actividades
+            if estilo and not estandar and estilo.actividades
             else None,
         },
         "antropometria": _antropometria(consulta, medicion),
-        "intervencion": None,
+        "intervencion": _intervencion(consulta),
         "actividad_reciente": None,
     }
