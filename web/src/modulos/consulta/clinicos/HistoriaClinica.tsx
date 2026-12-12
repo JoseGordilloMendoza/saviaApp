@@ -1,76 +1,49 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '@/api/cliente'
-import { Campo } from '@/componentes/Campo'
+import { mensajeDe } from '@/componentes/errores'
+import { ListaHistoria } from './ListaHistoria'
 import { ModuloAutoguardado, aNumero } from './ModuloAutoguardado'
 import { AreaTexto, Tarjeta, filas } from './ui'
 import type { CondicionCatalogo, HistoriaClinica } from './tipos'
 
-function Lista<T extends object>({
-  titulo,
-  items,
-  vacio,
-  campos,
-  alCambiar,
-}: {
-  titulo: string
-  items: T[]
-  vacio: T
-  campos: { clave: keyof T & string; etiqueta: string; numero?: boolean; lista?: string }[]
-  alCambiar: (nuevos: T[]) => void
-}) {
-  return (
-    <Tarjeta titulo={titulo}>
-      <div className="flex flex-col gap-3">
-        {items.map((it, i) => (
-          <div key={`${i}-${items.length}`} className="flex flex-wrap items-end gap-2">
-            {campos.map((c) => (
-              <Campo
-                key={c.clave}
-                etiqueta={c.etiqueta}
-                list={c.lista}
-                inputMode={c.numero ? 'numeric' : undefined}
-                defaultValue={(it[c.clave] as string | number | null) ?? ''}
-                onChange={(e) =>
-                  alCambiar(
-                    items.map((x, j) =>
-                      j === i
-                        ? { ...x, [c.clave]: c.numero ? aNumero(e.target.value) : e.target.value }
-                        : x,
-                    ),
-                  )
-                }
-              />
-            ))}
-            <button
-              type="button"
-              className="h-10 px-2 text-sm text-error"
-              onClick={() => alCambiar(items.filter((_, j) => j !== i))}
-            >
-              Quitar
-            </button>
-          </div>
-        ))}
-        <button
-          type="button"
-          className="self-start rounded-campo border border-linea px-3 py-1.5 text-sm"
-          onClick={() => alCambiar([...items, vacio])}
-        >
-          Agregar
-        </button>
-      </div>
-    </Tarjeta>
-  )
-}
+const PARENTESCOS: [string, string][] = [
+  ['madre', 'Madre'],
+  ['padre', 'Padre'],
+  ['hermano/a', 'Hermano/a'],
+  ['tío/a', 'Tío/a'],
+  ['primo/a', 'Primo/a'],
+  ['abuelo/a', 'Abuelo/a'],
+]
 
-export function HistoriaClinicaPantalla() {
-  const catalogo = useQuery({
-    queryKey: ['condiciones'],
+/** El año solo se envía cuando ya tiene sus cuatro cifras. */
+const anio = (texto: string) => (texto.trim().length === 4 ? aNumero(texto) : null)
+
+/** Sugerencias de un tipo y «Agregar»: la condición nueva queda para las próximas consultas. */
+function useCatalogo(tipo: CondicionCatalogo['tipo']) {
+  const cliente = useQueryClient()
+  const lista = useQuery({
+    queryKey: ['condiciones', tipo],
     queryFn: () =>
       api.get<CondicionCatalogo[] | { results: CondicionCatalogo[] }>('condiciones/', {
-        consulta: { page_size: 100 },
+        consulta: { tipo },
       }),
   })
-  const todas = filas(catalogo.data)
+  const agregar = useMutation({
+    mutationFn: (nombre: string) => api.post('condiciones/', { nombre, tipo }),
+    onSuccess: () => cliente.invalidateQueries({ queryKey: ['condiciones', tipo] }),
+  })
+  return {
+    nombres: filas(lista.data).map((c) => c.nombre),
+    agregar: agregar.mutate,
+    error: agregar.error,
+  }
+}
+
+/** Historia clínica en el orden que pide FR-016. */
+export function HistoriaClinicaPantalla() {
+  const enfermedades = useCatalogo('enfermedad')
+  const cirugias = useCatalogo('cirugía')
+  const error = enfermedades.error ?? cirugias.error
   return (
     <ModuloAutoguardado<HistoriaClinica>
       ruta="historia-clinica"
@@ -79,63 +52,72 @@ export function HistoriaClinicaPantalla() {
     >
       {({ valor, cambiar }) => (
         <div className="flex flex-col gap-4">
-          <datalist id="enfermedades">
-            {todas
-              .filter((c) => c.tipo === 'enfermedad')
-              .map((c) => (
-                <option key={c.id} value={c.nombre} />
-              ))}
-          </datalist>
-          <datalist id="cirugias">
-            {todas
-              .filter((c) => c.tipo === 'cirugía')
-              .map((c) => (
-                <option key={c.id} value={c.nombre} />
-              ))}
-          </datalist>
+          {error && (
+            <p role="alert" className="text-sm text-error">
+              {mensajeDe(error)}
+            </p>
+          )}
           <Tarjeta>
-            <div className="flex flex-col gap-3">
-              <AreaTexto
-                etiqueta="Motivo de consulta"
-                defaultValue={valor.motivo}
-                onChange={(e) => cambiar({ motivo: e.target.value })}
-              />
-              <AreaTexto
-                etiqueta="Antecedentes personales"
-                defaultValue={valor.antecedentes_personales}
-                onChange={(e) => cambiar({ antecedentes_personales: e.target.value })}
-              />
-            </div>
+            <AreaTexto
+              etiqueta="Motivo de consulta"
+              rows={4}
+              defaultValue={valor.motivo}
+              onChange={(e) => cambiar({ motivo: e.target.value })}
+            />
           </Tarjeta>
-          <Lista
-            titulo="Enfermedades diagnosticadas"
-            items={valor.condiciones}
-            vacio={{ condicion: '', anio_diagnostico: null }}
-            campos={[
-              { clave: 'condicion', etiqueta: 'Enfermedad', lista: 'enfermedades' },
-              { clave: 'anio_diagnostico', etiqueta: 'Año', numero: true },
-            ]}
-            alCambiar={(condiciones) => cambiar({ condiciones })}
-          />
-          <Lista
-            titulo="Cirugías"
-            items={valor.cirugias}
-            vacio={{ nombre: '', anio: null }}
-            campos={[
-              { clave: 'nombre', etiqueta: 'Cirugía', lista: 'cirugias' },
+          <ListaHistoria
+            titulo="Cirugías previas"
+            anadir="Añadir cirugía"
+            columnas={[
+              { clave: 'nombre', etiqueta: 'Cirugía', sugerencias: cirugias.nombres },
               { clave: 'anio', etiqueta: 'Año', numero: true },
             ]}
-            alCambiar={(cirugias) => cambiar({ cirugias })}
+            iniciales={valor.cirugias}
+            convertir={(f) =>
+              f.nombre.trim() ? { nombre: f.nombre.trim(), anio: anio(f.anio) } : null
+            }
+            alCambiar={(lista) => cambiar({ cirugias: lista })}
+            alSugerir={cirugias.agregar}
           />
-          <Lista
+          <Tarjeta>
+            <AreaTexto
+              etiqueta="Antecedentes personales"
+              rows={4}
+              defaultValue={valor.antecedentes_personales}
+              onChange={(e) => cambiar({ antecedentes_personales: e.target.value })}
+            />
+          </Tarjeta>
+          <ListaHistoria
             titulo="Antecedentes familiares"
-            items={valor.antecedentes_familiares}
-            vacio={{ condicion: '', parentesco: '' }}
-            campos={[
-              { clave: 'condicion', etiqueta: 'Enfermedad', lista: 'enfermedades' },
-              { clave: 'parentesco', etiqueta: 'Parentesco' },
+            anadir="Añadir antecedente familiar"
+            columnas={[
+              { clave: 'condicion', etiqueta: 'Enfermedad', sugerencias: enfermedades.nombres },
+              { clave: 'parentesco', etiqueta: 'Parentesco', opciones: PARENTESCOS },
             ]}
-            alCambiar={(antecedentes_familiares) => cambiar({ antecedentes_familiares })}
+            iniciales={valor.antecedentes_familiares}
+            convertir={(f) =>
+              f.condicion.trim() && f.parentesco
+                ? { condicion: f.condicion.trim(), parentesco: f.parentesco }
+                : null
+            }
+            alCambiar={(lista) => cambiar({ antecedentes_familiares: lista })}
+            alSugerir={enfermedades.agregar}
+          />
+          <ListaHistoria
+            titulo="Condición de salud actual"
+            anadir="Añadir condición"
+            columnas={[
+              { clave: 'condicion', etiqueta: 'Condición', sugerencias: enfermedades.nombres },
+              { clave: 'anio_diagnostico', etiqueta: 'Año de diagnóstico', numero: true },
+            ]}
+            iniciales={valor.condiciones}
+            convertir={(f) =>
+              f.condicion.trim()
+                ? { condicion: f.condicion.trim(), anio_diagnostico: anio(f.anio_diagnostico) }
+                : null
+            }
+            alCambiar={(condiciones) => cambiar({ condiciones })}
+            alSugerir={enfermedades.agregar}
           />
         </div>
       )}

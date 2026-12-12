@@ -370,8 +370,8 @@ indicaciones de la reunión del 2026-12-04) y el código.
 
 ### Indicaciones de la reunión
 
-- [ ] T151 [US2] Ordenar la historia clínica: motivo, cirugías, antecedentes personales, familiares y condición actual, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016 (contradicts)
-- [ ] T152 [US2] Elegir el parentesco de una lista, guardar solo filas completas y poder agregar a las sugerencias lo que no está, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016, FR-017 y US2/AC5 (partial)
+- [X] T151 [US2] Ordenar la historia clínica: motivo, cirugías, antecedentes personales, familiares y condición actual, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016 (contradicts)
+- [X] T152 [US2] Elegir el parentesco de una lista, guardar solo filas completas y poder agregar a las sugerencias lo que no está, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016, FR-017 y US2/AC5 (partial)
 - [ ] T153 [US7] Agregar recetas por porciones al recordatorio en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-027 (missing; T130 figuraba hecha)
 - [ ] T154 [US7] Mostrar las kcal y, sobre cada sector, porcentaje y gramos, en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-058 (partial)
 - [ ] T155 [US5] Agregar recetas al plan desde la pantalla, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 y FR-049 (missing)
