@@ -162,4 +162,87 @@ describe('dietética', () => {
     ])
     expect(screen.getAllByText('(cuenta para el IAS)', { exact: false })).toHaveLength(9)
   })
+
+  it('recordatorio: agrega una receta propia por porciones (FR-027)', async () => {
+    const vacio = { valor: null, motivo: 'no_disponible' }
+    const claves = ['energia_kcal', 'proteinas_g', 'carbohidratos_g', 'grasas_g']
+    const sinDatos = Object.fromEntries(claves.map((k) => [k, vacio]))
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+      'GET consultas/c1/recordatorio/': {
+        id: 'r1',
+        comentario: '',
+        items: [
+          {
+            id: 'i1',
+            tiempo_comida: 'Almuerzo',
+            tipo: 'receta',
+            nombre: 'Guiso de lentejas',
+            cantidad_g: null,
+            porciones: 2,
+            nutrientes: {},
+            version: 1,
+          },
+        ],
+        totales: sinDatos,
+        porcentajes: sinDatos,
+        version: 1,
+      },
+      'GET recetas/': { results: [{ id: 'rc1', nombre: 'Guiso de lentejas' }] },
+      'POST consultas/c1/recordatorio/items/': {},
+    })
+    montar('/consulta/c1/dietetica/recordatorio-24h')
+    const u = userEvent.setup()
+
+    expect(await screen.findByText('2 porciones')).toBeInTheDocument()
+    await u.selectOptions(screen.getByLabelText('Qué agregar'), 'receta')
+    await u.type(screen.getByLabelText('Porciones'), '1,5')
+    await u.click(await screen.findByRole('button', { name: 'Guiso de lentejas' }))
+
+    const envio = vi
+      .mocked(fetch)
+      .mock.calls.find(([, init]) => init?.method === 'POST' && init.body)
+    expect(JSON.parse(String(envio![1]!.body))).toEqual({
+      tiempo_comida: 'Desayuno',
+      tipo: 'receta',
+      receta: 'rc1',
+      porciones: 1.5,
+    })
+  })
+
+  it('recordatorio: el centro muestra las kcal y, al enfocar un macro, su % y gramos (FR-058)', async () => {
+    const cantidad = (valor: number, unidad: string) => ({ valor, unidad })
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+      'GET consultas/c1/recordatorio/': {
+        id: 'r1',
+        comentario: '',
+        items: [],
+        totales: {
+          energia_kcal: cantidad(500, 'kcal'),
+          proteinas_g: cantidad(25, 'g'),
+          carbohidratos_g: cantidad(70, 'g'),
+          grasas_g: cantidad(13, 'g'),
+        },
+        porcentajes: {
+          proteinas_g: cantidad(20, '%'),
+          carbohidratos_g: cantidad(56, '%'),
+          grasas_g: cantidad(24, '%'),
+        },
+        version: 1,
+      },
+    })
+    montar('/consulta/c1/dietetica/recordatorio-24h')
+    const grafico = await screen.findByRole('img', { name: /Reparto de la energía/ })
+    expect(within(grafico).getByText('500 kcal')).toBeInTheDocument()
+
+    screen.getByRole('button', { name: /^Carbohidratos:/ }).focus()
+
+    expect(await within(grafico).findByText('56 %')).toBeInTheDocument()
+    expect(within(grafico).getByText(/70,0 g/)).toBeInTheDocument()
+  })
 })

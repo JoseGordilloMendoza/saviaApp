@@ -372,9 +372,9 @@ indicaciones de la reunión del 2026-12-04) y el código.
 
 - [X] T151 [US2] Ordenar la historia clínica: motivo, cirugías, antecedentes personales, familiares y condición actual, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016 (contradicts)
 - [X] T152 [US2] Elegir el parentesco de una lista, guardar solo filas completas y poder agregar a las sugerencias lo que no está, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016, FR-017 y US2/AC5 (partial)
-- [ ] T153 [US7] Agregar recetas por porciones al recordatorio en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-027 (missing; T130 figuraba hecha)
-- [ ] T154 [US7] Mostrar las kcal y, sobre cada sector, porcentaje y gramos, en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-058 (partial)
-- [ ] T155 [US5] Agregar recetas al plan desde la pantalla, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 y FR-049 (missing)
+- [X] T153 [US7] Agregar recetas por porciones al recordatorio en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-027 (missing; T130 figuraba hecha)
+- [X] T154 [US7] Mostrar las kcal y, sobre cada sector, porcentaje y gramos, en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-058 (partial)
+- [X] T155 [US5] Agregar recetas al plan desde la pantalla, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 y FR-049 (missing)
 - [ ] T156 [US2] Abrir las notas en una ventana grande desde un ícono, en `web/src/modulos/consulta/NotaRica.tsx` per FR-014 (partial)
 - [ ] T157 [P] Usar íconos más grandes, de color y representativos (balanza en mediciones) en `web/src/modulos/consulta/modulos.ts` y sus menús, según la sesión 2026-12-04 (partial; T139 figuraba hecha)
 - [ ] T158 [P] Dibujar el cronómetro como un reloj en `web/src/modulos/consulta/Cronometro.tsx`, según la sesión 2026-12-04 (missing)
