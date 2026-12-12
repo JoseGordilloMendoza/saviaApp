@@ -27,7 +27,7 @@ export function ColumnaDerecha({ consulta }: { consulta: Consulta }) {
   return (
     <aside
       aria-label="Consulta"
-      className="flex w-72 shrink-0 flex-col gap-4 border-l border-linea bg-white p-4"
+      className="flex w-72 shrink-0 flex-col gap-4 border-l border-linea bg-white p-4 print:hidden"
     >
       <Cronometro inicio={consulta.inicio} duracionSegundos={consulta.duracion_segundos} />
 
