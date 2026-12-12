@@ -313,7 +313,7 @@ comparar totales y puntaje con un cálculo aprobado.
 - [X] T129 [P] [US7] Crear la pantalla 3.1 Antecedentes dietéticos (sí/no con comentario que se abre al marcar "sí") en `web/src/modulos/consulta/AntecedentesDieteticos.tsx`
 - [X] T130 [P] [US7] Crear la pantalla 3.2 Recordatorio de 24 horas con panel para agregar alimentos o recetas y gráfico circular (kcal totales, g y % por macronutriente, sector que se agranda al pasar el cursor) en `web/src/modulos/consulta/Recordatorio.tsx`
 - [X] T131 [P] [US7] Crear la pantalla 3.3 Frecuencia de consumo con columnas Diario, Casi diario, Semanal, Mensual y Nunca; encabezados de grupo de solo texto, subgrupos sin calificación y fila del IAS resaltada; la estructura se lee de `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` para cambiarla sin tocar la pantalla, en `web/src/modulos/consulta/FrecuenciaConsumo.tsx`
-- [X] T132 [US7] ⛔ BLOQUEADA (P-02) Reemplazar la estructura provisional de grupos por la tabla que reenviará la clienta en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` ✅ BASE PROVISIONAL (P-02: estructura en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts`, versión `provisional-1`)
+- [X] T132 [US7] ⛔ BLOQUEADA (P-02) Reemplazar la estructura provisional de grupos por la tabla que reenviará la clienta en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` ✅ BASE PROVISIONAL (P-02: estructura en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts`, versión `provisional-2`)
 
 **Checkpoint**: User Stories 1 a 7 funcionan de forma independiente
 
