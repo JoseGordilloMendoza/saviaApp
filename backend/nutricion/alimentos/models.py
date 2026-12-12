@@ -41,6 +41,9 @@ class Alimento(ModeloBase):
     energia_kcal = _por_100g()
     proteinas_g = _por_100g()
     carbohidratos_g = _por_100g()
+    # Verdadero si `carbohidratos_g` son los carbohidratos totales (la fuente no trae los
+    # disponibles): el valor es aproximado y la interfaz lo avisa. Falso = disponibles o propio.
+    carbohidratos_aproximados = models.BooleanField(default=False)
     grasas_g = _por_100g()
     fibra_g = _por_100g()
     otros_nutrientes = models.JSONField(default=dict, blank=True)

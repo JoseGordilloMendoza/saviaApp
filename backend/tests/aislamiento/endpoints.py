@@ -160,6 +160,8 @@ ENDPOINTS += [
         compartida=True,
         propio="alimento",
     ),
+    # Lista de grupos con conteo (sin ids): el aislamiento se prueba en test_datos_reales.py
+    Endpoint("alimentos/grupos/", ("GET",), recurso_comun=True),
     Endpoint(
         "alimentos/{alimento}/", ("PATCH", "DELETE"), cuerpo={"version": 1, "grupo": "Tubérculos"}
     ),

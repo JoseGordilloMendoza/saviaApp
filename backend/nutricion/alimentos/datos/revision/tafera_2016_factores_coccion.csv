@@ -1,0 +1,229 @@
+pagina,grupo,subgrupo,alimento_tafera,tipo_coccion,factor_cocido_a_crudo,alimento_codigo,estado,motivo
+77,Cereales y derivados,,Arroz blanco corriente,Sancochado,0.51,TPCA-A3,cargado,
+77,Cereales y derivados,,Arroz blanco corriente,Graneado,0.43,TPCA-A3,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Arroz blanco corriente,Panetela,0.28,TPCA-A3,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Arroz blanco corriente,Tostado,1.18,TPCA-A3,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,"Avena, hojuelas de",Sancochada,0.13,,no_cargado,dato_de_tablas_de_1985
+77,Cereales y derivados,,Cebada perlada,Sancochada,0.37,,no_cargado,dato_de_tablas_de_1985
+77,Cereales y derivados,,Cebada,Tostada,1.16,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Fideo tallarín delgado,Sancochado,0.34,,no_cargado,sin_coincidencia_exacta_en_tpca
+77,Cereales y derivados,,Fideo tallarín grueso,Sancochado,0.40,,no_cargado,sin_coincidencia_exacta_en_tpca
+77,Cereales y derivados,,Fideo cabello de angel,Sancochado,0.25,,no_cargado,sin_coincidencia_exacta_en_tpca
+77,Cereales y derivados,,Fideo corbata,Sancochado,0.52,,no_cargado,dato_de_tablas_de_1985
+77,Cereales y derivados,,Fideo entrefino,Sancochado,0.31,,no_cargado,dato_de_tablas_de_1985
+77,Cereales y derivados,,Fideo entrefino,Tostado,1.13,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Fideo especial de huevo,Frito,0.93,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Fideo especial de huevo,Tostado,1.11,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Kiwicha,Tostado,1.16,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Maiz fresco (choclo) en grano,Sancochado,0.94,,no_cargado,sin_coincidencia_exacta_en_tpca
+77,Cereales y derivados,,Maiz fresco (choclo) entero,Sancochado,1.02,,no_cargado,sin_coincidencia_exacta_en_tpca
+77,Cereales y derivados,,Maíz pelado seco,Sancochado,0.44,,no_cargado,dato_de_tablas_de_1985
+77,Cereales y derivados,,Maíz mote,Sancochado,0.46,,no_cargado,dato_de_tablas_de_1985
+77,Cereales y derivados,,Maíz,Tostado c/aceite,0.93,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Maíz,Tostado s/ aceite,1.17,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Pan,Frito,0.92,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Quinua blanca,Sancochado,0.23,,no_cargado,sin_coincidencia_exacta_en_tpca
+77,Cereales y derivados,,Quinua blanca,Tostada,1.18,,no_cargado,tipo_de_coccion_no_cargado
+77,Cereales y derivados,,Quinua roja,Sancochada,0.23,,no_cargado,sin_coincidencia_exacta_en_tpca
+77,Cereales y derivados,,Trigo pelado,Sancochado,0.41,TPCA-A69,cargado,
+78,"Verduras, hortalizas y derivados",,Ajo,Sancochado,1.01,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Acelga,Sancochada,1.25,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Ají verde,Sancochado,1.19,TPCA-B12,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Albahaca,Sancochada,1.51,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Alcachofa,Sancochada,2.81,TPCA-B15,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Apio,Sancochado,0.99,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Berenjena,Sancochada,0.85,TPCA-B18,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Brócoli,Al dente,0.84,TPCA-B21,no_cargado,tipo_de_coccion_no_cargado
+78,"Verduras, hortalizas y derivados",,Brócoli,Sancochado,0.89,TPCA-B21,cargado,
+78,"Verduras, hortalizas y derivados",,Caigua,Sancochado,1.20,TPCA-B22,cargado,
+78,"Verduras, hortalizas y derivados",,Calabaza china,Sancochada,1.05,TPCA-B24,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Calabaza china,Saltada,2.36,TPCA-B24,no_cargado,tipo_de_coccion_no_cargado
+78,"Verduras, hortalizas y derivados",,Cebolla china,Frita,1.29,,no_cargado,tipo_de_coccion_no_cargado
+78,"Verduras, hortalizas y derivados",,Cebolla china,Sancochada,1.01,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Cebolla de cabeza (roja),Sancochada,1.09,,no_cargado,sin_coincidencia_exacta_en_tpca
+78,"Verduras, hortalizas y derivados",,Cebolla de cabeza (roja),Frita,1.59,,no_cargado,tipo_de_coccion_no_cargado
+78,"Verduras, hortalizas y derivados",,Col,Sancochada,0.99,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Coliflor,Saltada,1.25,,no_cargado,tipo_de_coccion_no_cargado
+78,"Verduras, hortalizas y derivados",,Coliflor,Sancochada,0.85,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Culantro,Sancochada,0.91,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Espárrago,Sancochada,2.74,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Espinaca,Sancochada,1.69,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Frijolito chino,Saltado,2.02,,no_cargado,tipo_de_coccion_no_cargado
+78,"Verduras, hortalizas y derivados",,Frijolito chino,Sancochado,1.03,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Nabo,Sancochado,1.07,TPCA-B60,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Pacchoy,Sancochado,0.98,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Pimiento fresco,Sancochado,1.01,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Rocoto,Sancochado,1.00,,no_cargado,dato_de_tablas_de_1985
+78,"Verduras, hortalizas y derivados",,Tomate italiano (marsano),Sancochado,1.06,,no_cargado,sin_coincidencia_exacta_en_tpca
+78,"Verduras, hortalizas y derivados",,Tomate,Frito,1.59,TPCA-B79,no_cargado,tipo_de_coccion_no_cargado
+78,"Verduras, hortalizas y derivados",,Vainitas,Sancochado,0.95,TPCA-B84,cargado,
+78,"Verduras, hortalizas y derivados",,Zanahoria amarilla,Sancochado,1.01,,no_cargado,sin_coincidencia_exacta_en_tpca
+78,"Verduras, hortalizas y derivados",,Zapallo macre,Sancochado,1.14,TPCA-B89,cargado,
+78,"Verduras, hortalizas y derivados",,Zapallito italiano,Sancochado,1.17,,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Aceituna,Sancochada,0.52,,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Guindones secos,Sancochados,0.69,,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Higo seco,Sancochado,0.67,TPCA-C28,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Huesillo seco,Sancochado,0.58,,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Manzana,Sancochada,0.90,,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Melocotón,Sancochado,0.99,,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Membrillo,Sancochado,0.96,TPCA-C47,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Piña,Sancochada,1.14,TPCA-C69,no_cargado,dato_de_tablas_de_1985
+79,Frutas y derivados,,Plátano bellaco verde,Frito,1.15,,no_cargado,tipo_de_coccion_no_cargado
+79,Frutas y derivados,,Plátano bellaco verde,Sancochado,1.03,,no_cargado,sin_coincidencia_exacta_en_tpca
+79,Frutas y derivados,,Plátano bellaco maduro,Frito,1.15,,no_cargado,tipo_de_coccion_no_cargado
+79,Frutas y derivados,,Plátano bellaco maduro,Horneado,1.34,,no_cargado,tipo_de_coccion_no_cargado
+79,Frutas y derivados,,Plátano bellaco maduro,Sancochado,1.03,,no_cargado,sin_coincidencia_exacta_en_tpca
+79,Frutas y derivados,,Plátano de isla,Frito,1.14,TPCA-C70,no_cargado,tipo_de_coccion_no_cargado
+79,Frutas y derivados,,Plátano de isla,Sancochado,0.91,TPCA-C70,no_cargado,dato_de_tablas_de_1985
+80,Pescados y mariscos,Pescado,"Boquichico, trozo mediano",Sancochado,1.13,,no_cargado,sin_coincidencia_exacta_en_tpca
+80,Pescados y mariscos,Pescado,"Caballa, trozo mediano",Sancochado,1.05,,no_cargado,sin_coincidencia_exacta_en_tpca
+80,Pescados y mariscos,Pescado,"Caballa, filete",Frito,1.56,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Coco,Al vapor,1.21,TPCA-C14,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Coco,Frito,1.60,TPCA-C14,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Coco,Sancochado,1.18,TPCA-C14,no_cargado,dato_de_tablas_de_1985
+80,Pescados y mariscos,Pescado,Huevera de cojinova,Frita,1.70,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Jurel,Sancochado,1.24,,no_cargado,sin_coincidencia_exacta_en_tpca
+80,Pescados y mariscos,Pescado,Jurel,Frito,1.41,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Lisa,Sancochado,1.58,,no_cargado,dato_de_tablas_de_1985
+80,Pescados y mariscos,Pescado,Lorna,Frita,1.55,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Lorna,Sancochado,1.36,,no_cargado,dato_de_tablas_de_1985
+80,Pescados y mariscos,Pescado,Machete,Sancochado,1.23,,no_cargado,dato_de_tablas_de_1985
+80,Pescados y mariscos,Pescado,"Merluza, filete",Sancochado,1.31,,no_cargado,sin_coincidencia_exacta_en_tpca
+80,Pescados y mariscos,Pescado,Merluza filete,Frito,1.54,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,"Merluza, trozo mediano",Sancochado,1.31,,no_cargado,sin_coincidencia_exacta_en_tpca
+80,Pescados y mariscos,Pescado,Merluza,Al vapor,1.20,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Palometa,Sancochado,1.04,,no_cargado,sin_coincidencia_exacta_en_tpca
+80,Pescados y mariscos,Pescado,Palometa,Frito,1.94,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Palometa,A la parrilla,1.42,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Pejerrey,Sancochado,1.50,,no_cargado,sin_coincidencia_exacta_en_tpca
+80,Pescados y mariscos,Pescado,Pejerrey,Frito,2.12,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Toyo,Sancochado,1.43,,no_cargado,dato_de_tablas_de_1985
+80,Pescados y mariscos,Pescado,Trucha,Frito,1.52,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Pescado,Trucha,A la parrilla,1.30,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Crustáceos y moluscos,Almeja,Sancochado,1.98,,no_cargado,dato_de_tablas_de_1985
+80,Pescados y mariscos,Crustáceos y moluscos,Camarón de río,Sancochado,1.06,,no_cargado,varias_filas_sancochadas
+80,Pescados y mariscos,Crustáceos y moluscos,Camarón de río,Sancochado,1.24,,no_cargado,varias_filas_sancochadas
+80,Pescados y mariscos,Crustáceos y moluscos,Camarón de río,Frito,1.52,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Crustáceos y moluscos,Camarón de río,Frito,1.56,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Crustáceos y moluscos,Choros,Sancochado,1.64,TPCA-E11,cargado,
+80,Pescados y mariscos,Crustáceos y moluscos,Conchas de abanico,Sancochado,2.12,,no_cargado,sin_coincidencia_exacta_en_tpca
+80,Pescados y mariscos,Crustáceos y moluscos,Conchas de abanico,Frito,2.13,,no_cargado,tipo_de_coccion_no_cargado
+80,Pescados y mariscos,Crustáceos y moluscos,Pota,Sancochado,2.06,TPCA-E88,cargado,
+80,Pescados y mariscos,Crustáceos y moluscos,Pota,Frito,2.06,TPCA-E88,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Ala,Sancochado,1.18,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,Ala,Frito,1.58,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Brazuelo,Sancochado,1.38,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,Brazuelo,Frito,1.50,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Ala - brazuelo,Sancochado,1.30,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,Ala - brazuelo,Frito,1.53,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Carne,Asado a la olla,1.41,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Corazón,Sancochado,1.45,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,Entero con menudencia,Sancochado,1.33,,no_cargado,dato_de_tablas_de_1985
+81,Carnes y derivados,Pollo,Entero sin menudencia,Sancochado,1.25,,no_cargado,dato_de_tablas_de_1985
+81,Carnes y derivados,Pollo,"Pollo, espinazo de",Sancochado,1.39,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,"Pollo, espinazo de",Frito,1.44,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,"Pollo, entrepierna de",Sancochado,1.44,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,"Pollo, entrepierna de",Frito,1.65,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Hígado,Sancochado,1.39,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,Hígado,Frito,1.37,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Filete,Frito,1.59,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,"Pechuga, trozo de",Sancochado,1.48,,no_cargado,dato_de_tablas_de_1985
+81,Carnes y derivados,Pollo,"Pechuga, trozo de",Frito,1.46,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,"Pollo, pescuezo de",Sancochado,1.42,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,"Pollo, pescuezo de",Frito,1.58,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Pierna,Sancochado,1.22,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,Pierna,Frita,1.42,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Pollo,Rabadilla,Sancochada,1.25,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Pollo,Rabadilla,Frita,1.51,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Llama/alpaca,"Llama/alpaca, charqui de",Sancochado,1.06,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Res,Bofe,Sancochado,1.19,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Res,Hígado,Frito,1.57,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Res,Carne,Asada a la olla,1.75,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Res,Carne,Frito,1.78,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Res,Carne,Guisada,1.40,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Res,Carne,Horneada,1.86,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Res,Carne,Sancochado,1.83,,no_cargado,sin_coincidencia_exacta_en_tpca
+81,Carnes y derivados,Res,Carne molida (hamburguesa),Frito,1.16,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Res,Criadilla,Sancochada,2.15,,no_cargado,dato_de_tablas_de_1985
+81,Carnes y derivados,Res,Mondongo,Sancochado,1.45,,no_cargado,dato_de_tablas_de_1985
+81,Carnes y derivados,Res,Pata,Sancochada,1.04,,no_cargado,dato_de_tablas_de_1985
+81,Carnes y derivados,Res,Riñón,Sancochado,2.00,,no_cargado,dato_de_tablas_de_1985
+81,Carnes y derivados,Res,Riñón,Frito,1.91,,no_cargado,tipo_de_coccion_no_cargado
+81,Carnes y derivados,Res,Seso,Sancochado,1.11,,no_cargado,dato_de_tablas_de_1985
+81,Carnes y derivados,Res,Seso,Saltado,1.80,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Carnero,Carne,Sancochado,1.60,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Carnero,Corazón,Sancochado,1.67,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Carnero,Hígado,Frito,1.38,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Carnero,Mondongo,Sancochado,1.97,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Carnero,Seso,Sancochado,1.06,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Carnero,Charqui,Sancochado,1.08,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Conejo,Carne,Sancochada,1.77,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Conejo,Carne,Frita,2.01,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Cuy,Carne,Sancochada,1.77,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Cuy,Carne,Frita,2.45,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Cerdo,Carne,Asado a la olla,1.62,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Cerdo,Carne,Sancochado,1.66,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Cerdo,Chicharon,Frito,1.78,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Cerdo,Chuleta,Frito,1.73,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Cerdo,Pata,Sancochado,1.27,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Cerdo,Pellejo,Frito,1.5,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Cerdo,Relleno,Frito,1.27,TPCA-F55,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Pato,Carne,Asado a la olla,2.13,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Pato,Carne,Horneado,2.78,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Pato,Carne,Sancochado,1.75,,no_cargado,varias_filas_sancochadas
+82,Carnes y derivados,Pato,Carne,Sancochado y frito,2.37,,no_cargado,varias_filas_sancochadas
+82,Carnes y derivados,Pato,Corazón,Sancochado,1.73,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Pato,Hígado,Sancochado,1.62,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Pato,Molleja,Sancochado,1.58,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Pato,Pata,Sancochado,1.02,,no_cargado,dato_de_tablas_de_1985
+82,Carnes y derivados,Pavo,Carne,Asado a la olla,1.96,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Pavo,Carne,Horneado,1.77,,no_cargado,tipo_de_coccion_no_cargado
+82,Carnes y derivados,Pavo,Carne,Sancochado,1.46,,no_cargado,dato_de_tablas_de_1985
+83,Huevos y derivados,Huevo de codorniz,Entero,Sancochado,1.04,,no_cargado,sin_coincidencia_exacta_en_tpca
+83,Huevos y derivados,Huevo de gallina,Entero,Sancochado,1.04,,no_cargado,sin_coincidencia_exacta_en_tpca
+83,Huevos y derivados,Huevo de gallina,Clara,Sancochado,1.03,,no_cargado,sin_coincidencia_exacta_en_tpca
+83,Huevos y derivados,Huevo de gallina,Yema,Sancochado,1.06,,no_cargado,sin_coincidencia_exacta_en_tpca
+83,Huevos y derivados,Huevo de gallina,Entero,Pasado,1.03,,no_cargado,tipo_de_coccion_no_cargado
+83,Huevos y derivados,Huevo de gallina,Entero,Frito,1.10,,no_cargado,tipo_de_coccion_no_cargado
+83,Huevos y derivados,Huevo de gallina,Clara,Frito,1.04,,no_cargado,tipo_de_coccion_no_cargado
+83,Huevos y derivados,Huevo de gallina,Yema,Frito,0.95,,no_cargado,tipo_de_coccion_no_cargado
+83,"Grasas, aceites y oleaginosas",,Maní,Tostado,1.11,,no_cargado,tipo_de_coccion_no_cargado
+83,"Grasas, aceites y oleaginosas",,Maní,Sancochado,0.66,,no_cargado,dato_de_tablas_de_1985
+84,Leguminosas y derivados,,Arveja fresca,Sancochado,1.03,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Arveja seca partida,Sancochado,0.44,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Frijol canario,Sancochado,0.51,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Frijol castilla,Sancochado,0.48,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Frijol negro,Sancochado,0.51,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Frijol panamito,Sancochado,0.48,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Frijol zarandaja,Sancochado,0.47,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Garbanzo,Sancochado,0.49,TPCA-T44,cargado,
+84,Leguminosas y derivados,,Haba fresca con cáscara,Sancochado,0.92,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Haba fresca sin cáscara,Sancochado,0.80,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Haba seca partida,Sancochado,0.46,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Haba seca con cáscara,Tostado,1.35,,no_cargado,tipo_de_coccion_no_cargado
+84,Leguminosas y derivados,,Lenteja chica,Sancochado,0.43,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Lenteja grande,Sancochado,0.39,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Pallar seco (con cáscara),Sancochado,0.56,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,Leguminosas y derivados,,Pallar seco (sin cáscara),Sancochado,0.44,,no_cargado,dato_de_tablas_de_1985
+84,"Tubérculos, raíces y derivados",,"Betarraga, entero",Sancochado,1.05,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Betarraga, rodajas",Sancochado,1.09,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Betarraga, cubos",Sancochado,1.08,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Camote amarillo, entero",Sancochado,1.03,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Camote amarillo, rodajas",Frito,1.34,,no_cargado,tipo_de_coccion_no_cargado
+84,"Tubérculos, raíces y derivados",,"Camote morado, entero",Sancochado,1.02,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,Mashua,Sancochada,1.11,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Oca, entero",Sancochado,0.99,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Olluco, picado tipo juliana",Sancochado,1.05,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Papa amarilla, entera",Sancochado,1.02,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Papa blanca perricholi, entera",Sancochado,1.02,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Papa blanca perricholi, bastones",Frito,1.72,,no_cargado,tipo_de_coccion_no_cargado
+84,"Tubérculos, raíces y derivados",,"Papa blanca, entera",Horneada,1.43,,no_cargado,tipo_de_coccion_no_cargado
+84,"Tubérculos, raíces y derivados",,"Papa huayro, entera",Sancochado,1.03,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Papa huayro, bastones",Frito,1.44,,no_cargado,tipo_de_coccion_no_cargado
+84,"Tubérculos, raíces y derivados",,Papa seca,Sancochado,0.35,TPCA-U25,cargado,
+84,"Tubérculos, raíces y derivados",,Yacón,Sancochado,1.16,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Yuca amarilla, trozo",Sancochado,1.02,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Yuca amarilla, bastones",Frito,1.35,,no_cargado,tipo_de_coccion_no_cargado
+84,"Tubérculos, raíces y derivados",,"Yuca blanca, trozo",Sancochado,0.98,,no_cargado,sin_coincidencia_exacta_en_tpca
+84,"Tubérculos, raíces y derivados",,"Yuca blanca, bastones",Frito,1.36,,no_cargado,tipo_de_coccion_no_cargado
+84,"Tubérculos, raíces y derivados",,"Yuca blanca, trozo",Horneado,1.55,,no_cargado,tipo_de_coccion_no_cargado

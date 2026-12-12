@@ -1,0 +1,878 @@
+codigo_tafera,pagina,alimento_tafera,medida,gramos,alimento_codigo,similitud,motivo
+1-20,15,Arroz blanco cocido,Taza loza al ras,193.2,TPCA-A2,0.68,coincidencia_por_confirmar
+1-21,15,Arroz blanco cocido,Taza loza llena,214.6,TPCA-A2,0.68,coincidencia_por_confirmar
+1-22,15,Arroz blanco cocido,Taza plástico al ras,213.3,TPCA-A2,0.68,coincidencia_por_confirmar
+1-23,15,Arroz blanco cocido,Taza plástico llena,238.1,TPCA-A2,0.68,coincidencia_por_confirmar
+1-24,15,Arroz blanco cocido,Taza fierro enlozado al ras,226.2,TPCA-A2,0.68,coincidencia_por_confirmar
+1-25,15,Arroz blanco cocido,Taza fierro enlozado llena,247.9,TPCA-A2,0.68,coincidencia_por_confirmar
+1-26,15,Arroz blanco cocido,Cucharadita llena,5.6,TPCA-A2,0.68,coincidencia_por_confirmar
+1-27,15,Arroz blanco cocido,Cucharadita colmada,9.5,TPCA-A2,0.68,coincidencia_por_confirmar
+1-28,15,Arroz blanco cocido,Cucharada llena,17.8,TPCA-A2,0.68,coincidencia_por_confirmar
+1-29,15,Arroz blanco cocido,Cucharada colmada,25.9,TPCA-A2,0.68,coincidencia_por_confirmar
+1-30,15,Arroz blanco cocido,Tenedor lleno,9.7,TPCA-A2,0.68,coincidencia_por_confirmar
+1-31,15,Arroz blanco cocido,Tenedor colmado,18.9,TPCA-A2,0.68,coincidencia_por_confirmar
+1-32,15,Arroz blanco cocido,Cucharón chino lleno,64.1,TPCA-A2,0.68,coincidencia_por_confirmar
+1-33,15,Arroz blanco cocido,Cucharón chino colmado,97.0,TPCA-A2,0.68,coincidencia_por_confirmar
+1-34,15,Arroz blanco cocido,Cucharón llano lleno,62.1,TPCA-A2,0.68,coincidencia_por_confirmar
+1-35,15,Arroz blanco cocido,Cucharón llano colmado,101.7,TPCA-A2,0.68,coincidencia_por_confirmar
+1-36,15,Arroz blanco cocido,Espumadera llena,113.1,TPCA-A2,0.68,coincidencia_por_confirmar
+1-37,15,Arroz blanco cocido,Espumadera colmada,155.8,TPCA-A2,0.68,coincidencia_por_confirmar
+1-48,16,"Fideo, canuto pequeño*",Taza de acero,75.0,,,sin_coincidencia_en_tpca
+1-49,16,"Fideo, corbatita*",Porción para sopa,20.0,,,sin_coincidencia_en_tpca
+1-50,16,"Fideo, corbatita*",Puñado,40.0,,,sin_coincidencia_en_tpca
+1-51,16,"Fideo, entrefino*",5 rollitos,100.0,,,sin_coincidencia_en_tpca
+1-52,16,"Fideo, letritas*",Cucharada colmada,16.0,,,sin_coincidencia_en_tpca
+1-53,16,"Fideo, letritas*",Taza de acero colmada,158.0,,,sin_coincidencia_en_tpca
+1-54,16,"Fideo, municiones*",Cucharada colmada,18.0,,,sin_coincidencia_en_tpca
+1-55,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Taza loza al ras,168.3,TPCA-A23,0.57,coincidencia_por_confirmar
+1-56,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Taza loza llena,188.4,TPCA-A23,0.57,coincidencia_por_confirmar
+1-57,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Taza plástico al ras,190.5,TPCA-A23,0.57,coincidencia_por_confirmar
+1-58,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Taza plástico llena,214.8,TPCA-A23,0.57,coincidencia_por_confirmar
+1-59,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Taza fierro enlozado al ras,186.8,TPCA-A23,0.57,coincidencia_por_confirmar
+1-60,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Taza fierro enlozado llena,210.9,TPCA-A23,0.57,coincidencia_por_confirmar
+1-61,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Cucharadita llena,7.0,TPCA-A23,0.57,coincidencia_por_confirmar
+1-62,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Cucharadita colmada,10.3,TPCA-A23,0.57,coincidencia_por_confirmar
+1-63,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Cucharada llena,12.4,TPCA-A23,0.57,coincidencia_por_confirmar
+1-64,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Cucharada colmada,19.4,TPCA-A23,0.57,coincidencia_por_confirmar
+1-65,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Tenedor lleno,15.1,TPCA-A23,0.57,coincidencia_por_confirmar
+1-66,17,"Fideo tallarin delgado N.º 40, ""espagueti"" cocido",Tenedor colmado,23.5,TPCA-A23,0.57,coincidencia_por_confirmar
+1-67,17,"Fideo tallarín grueso N.º40, cocido",Taza loza al ras,183.1,TPCA-A23,0.57,coincidencia_por_confirmar
+1-68,17,"Fideo tallarín grueso N.º40, cocido",Taza loza llena,224.3,TPCA-A23,0.57,coincidencia_por_confirmar
+1-69,17,"Fideo tallarín grueso N.º40, cocido",Taza plástico al ras,196.6,TPCA-A23,0.57,coincidencia_por_confirmar
+1-70,17,"Fideo tallarín grueso N.º40, cocido",Taza plástico llena,248.2,TPCA-A23,0.57,coincidencia_por_confirmar
+1-71,17,"Fideo tallarín grueso N.º40, cocido",Taza fierro enlozado al ras,201.8,TPCA-A23,0.57,coincidencia_por_confirmar
+1-72,17,"Fideo tallarín grueso N.º40, cocido",Taza fierro enlozado llena,253.4,TPCA-A23,0.57,coincidencia_por_confirmar
+1-73,17,"Fideo tallarín grueso N.º40, cocido",Cucharadita llena,7.3,TPCA-A23,0.57,coincidencia_por_confirmar
+1-74,18,"Fideo tallarin grueso N.º40, cocido",Cucharadita colmada,10.1,,,sin_coincidencia_en_tpca
+1-75,18,"Fideo tallarin grueso N.º40, cocido",Cucharada llena,15.8,,,sin_coincidencia_en_tpca
+1-76,18,"Fideo tallarin grueso N.º40, cocido",Cucharada colmada,21.1,,,sin_coincidencia_en_tpca
+1-77,18,"Fideo tallarin grueso N.º40, cocido",Tenedor lleno,16.5,,,sin_coincidencia_en_tpca
+1-78,18,"Fideo tallarin grueso N.º40, cocido",Tenedor colmado,27.1,,,sin_coincidencia_en_tpca
+1-79,18,Kiwicha cruda,Cucharadita llena,4.6,,,sin_coincidencia_en_tpca
+1-80,18,Kiwicha cruda,Cucharada llena,12.3,,,sin_coincidencia_en_tpca
+1-81,18,"Maíz, cancha tostada s/ aceite*",Cucharada llena,10.0,,,sin_coincidencia_en_tpca
+1-82,18,"Maíz, chochoca de*",Cucharadita al ras,2.0,,,sin_coincidencia_en_tpca
+1-83,18,"Maíz, chochoca de*",Cucharadita colmada,6.0,,,sin_coincidencia_en_tpca
+1-84,18,"Maíz, chochoca de*",Cucharada al ras,4.0,,,sin_coincidencia_en_tpca
+1-85,18,"Maíz, chochoca de*",Cucharada colmada,10.0,,,sin_coincidencia_en_tpca
+1-86,18,"Maíz amarillo, harina de",Taza de acero ras,156.6,TPCA-A36,0.76,coincidencia_por_confirmar
+1-87,18,"Maíz amarillo, harina de",Taza de acero llena,183.7,TPCA-A36,0.76,coincidencia_por_confirmar
+1-88,18,"Maíz amarillo, harina de",Cucharadita llena,4.7,TPCA-A36,0.76,coincidencia_por_confirmar
+1-89,18,"Maíz amarillo, harina de",Cucharadita colmada,9.2,TPCA-A36,0.76,coincidencia_por_confirmar
+1-90,18,"Maíz amarillo, harina de",Cucharada llena,11.4,TPCA-A36,0.76,coincidencia_por_confirmar
+1-91,18,"Maíz amarillo, harina de",Cucharada colmada,18.9,TPCA-A36,0.76,coincidencia_por_confirmar
+1-92,19,"Maíz fresco, unidad de",Unidad pequeña,105.0,,,sin_coincidencia_en_tpca
+1-93,19,"Maíz fresco, unidad de",Unidad mediana,189.9,,,sin_coincidencia_en_tpca
+1-94,19,"Maíz fresco, unidad de",Unidad grande,264.1,,,sin_coincidencia_en_tpca
+1-95,19,"Maíz fresco, unidad de",Rodaja pequeña,16.4,,,sin_coincidencia_en_tpca
+1-96,19,"Maíz fresco, unidad de",Rodaja mediana,31.0,,,sin_coincidencia_en_tpca
+1-97,19,"Maíz fresco, unidad de",Trozo mediano,74.8,,,sin_coincidencia_en_tpca
+1-98,19,"Maiz fresco, granos de",Taza de loza al ras,209.8,,,sin_coincidencia_en_tpca
+1-99,19,"Maiz fresco, granos de",Taza de loza llena,231.2,,,sin_coincidencia_en_tpca
+1-100,19,"Maiz fresco, granos de",Taza de plástico al ras,231.0,,,sin_coincidencia_en_tpca
+1-101,19,"Maiz fresco, granos de",Taza de plástico llena,257.0,,,sin_coincidencia_en_tpca
+1-102,19,"Maiz fresco, granos de",Taza de fierro enlozado al ras,244.3,,,sin_coincidencia_en_tpca
+1-103,19,"Maiz fresco, granos de",Taza de fierro enlozado lleno,293.6,,,sin_coincidencia_en_tpca
+1-104,19,"Maiz fresco, granos de","Puño (L:16,7 cm A:7,6 cm D:8,8 cm)",41.7,,,sin_coincidencia_en_tpca
+1-105,19,"Maiz fresco, granos de","""Puñado (L:16,7 cm A:7,6 cm D:8,8 cm)”",54.2,,,sin_coincidencia_en_tpca
+1-106,19,"Maiz fresco cocido, granos de",Taza de loza al ras,199.8,,,sin_coincidencia_en_tpca
+1-107,19,"Maiz fresco cocido, granos de",Taza de plástico al ras,222.9,,,sin_coincidencia_en_tpca
+1-108,20,"Maíz fresco cocido, granos de",Taza de fierro enlozado al ras,233.3,,,sin_coincidencia_en_tpca
+1-109,20,"Maíz fresco cocido, granos de",Cucharada llena,17.1,,,sin_coincidencia_en_tpca
+1-115,20,"Maíz, para mote pelado*",Taza de acero al ras,120.0,TPCA-A39,0.64,coincidencia_por_confirmar
+1-116,20,"Maíz, para mote pelado*",Taza de acero colmada,165.0,TPCA-A39,0.64,coincidencia_por_confirmar
+1-117,20,"Maíz, polenta*",Cucharada colmada,16.0,,,sin_coincidencia_en_tpca
+1-118,20,Pan árabe de supermercado,Unidad mediana,60.5,TPCA-A105,0.67,coincidencia_por_confirmar
+1-119,20,Pan baguetino*,Unidad pequeña,40.0,,,sin_coincidencia_en_tpca
+1-120,20,Pan ciabatta de panadería,Unidad pequeña,30.8,TPCA-A108,0.67,coincidencia_por_confirmar
+1-121,20,Pan ciabatta de panadería,Unidad mediana,39.7,TPCA-A108,0.67,coincidencia_por_confirmar
+1-122,20,Pan ciabatta de panadería,Unidad grande,47.6,TPCA-A108,0.67,coincidencia_por_confirmar
+1-123,20,Pan ciabatta de supermercado,Unidad pequeña,56.2,TPCA-A108,0.67,coincidencia_por_confirmar
+1-124,20,Pan ciabatta de supermercado,Unidad mediana,70.1,TPCA-A108,0.67,coincidencia_por_confirmar
+1-125,20,Pan ciabatta de supermercado,Unidad grande,88.4,TPCA-A108,0.67,coincidencia_por_confirmar
+1-128,21,"Pan francés de α,a panaderias",Unidad mediana,32,,,sin_coincidencia_en_tpca
+1-129,21,"Pan francés de supermerα,b cados",Unidad mediana,62.3,,,sin_coincidencia_en_tpca
+1-130,21,"Pan francés de supermerα,b cados",Unidad grande,72.6,,,sin_coincidencia_en_tpca
+1-131,21,Pan integral de panadería,Unidad pequeña,22.5,TPCA-A129,0.67,coincidencia_por_confirmar
+1-132,21,Pan integral de panadería,Unidad mediana,29.6,TPCA-A129,0.67,coincidencia_por_confirmar
+1-133,21,Pan integral de panadería,Unidad grande,33.9,TPCA-A129,0.67,coincidencia_por_confirmar
+1-134,21,Pan integral supermercados,Unidad pequeña,51.4,TPCA-A129,0.67,coincidencia_por_confirmar
+1-135,21,Pan integral supermercados,Unidad mediana,63.8,TPCA-A129,0.67,coincidencia_por_confirmar
+1-136,21,Pan integral supermercados,Unidad grande,72.8,TPCA-A129,0.67,coincidencia_por_confirmar
+1-137,21,Pan yema de panaderia,Unidad mediana,30.7,TPCA-A124,0.67,coincidencia_por_confirmar
+1-138,21,Pan yema de supermercado,Unidad mediana,62.4,TPCA-A124,0.67,coincidencia_por_confirmar
+1-139,21,Pan tolete*,Unidad mediana,35.0,,,sin_coincidencia_en_tpca
+1-140,21,Pan de molde,"""Tajada (9,7 cm de largo; 9 cm de ancho; 1,3 cm de grosor)”",25.7,,,sin_coincidencia_en_tpca
+1-141,22,Quinua blanca cruda,Taza de acero al ras,189.3,TPCA-A52,0.81,coincidencia_por_confirmar
+1-142,22,Quinua blanca cruda,Taza de acero llena,214.9,TPCA-A52,0.81,coincidencia_por_confirmar
+1-143,22,Quinua blanca cruda,Taza de acero colmada,228.3,TPCA-A52,0.81,coincidencia_por_confirmar
+1-144,22,Quinua blanca cruda,Taza de loza al ras,243.0,TPCA-A52,0.81,coincidencia_por_confirmar
+1-145,22,Quinua blanca cruda,Taza de loza llena,262.3,TPCA-A52,0.81,coincidencia_por_confirmar
+1-146,22,Quinua blanca cruda,Taza de fierro enlozado al ras,282.5,TPCA-A52,0.81,coincidencia_por_confirmar
+1-147,22,Quinua blanca cruda,Taza de fierro enlozado llena,320.0,TPCA-A52,0.81,coincidencia_por_confirmar
+1-148,22,Quinua blanca cruda,"""Puño cerrado (L:17,4 cm; A:7,9 cm; D:10,4 cm )""",31.6,TPCA-A52,0.81,coincidencia_por_confirmar
+1-149,22,Quinua blanca cruda,Cucharadita llena,4.7,TPCA-A52,0.81,coincidencia_por_confirmar
+1-150,22,Quinua blanca cruda,Cucharadita colmada,6.1,TPCA-A52,0.81,coincidencia_por_confirmar
+1-151,22,Quinua blanca cruda,Cucharada llena,12.6,TPCA-A52,0.81,coincidencia_por_confirmar
+1-152,22,Quinua blanca cruda,Cucharada colmada,15.4,TPCA-A52,0.81,coincidencia_por_confirmar
+1-153,22,"Quinua blanca, hojuela de",Cucharada colmada,8.0,,,sin_coincidencia_en_tpca
+1-154,22,Quinua blanca sancochada,Taza de fierro enlozado al ras,416.6,TPCA-A53,0.65,coincidencia_por_confirmar
+1-155,22,Quinua blanca sancochada,Taza de loza al ras,354.5,TPCA-A53,0.65,coincidencia_por_confirmar
+1-156,22,Quinua blanca sancochada,Cucharadita llena,10.6,TPCA-A53,0.65,coincidencia_por_confirmar
+1-157,22,Quinua blanca sancochada,Cucharada llena,25.2,TPCA-A53,0.65,coincidencia_por_confirmar
+1-158,23,Quinua roja cruda,Taza de fierro enlozado al ras,338.9,TPCA-A59,0.71,coincidencia_por_confirmar
+1-159,23,Quinua roja cruda,Taza de fierro enlozado llena,370.0,TPCA-A59,0.71,coincidencia_por_confirmar
+1-160,23,Quinua roja cruda,Cucharadita llena,5.1,TPCA-A59,0.71,coincidencia_por_confirmar
+1-161,23,Quinua roja cruda,Cucharada llena,12.9,TPCA-A59,0.71,coincidencia_por_confirmar
+1-162,23,Quinua roja sancochada,Taza de fierro enlozado al ras,415.1,TPCA-A53,0.69,coincidencia_por_confirmar
+1-163,23,Quinua roja sancochada,Cucharadita llena,9.2,TPCA-A53,0.69,coincidencia_por_confirmar
+1-164,23,Quinua roja sancochada,Cucharada llena,21.0,TPCA-A53,0.69,coincidencia_por_confirmar
+1-165,23,"Trigo, harina de",Taza de acero al ras,160.5,TPCA-A63,0.57,coincidencia_por_confirmar
+1-166,23,"Trigo, harina de",Taza de acero llena,189.5,TPCA-A63,0.57,coincidencia_por_confirmar
+1-167,23,"Trigo, harina de",Cucharadita al ras,1.5,TPCA-A63,0.57,coincidencia_por_confirmar
+1-168,23,"Trigo, harina de",Cucharadita llena,4.9,TPCA-A63,0.57,coincidencia_por_confirmar
+1-169,23,"Trigo, harina de",Cucharadita colmada,9.6,TPCA-A63,0.57,coincidencia_por_confirmar
+1-170,23,"Trigo, harina de",Cucharada al ras,3.9,TPCA-A63,0.57,coincidencia_por_confirmar
+1-171,23,"Trigo, harina de",Cucharada llena,12.7,TPCA-A63,0.57,coincidencia_por_confirmar
+1-172,23,"Trigo, harina de",Cucharada colmada,20.3,TPCA-A63,0.57,coincidencia_por_confirmar
+1-173,23,"Trigo, harina de",Taza de acero al ras,194.5,TPCA-A63,0.57,coincidencia_por_confirmar
+1-181,24,"Trigo, pelado",Taza de acero al ras,218.9,,,sin_coincidencia_en_tpca
+1-182,24,"Trigo, pelado",Taza de acero colmada,261.6,,,sin_coincidencia_en_tpca
+1-183,24,"Trigo, pelado",Cucharadita llena,5.2,,,sin_coincidencia_en_tpca
+1-184,24,"Trigo, pelado",Cucharadita colmada,7.7,,,sin_coincidencia_en_tpca
+1-185,24,"Trigo, pelado",Cucharada llena,14.3,,,sin_coincidencia_en_tpca
+1-186,24,"Trigo, pelado",Cucharada colmada,19.6,,,sin_coincidencia_en_tpca
+2-1,25,Acelga*,Atado grande,769.0,,,sin_coincidencia_en_tpca
+2-2,25,Ají amarillo,Unidad pequeña,29.2,TPCA-B3,0.77,coincidencia_por_confirmar
+2-3,25,Ají amarillo,Unidad mediana,46.3,TPCA-B3,0.77,coincidencia_por_confirmar
+2-4,25,Ají amarillo,Unidad grande,68.5,TPCA-B3,0.77,coincidencia_por_confirmar
+2-5,25,"Ají amarillo, molido",Cucharadita al ras,2.9,,,sin_coincidencia_en_tpca
+2-6,25,"Ají amarillo, molido",Cucharadita llena,8.9,,,sin_coincidencia_en_tpca
+2-7,25,"Ají amarillo, molido",Cucharadita colmada,14.5,,,sin_coincidencia_en_tpca
+2-8,25,"Ají amarillo, molido",Cucharada al ras,7.0,,,sin_coincidencia_en_tpca
+2-9,25,"Ají amarillo, molido",Cucharada llena,18.3,,,sin_coincidencia_en_tpca
+2-10,25,"Ají amarillo, molido",Cucharada colmada,28.0,,,sin_coincidencia_en_tpca
+2-11,25,"Ají colorado, molido",Cucharadita al ras,2.6,,,sin_coincidencia_en_tpca
+2-12,25,"Ají colorado, molido",Cucharadita llena,7.3,,,sin_coincidencia_en_tpca
+2-13,25,"Ají colorado, molido",Cucharadita colmada,24.2,,,sin_coincidencia_en_tpca
+2-14,25,"Ají colorado, molido",Cucharada al ras,6.5,,,sin_coincidencia_en_tpca
+2-15,25,"Ají colorado, molido",Cucharada llena,16.4,,,sin_coincidencia_en_tpca
+2-16,25,Ajos,Cabeza pequeña,31.8,,,sin_coincidencia_en_tpca
+2-17,25,Ajos,Cabeza mediana,49.8,,,sin_coincidencia_en_tpca
+2-18,25,Ajos,Diente pequeño,3.4,,,sin_coincidencia_en_tpca
+2-19,25,Ajos,Diente mediano,5.7,,,sin_coincidencia_en_tpca
+2-20,26,"Ω Ajo, molido",Cucharadita al ras,2.7,,,sin_coincidencia_en_tpca
+2-21,26,"Ω Ajo, molido",Cucharadita llena,7.5,,,sin_coincidencia_en_tpca
+2-22,26,"Ω Ajo, molido",Cucharadita colmada,14.0,,,sin_coincidencia_en_tpca
+2-23,26,"Ω Ajo, molido",Cucharada al ras,6.0,,,sin_coincidencia_en_tpca
+2-24,26,"Ω Ajo, molido",Cucharada llena,15.6,,,sin_coincidencia_en_tpca
+2-25,26,"Ω Ajo, molido",Cucharada colmada,32.4,,,sin_coincidencia_en_tpca
+2-26,26,Apio*,Cabeza mediana,278.0,,,sin_coincidencia_en_tpca
+2-27,26,Apio*,Rama,11.0,,,sin_coincidencia_en_tpca
+2-28,26,Apio picado* (tallo-rama),½ taza de acero,20.0,TPCA-B17,0.57,coincidencia_por_confirmar
+2-29,26,Apio picado* (tallo-rama),Taza de acero colmada,125.0,TPCA-B17,0.57,coincidencia_por_confirmar
+2-37,27,Cebolla de cabeza (roja),Unidad pequeña,129.9,TPCA-B30,0.70,coincidencia_por_confirmar
+2-38,27,Cebolla de cabeza (roja),Unidad mediana,194.9,TPCA-B30,0.70,coincidencia_por_confirmar
+2-39,27,Cebolla de cabeza (roja),Unidad grande,288.4,TPCA-B30,0.70,coincidencia_por_confirmar
+2-40,27,"Cebolla de cabeza, (corte brunoise)",Taza de fierro enlozado al ras,244.9,TPCA-B30,0.55,coincidencia_por_confirmar
+2-41,27,"Cebolla de cabeza, (corte brunoise)",Taza de fierro enlozado llena,284.1,TPCA-B30,0.55,coincidencia_por_confirmar
+2-42,27,"Cebolla de cabeza, (corte brunoise)",Taza de fierro enlozado colmada,335.4,TPCA-B30,0.55,coincidencia_por_confirmar
+2-43,27,"Cebolla de cabeza, (corte brunoise)",Cucharadita llena,6.9,TPCA-B30,0.55,coincidencia_por_confirmar
+2-44,27,"Cebolla de cabeza, (corte brunoise)",Cucharadita colmada,12.5,TPCA-B30,0.55,coincidencia_por_confirmar
+2-45,27,"Cebolla de cabeza, (corte brunoise)",Cucharada llena,17.8,TPCA-B30,0.55,coincidencia_por_confirmar
+2-46,27,"Cebolla de cabeza, (corte brunoise)",Cucharada colmada,28.4,TPCA-B30,0.55,coincidencia_por_confirmar
+2-49,27,Col*,1/4 cabeza pequeña,150.0,,,sin_coincidencia_en_tpca
+2-50,27,Col*,Trozo pequeño,20.0,,,sin_coincidencia_en_tpca
+2-51,27,"Col, picada*",Taza de acero colmada,50.0,,,sin_coincidencia_en_tpca
+2-52,27,Culantro*,Atado grande,727.0,,,sin_coincidencia_en_tpca
+2-53,27,Culantro*,¼ atado pequeño,88.0,,,sin_coincidencia_en_tpca
+2-54,27,Espinaca negra picada,Taza de loza llena,54,TPCA-B45,0.74,coincidencia_por_confirmar
+2-55,27,"Espinaca, hojas*",Atado (7 ataditos),310.0,TPCA-B44,0.69,coincidencia_por_confirmar
+2-56,27,"Espinaca, hojas*",Atadito,44.0,TPCA-B44,0.69,coincidencia_por_confirmar
+2-57,28,Nabo*,Unidad mediana,163.0,TPCA-B60,1.00,fila_no_coincide_con_la_composicion
+2-58,28,Nabo*,Trozo pequeño,22.0,TPCA-B60,1.00,fila_no_coincide_con_la_composicion
+2-59,28,"Perejil, entero*",¼ atado pequeño,66.0,,,sin_coincidencia_en_tpca
+2-60,28,"Perejil, entero*",Ramita,2.0,,,sin_coincidencia_en_tpca
+2-61,28,Perejil picado*,Cucharadita,3.0,,,sin_coincidencia_en_tpca
+2-62,28,Pimiento,Unidad pequeña,76.6,,,sin_coincidencia_en_tpca
+2-63,28,Pimiento,Unidad mediana,128.1,,,sin_coincidencia_en_tpca
+2-64,28,Pimiento,Unidad grande,195.8,,,sin_coincidencia_en_tpca
+2-65,28,Pimiento,Tira,2.7,,,sin_coincidencia_en_tpca
+2-66,28,Poro*,Trozo pequeño,10.0,,,sin_coincidencia_en_tpca
+2-67,28,Poro*,Cabeza mediana,231.0,,,sin_coincidencia_en_tpca
+2-68,28,Tomate italiano (Marzano),Unidad pequeña,91.9,TPCA-B80,0.79,coincidencia_por_confirmar
+2-69,28,Tomate italiano (Marzano),Unidad mediana,129.6,TPCA-B80,0.79,coincidencia_por_confirmar
+2-70,28,Tomate italiano (Marzano),Unidad mediana,118.6,TPCA-B80,0.79,coincidencia_por_confirmar
+2-71,28,Tomate italiano (Marzano),Unidad grande,170.5,TPCA-B80,0.79,coincidencia_por_confirmar
+2-72,28,Tomate italiano (Marzano),Rodaja pequeña,12.2,TPCA-B80,0.79,coincidencia_por_confirmar
+2-73,28,Tomate italiano (Marzano),Rodaja mediana,17.9,TPCA-B80,0.79,coincidencia_por_confirmar
+2-74,28,Tomate italiano (Marzano),Rodaja grande,21.5,TPCA-B80,0.79,coincidencia_por_confirmar
+2-75,28,"Vainitas, enteras","Unidad (14 cm de longitud y 0,8 cm diámetro)",7.0,,,sin_coincidencia_en_tpca
+2-76,29,"Vainita, picado de",Taza de acero,68.0,,,sin_coincidencia_en_tpca
+2-77,29,"Vainita, picado de",Taza de acero colmada,95.0,,,sin_coincidencia_en_tpca
+2-78,29,"Vainita, picado de",Taza de loza llena,105,,,sin_coincidencia_en_tpca
+2-79,29,"Vainita, picado de",Taza de fierro enlozado llena,196.4,,,sin_coincidencia_en_tpca
+2-80,29,"Vainita, picado de",Taza de fierro enlozado colmada,202.7,,,sin_coincidencia_en_tpca
+2-81,29,Zanahoria amarilla,Unidad pequeña,91.7,TPCA-B85,0.67,coincidencia_por_confirmar
+2-82,29,Zanahoria amarilla,Unidad mediana,157.8,TPCA-B85,0.67,coincidencia_por_confirmar
+2-83,29,Zanahoria amarilla,Unidad grande,214.6,TPCA-B85,0.67,coincidencia_por_confirmar
+2-84,29,Zanahoria amarilla,Rodaja pequeña,4.3,TPCA-B85,0.67,coincidencia_por_confirmar
+2-85,29,Zanahoria amarilla,Rodaja mediana,7.4,TPCA-B85,0.67,coincidencia_por_confirmar
+2-86,29,Zanahoria amarilla,Rodaja grande,11.3,TPCA-B85,0.67,coincidencia_por_confirmar
+2-87,29,"Zanahoria amarilla, cubos",Taza de fierro enlozado al ras,222.5,TPCA-C24,0.62,coincidencia_por_confirmar
+2-88,29,"Zanahoria amarilla, cubos",Taza de fierro enlozado llena,246.8,TPCA-C24,0.62,coincidencia_por_confirmar
+2-89,29,"Zanahoria amarilla, cubos",Cucharada llena,11.8,TPCA-C24,0.62,coincidencia_por_confirmar
+2-90,29,"Zanahoria amarilla, cubos",Cucharada colmada,19.4,TPCA-C24,0.62,coincidencia_por_confirmar
+2-92,30,Zapallo € macre,Trozo pequeño,140.9,TPCA-B124,0.71,coincidencia_por_confirmar
+2-93,30,Zapallo € macre,Trozo mediano,234.1,TPCA-B124,0.71,coincidencia_por_confirmar
+2-94,30,Zapallo € macre,Trozo grande,482.3,TPCA-B124,0.71,coincidencia_por_confirmar
+3-1,31,Aceituna de botija (negra),Unidad pequeña,3.3,,,sin_coincidencia_en_tpca
+3-2,31,Aceituna de botija (negra),Unidad mediana,5.4,,,sin_coincidencia_en_tpca
+3-3,31,Aceituna de botija (negra),Unidad grande,7.6,,,sin_coincidencia_en_tpca
+3-4,31,Aguaymanto,Unidad mediana,4.8,,,sin_coincidencia_en_tpca
+3-5,31,Aguaymanto,"Puño (L:17,4 cm A:7,9 cm D:10,4 cm)""",34.9,,,sin_coincidencia_en_tpca
+3-6,31,Ciruela peruana,Unidad pequeña,8.2,,,sin_coincidencia_en_tpca
+3-7,31,Ciruela peruana,Unidad pequeña,7.3,,,sin_coincidencia_en_tpca
+3-8,31,Ciruela peruana,Unidad mediana,10.4,,,sin_coincidencia_en_tpca
+3-9,31,Ciruela peruana,Unidad mediana,9.6,,,sin_coincidencia_en_tpca
+3-10,31,Ciruela peruana,Unidad grande,14.2,,,sin_coincidencia_en_tpca
+3-11,31,Ciruela peruana,Unidad grande,12.7,,,sin_coincidencia_en_tpca
+3-12,31,Coco,Unidad mediana,398.4,TPCA-C14,1.00,sin_energia_para_verificar
+3-14,31,Coco,Agua de coco de unidad mediana,496.1,TPCA-C14,1.00,nombre_de_medida_dudoso
+3-16,31,Coco fresco rallado*,Cucharadita colmada,4.0,,,sin_coincidencia_en_tpca
+3-17,31,Coco fresco rallado*,Cucharada colmada,9.0,,,sin_coincidencia_en_tpca
+3-18,32,Cocona,Unidad pequeña,160.5,TPCA-C16,1.00,sin_energia_para_verificar
+3-19,32,Cocona,Unidad pequeña,139.8,TPCA-C16,1.00,sin_energia_para_verificar
+3-21,32,Cocona,Unidad mediana,217.3,TPCA-C16,1.00,sin_energia_para_verificar
+3-22,32,Cocona,Unidad mediana,189.2,TPCA-C16,1.00,sin_energia_para_verificar
+3-24,32,Cocona,Unidad grande,267.1,TPCA-C16,1.00,sin_energia_para_verificar
+3-25,32,Cocona,Unidad grande,238.7,TPCA-C16,1.00,sin_energia_para_verificar
+3-28,32,Fresa,Unidad mediana,11.4,TPCA-C18,1.00,fila_no_coincide_con_la_composicion
+3-29,32,Fresa,Unidad grande,17.4,TPCA-C18,1.00,fila_no_coincide_con_la_composicion
+3-30,32,Fresa,de fierro enlozado llena,245.6,TPCA-C18,1.00,nombre_de_medida_dudoso
+3-31,32,Fresa,Taza de plástico llena,226.7,TPCA-C18,1.00,fila_no_coincide_con_la_composicion
+3-32,32,Fresa,Taza de Loza llena,212.0,TPCA-C18,1.00,fila_no_coincide_con_la_composicion
+3-33,32,Granadilla,Unidad pequeña,49.8,,,sin_coincidencia_en_tpca
+3-34,32,Granadilla,Unidad pequeña,26.9,,,sin_coincidencia_en_tpca
+3-35,32,Granadilla,Unidad mediana,67.4,,,sin_coincidencia_en_tpca
+3-36,32,Granadilla,Unidad mediana,36.6,,,sin_coincidencia_en_tpca
+3-37,33,Granadilla,Unidad grande,78.8,,,sin_coincidencia_en_tpca
+3-38,33,Granadilla,Unidad grande,43.9,,,sin_coincidencia_en_tpca
+3-39,33,Granadilla,"Cucharadita llena, jugo",6.1,,,sin_coincidencia_en_tpca
+3-40,33,Granadilla,"Cucharadita llena, jugo colado",3.9,,,sin_coincidencia_en_tpca
+3-41,33,Granadilla,"Cucharada llena, jugo",15.6,,,sin_coincidencia_en_tpca
+3-42,33,Granadilla,"Cucharada llena, jugo colado",8.6,,,sin_coincidencia_en_tpca
+3-43,33,Higo fresco,Unidad pequeña,22.1,,,sin_coincidencia_en_tpca
+3-44,33,Higo fresco,Unidad pequeña,18.3,,,sin_coincidencia_en_tpca
+3-45,33,Higo fresco,Unidad mediana,31.3,,,sin_coincidencia_en_tpca
+3-46,33,Higo fresco,Unidad mediana,27.0,,,sin_coincidencia_en_tpca
+3-47,33,Higo fresco,Unidad grande,39.2,,,sin_coincidencia_en_tpca
+3-48,33,Higo fresco,Unidad grande,34.3,,,sin_coincidencia_en_tpca
+3-49,33,Higo seco*,4 unidades medianas,39.0,,,sin_coincidencia_en_tpca
+3-50,33,Limón,Unidad pequeña,13.2,,,sin_coincidencia_en_tpca
+3-51,33,Limón,Unidad mediana,15.6,,,sin_coincidencia_en_tpca
+3-52,33,Limón,Unidad grande,20.6,,,sin_coincidencia_en_tpca
+3-53,33,"Limón, jugo de*",Cucharadita llena,5.0,,,sin_coincidencia_en_tpca
+3-54,33,"Limón, dulce (lima)*",Unidad mediana,71.0,TPCA-C61,0.57,coincidencia_por_confirmar
+3-55,34,Lúcuma seda (Beltran),Unidad pequeña,104.8,,,sin_coincidencia_en_tpca
+3-56,34,Lúcuma seda (Beltran),Unidad mediana,161.0,,,sin_coincidencia_en_tpca
+3-57,34,Lúcuma seda (Beltran),Unidad grande,251.5,,,sin_coincidencia_en_tpca
+3-58,34,Mamey maduro,Unidad pequeña,291.6,,,sin_coincidencia_en_tpca
+3-59,34,Mamey maduro,Unidad mediana,449.9,,,sin_coincidencia_en_tpca
+3-60,34,Mamey maduro,Unidad grande,618.2,,,sin_coincidencia_en_tpca
+3-61,34,Mamey maduro,Tajada mediana,31.8,,,sin_coincidencia_en_tpca
+3-62,34,Mandarina sin pepa,Unidad pequeña,58.1,TPCA-C40,0.67,coincidencia_por_confirmar
+3-63,34,Mandarina sin pepa,Unidad mediana,108.5,TPCA-C40,0.67,coincidencia_por_confirmar
+3-64,34,Mandarina sin pepa,Unidad grande,152.0,TPCA-C40,0.67,coincidencia_por_confirmar
+3-65,34,Mandarina sin pepa,Gajo de unidad mediana,11.3,TPCA-C40,0.67,coincidencia_por_confirmar
+3-66,34,"Mango “planta""*",Unidad mediana,85.0,TPCA-C155,0.73,coincidencia_por_confirmar
+3-67,34,Mango papaya “kent”,Unidad mediana,432.0,TPCA-C155,0.74,coincidencia_por_confirmar
+3-68,34,Mango papaya “kent”,"Tajada ""tapa""",157.5,TPCA-C155,0.74,coincidencia_por_confirmar
+3-69,34,Mango papaya “kent”,Cubo mediano,14.1,TPCA-C155,0.74,coincidencia_por_confirmar
+3-70,34,Manzana chilena*,Unidad mediana,116.0,TPCA-C42,0.65,coincidencia_por_confirmar
+3-71,34,"Manzana “delicia roja""",Unidad pequeña,100.6,TPCA-C116,0.77,coincidencia_por_confirmar
+3-72,34,"Manzana “delicia roja""",Unidad pequeña,89.7,TPCA-C116,0.77,coincidencia_por_confirmar
+3-73,35,"Manzana “delicia roja""",Unidad mediana,166.8,TPCA-C116,0.77,coincidencia_por_confirmar
+3-74,35,"Manzana “delicia roja""",Unidad mediana,147.7,TPCA-C116,0.77,coincidencia_por_confirmar
+3-75,35,"Manzana “delicia roja""",Unidad grande,229.1,TPCA-C116,0.77,coincidencia_por_confirmar
+3-76,35,"Manzana “delicia roja""",Unidad grande,207.8,TPCA-C116,0.77,coincidencia_por_confirmar
+3-77,35,"Manzana “delicia roja""",Unidad extra grande,320,TPCA-C116,0.77,coincidencia_por_confirmar
+3-78,35,"Manzana “isrrael""",Unidad pequeña,99.5,TPCA-C42,0.71,coincidencia_por_confirmar
+3-79,35,"Manzana “isrrael""",Unidad pequeña,85.9,TPCA-C42,0.71,coincidencia_por_confirmar
+3-80,35,"Manzana “isrrael""",Unidad mediana,161.6,TPCA-C42,0.71,coincidencia_por_confirmar
+3-81,35,"Manzana “isrrael""",Unidad mediana,141.8,TPCA-C42,0.71,coincidencia_por_confirmar
+3-82,35,"Manzana “isrrael""",Unidad grande,217.3,TPCA-C42,0.71,coincidencia_por_confirmar
+3-83,35,"Manzana “isrrael""",Unidad grande,195.7,TPCA-C42,0.71,coincidencia_por_confirmar
+3-84,35,"Manzana “isrrael""",Cubo mediano,1.9,TPCA-C42,0.71,coincidencia_por_confirmar
+3-85,35,"Manzana “isrrael""",Cubo grande,3.0,TPCA-C42,0.71,coincidencia_por_confirmar
+3-86,35,"Manzana “isrrael""",llena de cubos,16.3,TPCA-C42,0.71,coincidencia_por_confirmar
+3-87,35,Maracuyá,Unidad pequeña,52.4,TPCA-C43,0.55,coincidencia_por_confirmar
+3-88,35,Maracuyá,Unidad pequeña,26.2,TPCA-C43,0.55,coincidencia_por_confirmar
+3-89,35,Maracuyá,Unidad mediana,86.0,TPCA-C43,0.55,coincidencia_por_confirmar
+3-90,35,Maracuyá,Unidad mediana,46.2,TPCA-C43,0.55,coincidencia_por_confirmar
+3-91,36,Maracuyá,Unidad grande,105.2,TPCA-C43,0.55,coincidencia_por_confirmar
+3-92,36,Maracuyá,Unidad grande,58.3,TPCA-C43,0.55,coincidencia_por_confirmar
+3-93,36,Maracuyá,"Cucharadita llena, jugo",14.2,TPCA-C43,0.55,coincidencia_por_confirmar
+3-94,36,Maracuyá,"Cucharadita llena, jugo colado",8.4,TPCA-C43,0.55,coincidencia_por_confirmar
+3-95,36,Maracuyá,"Cucharada llena, jugo",6.5,TPCA-C43,0.55,coincidencia_por_confirmar
+3-96,36,Maracuyá,"Cucharada llena, jugo colado",3.6,TPCA-C43,0.55,coincidencia_por_confirmar
+3-97,36,Membrillo*,Unidad mediana,88.0,TPCA-C47,1.00,fila_no_coincide_con_la_composicion
+3-99,36,Melocotón “huayco”,Unidad pequeña,60.8,,,sin_coincidencia_en_tpca
+3-100,36,Melocotón “huayco”,Unidad pequeña,52.2,,,sin_coincidencia_en_tpca
+3-101,36,Melocotón “huayco”,Unidad mediana,84.5,,,sin_coincidencia_en_tpca
+3-102,36,Melocotón “huayco”,Unidad mediana,71.7,,,sin_coincidencia_en_tpca
+3-103,36,Melocotón “huayco”,Unidad grande,113.5,,,sin_coincidencia_en_tpca
+3-104,36,Melocotón “huayco”,Unidad grande,98.2,,,sin_coincidencia_en_tpca
+3-105,36,Melón “Coquito”,Unidad mediana,1455.1,TPCA-C46,0.58,coincidencia_por_confirmar
+3-106,36,Melón “Coquito”,Tajada mediana,273.4,TPCA-C46,0.58,coincidencia_por_confirmar
+3-107,36,Melón “Coquito”,Rodaja mediana,225.9,TPCA-C46,0.58,coincidencia_por_confirmar
+3-108,37,Naranja de mesa “Huando”,Unidad pequeña,155.9,TPCA-C51,0.87,fila_no_coincide_con_la_composicion
+3-109,37,Naranja de mesa “Huando”,Unidad pequeña,79.2,TPCA-C51,0.87,fila_no_coincide_con_la_composicion
+3-110,37,Naranja de mesa “Huando”,Unidad mediana,222.5,TPCA-C51,0.87,fila_no_coincide_con_la_composicion
+3-111,37,Naranja de mesa “Huando”,Unidad mediana,112.9,TPCA-C51,0.87,fila_no_coincide_con_la_composicion
+3-112,37,Naranja de mesa “Huando”,Unidad grande,277.6,TPCA-C51,0.87,fila_no_coincide_con_la_composicion
+3-113,37,Naranja de mesa “Huando”,Unidad grande,132.5,TPCA-C51,0.87,fila_no_coincide_con_la_composicion
+3-114,37,Naranja de jugo “tangelo”,Unidad pequeña,132.2,TPCA-C128,0.79,coincidencia_por_confirmar
+3-115,37,Naranja de jugo “tangelo”,Unidad pequeña,76.4,TPCA-C128,0.79,coincidencia_por_confirmar
+3-116,37,Naranja de jugo “tangelo”,Unidad mediana,178.0,TPCA-C128,0.79,coincidencia_por_confirmar
+3-117,37,Naranja de jugo “tangelo”,Unidad mediana,108.6,TPCA-C128,0.79,coincidencia_por_confirmar
+3-118,37,Naranja de jugo “tangelo”,Unidad grande,221.2,TPCA-C128,0.79,coincidencia_por_confirmar
+3-119,37,Naranja de jugo “tangelo”,Unidad grande,141.0,TPCA-C128,0.79,coincidencia_por_confirmar
+3-120,37,Pacae*,Unidad mediana 30 cm,40.0,TPCA-C54,0.56,coincidencia_por_confirmar
+3-124,37,Palta fuerte,de unidad mediana,29.4,TPCA-C131,1.00,nombre_de_medida_dudoso
+3-126,37,"Palta fuerte, pasta de",Cucharadita llena,11.6,,,sin_coincidencia_en_tpca
+3-127,37,"Palta fuerte, pasta de",Cucharada llena,26.2,,,sin_coincidencia_en_tpca
+3-128,38,Papaya,Unidad pequeña,1013.1,TPCA-C59,1.00,fila_no_coincide_con_la_composicion
+3-129,38,Papaya,Unidad mediana,1511.2,TPCA-C59,1.00,fila_no_coincide_con_la_composicion
+3-130,38,Papaya,Unidad grande,2010.3,TPCA-C59,1.00,fila_no_coincide_con_la_composicion
+3-131,38,Papaya,de unidad pequeña,182.3,TPCA-C59,1.00,nombre_de_medida_dudoso
+3-132,38,Papaya,de unidad mediana,270.6,TPCA-C59,1.00,nombre_de_medida_dudoso
+3-133,38,Papaya,Tajada de unidad grande,342.1,TPCA-C59,1.00,fila_no_coincide_con_la_composicion
+3-134,38,Pasas negras,Unidad pequeña,0.6,,,sin_coincidencia_en_tpca
+3-135,38,Pasas negras,Unidad mediana,1.2,,,sin_coincidencia_en_tpca
+3-136,38,Pasas negras,Unidad grande,1.8,,,sin_coincidencia_en_tpca
+3-137,38,Pasas negras,Cucharadita llena de unidad mediana,4.8,,,sin_coincidencia_en_tpca
+3-138,38,Pasas negras,Cucharada llena de unidad mediana,11.7,,,sin_coincidencia_en_tpca
+3-139,38,Pera verde “chilena”,Unidad pequeña,138.5,TPCA-C63,0.60,coincidencia_por_confirmar
+3-140,38,Pera verde “chilena”,Unidad pequeña,119.7,TPCA-C63,0.60,coincidencia_por_confirmar
+3-141,38,Pera verde “chilena”,Unidad mediana,187.3,TPCA-C63,0.60,coincidencia_por_confirmar
+3-142,38,Pera verde “chilena”,Unidad mediana,164.7,TPCA-C63,0.60,coincidencia_por_confirmar
+3-143,38,Pera verde “chilena”,Unidad grande,226.7,TPCA-C63,0.60,coincidencia_por_confirmar
+3-144,38,Pera verde “chilena”,Unidad grande,201.2,TPCA-C63,0.60,coincidencia_por_confirmar
+3-145,38,Plátano bellaco maduro,Rebanada de unidad mediana,54.1,TPCA-C135,0.81,coincidencia_por_confirmar
+3-146,39,Plátano bellaco verde,Unidad pequeña,126.4,TPCA-C78,0.76,coincidencia_por_confirmar
+3-147,39,Plátano bellaco verde,Unidad mediana,171.1,TPCA-C78,0.76,coincidencia_por_confirmar
+3-148,39,Plátano bellaco verde,Unidad grande,208.9,TPCA-C78,0.76,coincidencia_por_confirmar
+3-149,39,Plátano bellaco verde,Rodaja fina de unidad mediana (tipo chifle),1.9,TPCA-C78,0.76,coincidencia_por_confirmar
+3-154,39,Plátano de seda,Unidad pequeña,65.7,TPCA-C73,0.60,coincidencia_por_confirmar
+3-155,39,Plátano de seda,Unidad mediana,128.7,TPCA-C73,0.60,coincidencia_por_confirmar
+3-156,39,Plátano de seda,Unidad grande,161.4,TPCA-C73,0.60,coincidencia_por_confirmar
+3-157,39,Plátano de seda,Rodaja de unidad mediana,6.5,TPCA-C73,0.60,coincidencia_por_confirmar
+3-162,39,Piña “hawaiana”,Unidad mediana,1296.3,TPCA-C165,1.00,fila_no_coincide_con_la_composicion
+3-163,39,Piña “hawaiana”,Rodaja mediana,215.9,TPCA-C165,1.00,fila_no_coincide_con_la_composicion
+3-164,39,Piña “hawaiana”,Rodaja pequeña,109.6,TPCA-C165,1.00,fila_no_coincide_con_la_composicion
+3-166,40,"Toronja, jugo de*",½ Vaso pequeño,100.0,TPCA-C34,0.71,coincidencia_por_confirmar
+3-170,40,Tuna roja,de unidad mediana,11.9,TPCA-C91,1.00,nombre_de_medida_dudoso
+3-171,40,Uva blanca,Unidad pequeña,3.9,TPCA-C97,0.70,coincidencia_por_confirmar
+3-172,40,Uva blanca,Unidad mediana,6.4,TPCA-C97,0.70,coincidencia_por_confirmar
+3-173,40,Uva blanca,Unidad grande,8.2,TPCA-C97,0.70,coincidencia_por_confirmar
+3-174,40,Uva blanca,de fierro enlozado llena,269.2,TPCA-C97,0.70,coincidencia_por_confirmar
+3-175,40,Uva blanca,Taza de plástico llena,256.3,TPCA-C97,0.70,coincidencia_por_confirmar
+3-176,40,Uva blanca,Taza de Loza llena,215.0,TPCA-C97,0.70,coincidencia_por_confirmar
+4-9,41,Castaña peruana*,2 Unidades,30.0,TPCA-D13,0.64,coincidencia_por_confirmar
+4-10,41,Mantequilla,Cucharadita al ras,2.2,,,sin_coincidencia_en_tpca
+4-11,41,Mantequilla,Cucharadita llena,6.5,,,sin_coincidencia_en_tpca
+4-12,41,Mantequilla,Cucharada al ras,5.9,,,sin_coincidencia_en_tpca
+4-13,41,Mantequilla,Cucharada llena,14,,,sin_coincidencia_en_tpca
+4-14,41,Mantequilla,Porción mediana gruesa para untar,2.8,,,sin_coincidencia_en_tpca
+4-15,41,Mantequilla,Porción grande gruesa para untar,4.8,,,sin_coincidencia_en_tpca
+4-16,41,Maní entero crudo,5 Unidades pequeñas,2.2,,,sin_coincidencia_en_tpca
+4-17,41,Maní entero crudo,5 Unidades medianas,3.1,,,sin_coincidencia_en_tpca
+4-18,41,Maní entero crudo,5 Unidades grandes,5.0,,,sin_coincidencia_en_tpca
+4-19,41,Maní entero crudo,Cucharada llena,16.4,,,sin_coincidencia_en_tpca
+4-20,41,Maní entero crudo,Porción,21.0,,,sin_coincidencia_en_tpca
+4-21,41,Maní entero crudo,Puñado,15.0,,,sin_coincidencia_en_tpca
+4-22,41,Maní tostado entero,Cucharadita llena,6.5,,,sin_coincidencia_en_tpca
+4-23,41,Maní tostado entero,Cucharada llena,14.6,,,sin_coincidencia_en_tpca
+4-24,41,Maní tostado molido,Cucharada llena,12.3,,,sin_coincidencia_en_tpca
+4-25,41,Maní tostado molido,Cucharada colmada,18.2,,,sin_coincidencia_en_tpca
+5-1,42,Almeja,Unidad pequeña,13.4,TPCA-E1,0.63,coincidencia_por_confirmar
+5-2,42,Almeja,Unidad pequeña,9.8,TPCA-E1,0.63,coincidencia_por_confirmar
+5-3,42,Almeja,Unidad mediana,16.6,TPCA-E1,0.63,coincidencia_por_confirmar
+5-4,42,Almeja,Unidad mediana,11.4,TPCA-E1,0.63,coincidencia_por_confirmar
+5-5,42,Almeja,Unidad grande,33,TPCA-E1,0.63,coincidencia_por_confirmar
+5-6,42,Almeja,Unidad grande,25,TPCA-E1,0.63,coincidencia_por_confirmar
+5-7,42,"Atún, trozos en £ conserva",Cucharadita llena,5.6,,,sin_coincidencia_en_tpca
+5-8,42,"Atún, trozos en £ conserva",Cucharadita colmada,8.2,,,sin_coincidencia_en_tpca
+5-9,42,"Atún, trozos en £ conserva",Cucharada llena,13.3,,,sin_coincidencia_en_tpca
+5-10,42,"Atún, trozos en £ conserva",Cucharada colmada,18.2,,,sin_coincidencia_en_tpca
+5-11,42,"Bacalao, seco salado*",Porción,50.0,TPCA-E25,0.83,coincidencia_por_confirmar
+5-12,42,Boquichico,Unidad pequeña,144.0,TPCA-E94,0.57,coincidencia_por_confirmar
+5-13,42,Boquichico,Unidad mediana,195.2,TPCA-E94,0.57,coincidencia_por_confirmar
+5-14,42,Boquichico,Unidad grande,272.5,TPCA-E94,0.57,coincidencia_por_confirmar
+5-15,42,"Boquichico, trozo superior de",Unidad pequeña,78.3,,,sin_coincidencia_en_tpca
+5-16,42,"Boquichico, trozo superior de",Unidad mediana,106.4,,,sin_coincidencia_en_tpca
+5-17,42,"Boquichico, trozo superior de",Unidad grande,139.5,,,sin_coincidencia_en_tpca
+5-18,42,"Boquichico, trozo inferior de",Unidad pequeña,65.5,,,sin_coincidencia_en_tpca
+5-19,42,"Boquichico, trozo inferior de",Unidad mediana,88.8,,,sin_coincidencia_en_tpca
+5-20,42,"Boquichico, trozo inferior de",Unidad grande,133.0,,,sin_coincidencia_en_tpca
+5-21,43,Caballa,Unidad pequeña,131.6,,,sin_coincidencia_en_tpca
+5-22,43,Caballa,Unidad mediana,191.8,,,sin_coincidencia_en_tpca
+5-23,43,Caballa,Unidad grande,257.0,,,sin_coincidencia_en_tpca
+5-24,43,"Caballa, trozo superior de",Unidad pequeña,81.5,,,sin_coincidencia_en_tpca
+5-25,43,"Caballa, trozo superior de",Unidad mediana,111.8,,,sin_coincidencia_en_tpca
+5-26,43,"Caballa, trozo superior de",Unidad grande,160.9,,,sin_coincidencia_en_tpca
+5-27,43,"Caballa, trozo inferior de",Unidad pequeña,60.7,,,sin_coincidencia_en_tpca
+5-28,43,"Caballa, trozo inferior de",Unidad mediana,81.0,,,sin_coincidencia_en_tpca
+5-29,43,"Caballa, trozo inferior de",Unidad grande,124.1,,,sin_coincidencia_en_tpca
+5-30,43,"Caballa, filete superior de",Unidad pequeña,35.3,,,sin_coincidencia_en_tpca
+5-31,43,"Caballa, filete superior de",Unidad mediana,51.6,,,sin_coincidencia_en_tpca
+5-32,43,"Caballa, filete superior de",Unidad grande,76.6,,,sin_coincidencia_en_tpca
+5-33,43,"Caballa, filete inferior de",Unidad pequeña,25.4,,,sin_coincidencia_en_tpca
+5-34,43,"Caballa, filete inferior de",Unidad mediana,38.0,,,sin_coincidencia_en_tpca
+5-35,43,"Caballa, filete inferior de",Unidad grande,60.3,,,sin_coincidencia_en_tpca
+5-36,43,Camarón de rio,Unidad pequeña,2.9,,,sin_coincidencia_en_tpca
+5-37,43,Camarón de rio,Unidad pequeña,2.4,,,sin_coincidencia_en_tpca
+5-38,43,Camarón de rio,Unidad mediana,5.4,,,sin_coincidencia_en_tpca
+5-39,43,Camarón de rio,Unidad mediana,4.3,,,sin_coincidencia_en_tpca
+5-40,44,Camarón de rio,Unidad grande,8.7,,,sin_coincidencia_en_tpca
+5-41,44,Camarón de rio,Unidad grande,5.5,,,sin_coincidencia_en_tpca
+5-42,44,Cangrejos (frescos)*,2 unidades pequeñas,27.0,,,sin_coincidencia_en_tpca
+5-43,44,Concha de § abanico,Unidad pequeña,8.6,,,sin_coincidencia_en_tpca
+5-44,44,Concha de § abanico,Unidad mediana,12.3,,,sin_coincidencia_en_tpca
+5-45,44,Concha de § abanico,Unidad grande,16.1,,,sin_coincidencia_en_tpca
+5-46,44,Choros,Unidad pequeña,4.8,,,sin_coincidencia_en_tpca
+5-47,44,Choros,Unidad mediana,7.6,,,sin_coincidencia_en_tpca
+5-48,44,Choros,Unidad grande,12.4,,,sin_coincidencia_en_tpca
+5-49,44,Jurel pequeño,Unidad,190.0,,,sin_coincidencia_en_tpca
+5-50,44,Jurel pequeño,Trozo de parte superior,107.5,,,sin_coincidencia_en_tpca
+5-51,44,Jurel pequeño,Trozo de parte inferior,69.7,,,sin_coincidencia_en_tpca
+5-52,44,Jurel pequeño,Filete de parte superior,53.9,,,sin_coincidencia_en_tpca
+5-53,44,Jurel pequeño,Filete de parte inferior,36.1,,,sin_coincidencia_en_tpca
+5-54,44,Jurel mediano,Unidad,315.5,,,sin_coincidencia_en_tpca
+5-55,44,Jurel mediano,Trozo de parte superior,192.3,,,sin_coincidencia_en_tpca
+5-56,44,Jurel mediano,Trozo de parte inferior,121.3,,,sin_coincidencia_en_tpca
+5-57,44,Jurel mediano,Filete de parte superior,94.8,,,sin_coincidencia_en_tpca
+5-58,44,Jurel mediano,Filete de parte inferior,59.8,,,sin_coincidencia_en_tpca
+5-59,45,Merluza pequeña,Unidad,240.6,,,sin_coincidencia_en_tpca
+5-60,45,Merluza pequeña,Trozo de parte superior,142.9,,,sin_coincidencia_en_tpca
+5-61,45,Merluza pequeña,Trozo de parte inferior,97.7,,,sin_coincidencia_en_tpca
+5-62,45,Merluza pequeña,Filete de parte superior,68.7,,,sin_coincidencia_en_tpca
+5-63,45,Merluza pequeña,Filete de parte inferior,44.9,,,sin_coincidencia_en_tpca
+5-64,45,Merluza mediana,Unidad,389.9,,,sin_coincidencia_en_tpca
+5-65,45,Merluza mediana,Trozo de parte superior,279.6,,,sin_coincidencia_en_tpca
+5-66,45,Merluza mediana,Trozo de parte inferior,186.2,,,sin_coincidencia_en_tpca
+5-67,45,Merluza mediana,Filete de parte superior,81.4,,,sin_coincidencia_en_tpca
+5-68,45,Merluza mediana,Filete de parte inferior,53.2,,,sin_coincidencia_en_tpca
+5-69,45,Palometa,Unidad pequeña,84.3,,,sin_coincidencia_en_tpca
+5-70,45,Palometa,Unidad mediana,185.1,,,sin_coincidencia_en_tpca
+5-71,45,Palometa,Unidad grande,264.8,,,sin_coincidencia_en_tpca
+5-72,45,Pejerrey,Unidad pequeña,11.3,,,sin_coincidencia_en_tpca
+5-73,45,Pejerrey,Unidad mediana,18.3,,,sin_coincidencia_en_tpca
+5-74,45,Pejerrey,Unidad grande,24.2,,,sin_coincidencia_en_tpca
+5-75,45,"Pota, cubos de (1,5 cm por lado aprox.)",Taza de fierro lleno,407.6,,,sin_coincidencia_en_tpca
+5-76,45,"Pota, cubos de (1,5 cm por lado aprox.)",Taza plástico lleno,382.1,,,sin_coincidencia_en_tpca
+5-77,46,"Pota, trozo de",Unidad pequeña,61.6,,,sin_coincidencia_en_tpca
+5-78,46,"Pota, trozo de",Unidad mediana,107.5,,,sin_coincidencia_en_tpca
+5-79,46,"Pota, trozo de",Unidad grande,154.2,,,sin_coincidencia_en_tpca
+5-80,46,Trucha pequeña,Unidad Trozo de parte superior Trozo de parte inferior,171.4,,,sin_coincidencia_en_tpca
+5-81,46,Trucha pequeña,Unidad Trozo de parte superior Trozo de parte inferior,146.2,,,sin_coincidencia_en_tpca
+5-82,46,Trucha pequeña,Unidad Trozo de parte superior Trozo de parte inferior,77.7,,,sin_coincidencia_en_tpca
+5-83,46,Trucha pequeña,Unidad Trozo de parte superior Trozo de parte inferior,68.6,,,sin_coincidencia_en_tpca
+5-84,46,Trucha mediana,Unidad Trozo de parte superior Trozo de parte inferior,294.2,,,sin_coincidencia_en_tpca
+5-85,46,Trucha mediana,Unidad Trozo de parte superior Trozo de parte inferior,244.6,,,sin_coincidencia_en_tpca
+5-86,46,Trucha mediana,Unidad Trozo de parte superior Trozo de parte inferior,140.2,,,sin_coincidencia_en_tpca
+5-87,46,Trucha mediana,Unidad Trozo de parte superior Trozo de parte inferior,104.4,,,sin_coincidencia_en_tpca
+5-88,46,Trucha grande,Unidad Trozo de parte superior Trozo de parte inferior,415.5,TPCA-E81,0.59,coincidencia_por_confirmar
+5-89,46,Trucha grande,Unidad Trozo de parte superior Trozo de parte inferior,325.9,TPCA-E81,0.59,coincidencia_por_confirmar
+5-90,46,Trucha grande,Unidad Trozo de parte superior Trozo de parte inferior,183.0,TPCA-E81,0.59,coincidencia_por_confirmar
+5-91,46,Trucha grande,Unidad Trozo de parte superior Trozo de parte inferior,143.0,TPCA-E81,0.59,coincidencia_por_confirmar
+6-3,47,"Cerdo, chuleta con hueso de*",Porción mediana,92.0,TPCA-F13,0.68,coincidencia_por_confirmar
+6-4,47,"Cerdo, chuleta con hueso de*",Porción grande,106.0,TPCA-F13,0.68,coincidencia_por_confirmar
+6-5,47,"Cerdo, chuleta sin hueso de*",Porción media sin grasa,90.0,TPCA-F13,0.77,coincidencia_por_confirmar
+6-6,47,"Cerdo, chuleta sin hueso de*",Porción grande con grasa,140.0,TPCA-F13,0.77,coincidencia_por_confirmar
+6-10,47,"Cerdo, carne picada*",1/3 taza de acero,55.0,TPCA-F13,0.67,coincidencia_por_confirmar
+6-11,47,"Conejo, unidad entera",Unidad pequeña,690.9,,,sin_coincidencia_en_tpca
+6-12,47,"Conejo, unidad entera",Unidad mediana,1075.1,,,sin_coincidencia_en_tpca
+6-13,47,"Conejo, unidad entera",Unidad grande,1308.3,,,sin_coincidencia_en_tpca
+6-14,48,"Conejo, brazuelo de",Unidad pequeña,59.9,TPCA-F19,0.62,coincidencia_por_confirmar
+6-15,48,"Conejo, brazuelo de",Unidad mediana,85.0,TPCA-F19,0.62,coincidencia_por_confirmar
+6-16,48,"Conejo, brazuelo de",Unidad grande,101.5,TPCA-F19,0.62,coincidencia_por_confirmar
+6-17,48,"Conejo, cabeza de",Unidad pequeña,12.8,,,sin_coincidencia_en_tpca
+6-18,48,"Conejo, cabeza de",Unidad mediana,14.1,,,sin_coincidencia_en_tpca
+6-19,48,"Conejo, cabeza de",Unidad grande,21.0,,,sin_coincidencia_en_tpca
+6-20,48,"Conejo, corazón de",Unidad pequeña,5.2,,,sin_coincidencia_en_tpca
+6-21,48,"Conejo, corazón de",Unidad mediana,6.4,,,sin_coincidencia_en_tpca
+6-22,48,"Conejo, corazón de",Unidad grande,7.9,,,sin_coincidencia_en_tpca
+6-23,48,"Conejo, ½ espinazo de",Unidad pequeña,38.9,TPCA-F19,0.67,coincidencia_por_confirmar
+6-24,48,"Conejo, ½ espinazo de",Unidad mediana,78.2,TPCA-F19,0.67,coincidencia_por_confirmar
+6-25,48,"Conejo, ½ espinazo de",Unidad grande,99.0,TPCA-F19,0.67,coincidencia_por_confirmar
+6-26,48,"Conejo, hígado de",Unidad pequeña,52.6,TPCA-F4,0.85,coincidencia_por_confirmar
+6-27,48,"Conejo, hígado de",Unidad mediana,81.9,TPCA-F4,0.85,coincidencia_por_confirmar
+6-28,48,"Conejo, hígado de",Unidad grande,99.4,TPCA-F4,0.85,coincidencia_por_confirmar
+6-29,48,"Conejo, ½ lomo de",Unidad pequeña,90.0,TPCA-F19,0.63,coincidencia_por_confirmar
+6-30,48,"Conejo, ½ lomo de",Unidad mediana,149.5,TPCA-F19,0.63,coincidencia_por_confirmar
+6-31,48,"Conejo, ½ lomo de",Unidad grande,180.8,TPCA-F19,0.63,coincidencia_por_confirmar
+6-32,49,"Conejo, pescuezo de",Unidad pequeña,24.9,TPCA-F19,0.62,coincidencia_por_confirmar
+6-33,49,"Conejo, pescuezo de",Unidad mediana,34.2,TPCA-F19,0.62,coincidencia_por_confirmar
+6-34,49,"Conejo, pescuezo de",Unidad grande,51.0,TPCA-F19,0.62,coincidencia_por_confirmar
+6-35,49,"Conejo, pierna de",Unidad pequeña,134.8,TPCA-F19,0.70,coincidencia_por_confirmar
+6-36,49,"Conejo, pierna de",Unidad mediana,194.2,TPCA-F19,0.70,coincidencia_por_confirmar
+6-37,49,"Conejo, pierna de",Unidad grande,246.2,TPCA-F19,0.70,coincidencia_por_confirmar
+6-38,49,"Cuy, unidad entera de",Unidad pequeña,184.9,TPCA-F74,0.56,coincidencia_por_confirmar
+6-39,49,"Cuy, unidad entera de",Unidad mediana,304.5,TPCA-F74,0.56,coincidencia_por_confirmar
+6-40,49,"Cuy, unidad entera de",Unidad grande,377.8,TPCA-F74,0.56,coincidencia_por_confirmar
+6-41,49,"Cuy, brazuelo de",Unidad pequeña,17.7,TPCA-F74,0.67,coincidencia_por_confirmar
+6-42,49,"Cuy, brazuelo de",Unidad mediana,26.4,TPCA-F74,0.67,coincidencia_por_confirmar
+6-43,50,"Cuy, brazuelo de",Unidad grande,35.0,TPCA-F74,0.67,coincidencia_por_confirmar
+6-44,50,"Cuy, cabeza de",Unidad pequeña,13.0,,,sin_coincidencia_en_tpca
+6-45,50,"Cuy, cabeza de",Unidad mediana,17.1,,,sin_coincidencia_en_tpca
+6-46,50,"Cuy, cabeza de",Unidad grande,18.9,,,sin_coincidencia_en_tpca
+6-47,50,"Cuy, corazón de",Unidad pequeña,2.2,,,sin_coincidencia_en_tpca
+6-48,50,"Cuy, corazón de",Unidad mediana,3.6,,,sin_coincidencia_en_tpca
+6-49,50,"Cuy, corazón de",Unidad grande,4.3,,,sin_coincidencia_en_tpca
+6-50,50,"Cuy, ½ espinazo de",Unidad pequeña,20.0,TPCA-F33,0.62,coincidencia_por_confirmar
+6-51,50,"Cuy, ½ espinazo de",Unidad mediana,33.4,TPCA-F33,0.62,coincidencia_por_confirmar
+6-52,50,"Cuy, ½ espinazo de",Unidad grande,45.3,TPCA-F33,0.62,coincidencia_por_confirmar
+6-53,50,"Cuy, hígado de",Unidad pequeña,26.9,TPCA-F14,0.79,coincidencia_por_confirmar
+6-54,50,"Cuy, hígado de",Unidad mediana,37.6,TPCA-F14,0.79,coincidencia_por_confirmar
+6-55,50,"Cuy, hígado de",Unidad grande,43.1,TPCA-F14,0.79,coincidencia_por_confirmar
+6-56,51,"Cuy, ½ lomo de",Unidad pequeña,22.6,TPCA-F74,0.61,coincidencia_por_confirmar
+6-57,51,"Cuy, ½ lomo de",Unidad mediana,37.6,TPCA-F74,0.61,coincidencia_por_confirmar
+6-58,51,"Cuy, ½ lomo de",Unidad grande,47.3,TPCA-F74,0.61,coincidencia_por_confirmar
+6-59,51,"Cuy, pescuezo de",Unidad pequeña,11.2,,,sin_coincidencia_en_tpca
+6-60,51,"Cuy, pescuezo de",Unidad mediana,15.9,,,sin_coincidencia_en_tpca
+6-61,51,"Cuy, pescuezo de",Unidad grande,21.9,,,sin_coincidencia_en_tpca
+6-62,51,"Cuy, pierna de",Unidad pequeña,23.2,TPCA-F74,0.72,coincidencia_por_confirmar
+6-63,51,"Cuy, pierna de",Unidad mediana,31.4,TPCA-F74,0.72,coincidencia_por_confirmar
+6-64,51,"Cuy, pierna de",Unidad grande,44.7,TPCA-F74,0.72,coincidencia_por_confirmar
+6-65,52,"Llama/alpaca, charqui de",Unidad pequeña,0.7,TPCA-F76,0.64,coincidencia_por_confirmar
+6-66,52,"Llama/alpaca, charqui de",Unidad mediana,1.3,TPCA-F76,0.64,coincidencia_por_confirmar
+6-67,52,"Llama/alpaca, charqui de",Taza de loza al ras,115.7,TPCA-F76,0.64,coincidencia_por_confirmar
+6-68,52,"Llama/alpaca, charqui de",Taza de loza llena,130.8,TPCA-F76,0.64,coincidencia_por_confirmar
+6-69,52,"Llama/alpaca, charqui de",Taza de plástico al ras,128.0,TPCA-F76,0.64,coincidencia_por_confirmar
+6-70,52,"Llama/alpaca, charqui de",Taza de plástico llena,159.7,TPCA-F76,0.64,coincidencia_por_confirmar
+6-71,52,"Llama/alpaca, charqui de",Taza de fierro enlozado al ras,141.4,TPCA-F76,0.64,coincidencia_por_confirmar
+6-72,52,"Llama/alpaca, charqui de",Taza de fierro enlozado llena,162.2,TPCA-F76,0.64,coincidencia_por_confirmar
+6-73,52,"Llama/alpaca, charqui de",Cucharada llena,9.7,TPCA-F76,0.64,coincidencia_por_confirmar
+6-74,52,"Llama/alpaca, charqui de",Cucharada colmada,18.3,TPCA-F76,0.64,coincidencia_por_confirmar
+6-75,52,"Llama/alpaca, charqui de",Puño,35.9,TPCA-F76,0.64,coincidencia_por_confirmar
+6-76,52,"Llama/alpaca, charqui de",Puño,77.9,TPCA-F76,0.64,coincidencia_por_confirmar
+6-77,52,"Pollo, ala de",Unidad pequeña,12.3,,,sin_coincidencia_en_tpca
+6-78,52,"Pollo, ala de",Unidad mediana,15.9,,,sin_coincidencia_en_tpca
+6-79,52,"Pollo, ala de",Unidad grande,20.9,,,sin_coincidencia_en_tpca
+6-80,53,"Pollo, brazuelo de",Unidad pequeña,26.8,,,sin_coincidencia_en_tpca
+6-81,53,"Pollo, brazuelo de",Unidad mediana,33.6,,,sin_coincidencia_en_tpca
+6-82,53,"Pollo, brazuelo de",Unidad grande,43.6,,,sin_coincidencia_en_tpca
+6-83,53,"Pollo, ala-brazuelo de",Unidad pequeña,38.3,,,sin_coincidencia_en_tpca
+6-84,53,"Pollo, ala-brazuelo de",Unidad mediana,46.4,,,sin_coincidencia_en_tpca
+6-85,53,"Pollo, ala-brazuelo de",Unidad grande,61.8,,,sin_coincidencia_en_tpca
+6-86,53,"Pollo, corazón de",Unidad pequeña,7.9,,,sin_coincidencia_en_tpca
+6-87,53,"Pollo, corazón de",Unidad mediana,9.2,,,sin_coincidencia_en_tpca
+6-88,53,"Pollo, corazón de",Unidad grande,11.2,,,sin_coincidencia_en_tpca
+6-89,53,"Pollo, entero*",Unidad mediana con menudencia,1350.0,,,sin_coincidencia_en_tpca
+6-90,53,"Pollo, entero*",Unidad mediana sin menudencia,993.0,,,sin_coincidencia_en_tpca
+6-91,53,"Pollo, espinazo de",Unidad mediana,68.1,,,sin_coincidencia_en_tpca
+6-92,54,"Pollo, entrepierna de",Unidad pequeña,56.0,,,sin_coincidencia_en_tpca
+6-93,54,"Pollo, entrepierna de",Unidad mediana,74.0,,,sin_coincidencia_en_tpca
+6-94,54,"Pollo, entrepierna de",Unidad grande,80.0,,,sin_coincidencia_en_tpca
+6-95,54,"Pollo, filete de",Unidad pequeña,72.9,,,sin_coincidencia_en_tpca
+6-96,54,"Pollo, filete de",Unidad mediana,114.3,,,sin_coincidencia_en_tpca
+6-97,54,"Pollo, filete de",Unidad grande,162.3,,,sin_coincidencia_en_tpca
+6-101,54,"Pollo, pescuezo de",Unidad pequeña,11.6,,,sin_coincidencia_en_tpca
+6-102,54,"Pollo, pescuezo de",Unidad mediana,18.7,,,sin_coincidencia_en_tpca
+6-103,54,"Pollo, pescuezo de",Unidad grande,26.8,,,sin_coincidencia_en_tpca
+6-104,54,"Pollo, cabeza y pescuezo, de*",Unidad,38.0,TPCA-F34,0.56,coincidencia_por_confirmar
+6-105,55,"Pollo, pierna de",Unidad pequeña,68.6,TPCA-F21,0.59,coincidencia_por_confirmar
+6-106,55,"Pollo, pierna de",Unidad mediana,85.8,TPCA-F21,0.59,coincidencia_por_confirmar
+6-107,55,"Pollo, pierna de",Unidad grande,103.8,TPCA-F21,0.59,coincidencia_por_confirmar
+6-108,55,"Pollo, pechuga corte redondo",Unidad pequeña,581.5,,,sin_coincidencia_en_tpca
+6-109,55,"Pollo, pechuga corte redondo",Unidad mediana,693.9,,,sin_coincidencia_en_tpca
+6-110,55,"Pollo, pechuga corte redondo",Unidad grande,754.8,,,sin_coincidencia_en_tpca
+6-111,55,"Pollo, trozo superior de media pechuga de",Unidad pequeña,158.6,,,sin_coincidencia_en_tpca
+6-112,55,"Pollo, trozo superior de media pechuga de",Unidad mediana,193.8,,,sin_coincidencia_en_tpca
+6-113,55,"Pollo, trozo superior de media pechuga de",Unidad grande,217.2,,,sin_coincidencia_en_tpca
+6-114,55,"Pollo, trozo inferior de media pechuga de",Unidad pequeña,132.1,,,sin_coincidencia_en_tpca
+6-115,55,"Pollo, trozo inferior de media pechuga de",Unidad mediana,153.1,,,sin_coincidencia_en_tpca
+6-116,55,"Pollo, trozo inferior de media pechuga de",Unidad grande,183.6,,,sin_coincidencia_en_tpca
+6-117,55,"Pollo, rabadilla de",Unidad pequeña,47.1,,,sin_coincidencia_en_tpca
+6-118,55,"Pollo, rabadilla de",Unidad mediana,67.7,,,sin_coincidencia_en_tpca
+6-119,55,"Pollo, rabadilla de",Unidad grande,81.8,,,sin_coincidencia_en_tpca
+6-120,56,"Res, bofe de",Taza de plástico llena,290.8,TPCA-F42,0.67,coincidencia_por_confirmar
+6-121,56,"Res, bofe de",Taza de fierro enlozado llena,300.6,TPCA-F42,0.67,coincidencia_por_confirmar
+6-122,56,"Res, bofe de",Cucharada llena,15.5,TPCA-F42,0.67,coincidencia_por_confirmar
+6-123,56,"Res, bofe de",Cucharada colmada,26.1,TPCA-F42,0.67,coincidencia_por_confirmar
+6-124,56,"Res, hígado de",Unidad pequeña,58.7,TPCA-F4,0.80,coincidencia_por_confirmar
+6-125,56,"Res, hígado de",Unidad mediana,108.1,TPCA-F4,0.80,coincidencia_por_confirmar
+6-126,56,"Res, hígado de",Unidad grande,149.8,TPCA-F4,0.80,coincidencia_por_confirmar
+6-127,56,"Res, mondongo picado de*",1/3 taza de acero,55.0,TPCA-F40,0.56,coincidencia_por_confirmar
+6-134,56,"Res, carne pulpa molida de*","Porción para croqueta, hamburguesa o albóndiga",60.0,TPCA-F35,0.84,coincidencia_por_confirmar
+6-135,56,"Res, carne pulpa picada de",Taza de loza llena,305.9,TPCA-F35,0.84,coincidencia_por_confirmar
+6-136,56,"Res, carne pulpa picada de",Taza de plástico llena,350.1,TPCA-F35,0.84,coincidencia_por_confirmar
+6-137,56,"Res, carne pulpa picada de",Taza de fierro enlozado llena,366.5,TPCA-F35,0.84,coincidencia_por_confirmar
+6-138,57,"Res, riñón picado de*",1/3 taza de acero,55.0,TPCA-F43,0.77,coincidencia_por_confirmar
+6-139,57,Jamonada,Rebanada,13.0,,,sin_coincidencia_en_tpca
+6-140,57,Jamón del país,Rebanada,17.0,,,sin_coincidencia_en_tpca
+6-141,57,Mortadela*,Rebanada,20.0,,,sin_coincidencia_en_tpca
+6-144,57,Paté*,2 cucharaditas,15.0,,,sin_coincidencia_en_tpca
+6-145,57,Relleno*,Tajada delgada,30.0,,,sin_coincidencia_en_tpca
+6-146,57,Tocino*,Tajada delgada,20.0,,,sin_coincidencia_en_tpca
+6-147,57,"Carnero, carne seca (chalona)*",Porción,30.0,TPCA-F46,0.84,coincidencia_por_confirmar
+7-1,58,Leche evaporada entera de vaca,Taza de loza al ras,370.7,TPCA-G7,0.85,coincidencia_por_confirmar
+7-2,58,Leche evaporada entera de vaca,Taza de plástico al ras,416.2,TPCA-G7,0.85,coincidencia_por_confirmar
+7-3,58,Leche evaporada entera de vaca,Taza fierro enlozado al ras,422.5,TPCA-G7,0.85,coincidencia_por_confirmar
+7-4,58,Leche evaporada entera de vaca,Vaso grande de vidrio al ras,348.8,TPCA-G7,0.85,coincidencia_por_confirmar
+7-5,58,Leche evaporada entera de vaca,Cucharadita llena,3.3,TPCA-G7,0.85,coincidencia_por_confirmar
+7-6,58,Leche fresca de vaca,Cucharada llena,8.6,TPCA-G11,1.00,fila_no_coincide_con_la_composicion
+7-13,58,Leche fresca de vaca,Cucharadita llena,4.8,TPCA-G11,1.00,fila_no_coincide_con_la_composicion
+7-14,58,Leche en polvo entera de vaca,Cucharadita colmada,7.9,,,sin_coincidencia_en_tpca
+7-15,58,Leche en polvo entera de vaca,Cucharada al ras,6.0,,,sin_coincidencia_en_tpca
+7-16,58,Leche en polvo entera de vaca,Cucharada llena,12.0,,,sin_coincidencia_en_tpca
+7-17,58,Leche en polvo entera de vaca,Cucharada colmada,16.4,,,sin_coincidencia_en_tpca
+7-18,58,Leche condensada endulzada,Cucharadita llena,4.9,,,sin_coincidencia_en_tpca
+7-19,58,Leche condensada endulzada,Cucharada llena,12.9,,,sin_coincidencia_en_tpca
+7-20,58,Queso edam,Cubo mediano,4.4,,,sin_coincidencia_en_tpca
+7-25,59,Requesón*,Porción pequeña,30.0,,,sin_coincidencia_en_tpca
+7-26,59,Queso mantecoso,Tajada mediana delgada molde,30.9,,,sin_coincidencia_en_tpca
+7-27,59,Queso mantecoso,Cucharadita llena,9.2,,,sin_coincidencia_en_tpca
+7-28,59,Queso parmesano (rallado),Cucharadita llena,3.9,,,sin_coincidencia_en_tpca
+7-29,59,Queso parmesano (rallado),Cucharadita colmada,6.1,,,sin_coincidencia_en_tpca
+7-30,59,Queso parmesano (rallado),Cucharada llena,10.0,,,sin_coincidencia_en_tpca
+7-31,59,Queso parmesano (rallado),Cucharada colmada,14.2,,,sin_coincidencia_en_tpca
+7-32,59,Yogur frutado,Taza de loza al ras,374.0,,,sin_coincidencia_en_tpca
+7-33,59,Yogur frutado,Taza de plástico al ras,426.0,,,sin_coincidencia_en_tpca
+7-34,59,Yogur frutado,Taza Fierro enlozado al ras,416.4,,,sin_coincidencia_en_tpca
+7-35,59,Yogur frutado,Vaso pequeño de vidrio al ras,251.5,,,sin_coincidencia_en_tpca
+7-36,59,Yogur frutado,Vaso grande de vidrio al ras,343.9,,,sin_coincidencia_en_tpca
+7-37,59,Yogur frutado,Cucharadita llena,4.3,,,sin_coincidencia_en_tpca
+7-38,59,Yogur frutado,Cucharada llena,10.2,,,sin_coincidencia_en_tpca
+8-1,60,"Codorniz, huevo de",Unidad mediana,10.2,,,sin_coincidencia_en_tpca
+8-2,60,Gallina huevo de,Unidad pequeña,51.8,TPCA-J7,0.55,coincidencia_por_confirmar
+8-3,60,Gallina huevo de,Unidad mediana,59.9,TPCA-J7,0.55,coincidencia_por_confirmar
+8-4,60,Gallina huevo de,Unidad grande,67.7,TPCA-J7,0.55,coincidencia_por_confirmar
+8-6,60,"Gallina, yema de huevo",Unidad mediana,19.9,,,sin_coincidencia_en_tpca
+9-18,61,Mermelada de fresa,Cucharadita llena,6.3,,,sin_coincidencia_en_tpca
+9-19,61,Mermelada de fresa,Cucharada llena,17.1,,,sin_coincidencia_en_tpca
+9-20,61,Miel de abeja,Cucharadita llena,5.3,,,sin_coincidencia_en_tpca
+9-21,61,Miel de abeja,Cucharada llena,12.4,,,sin_coincidencia_en_tpca
+10-1,62,Galleta de agua,Paquete de 8 unidades,44.0,,,sin_coincidencia_en_tpca
+10-2,62,Galleta de agua,Unidad redonda,5.5,,,sin_coincidencia_en_tpca
+10-3,62,Galleta dulce con relleno de crema saborizada,Paquete de 4 unidades cuadradas,51.8,TPCA-A90,0.78,coincidencia_por_confirmar
+10-4,62,Galleta dulce con relleno de crema saborizada,Unidad cuadrada,12.9,TPCA-A90,0.78,coincidencia_por_confirmar
+10-7,62,Galleta de soda,Paquete de 12 unidades cuadradas,40.9,TPCA-A24,0.81,coincidencia_por_confirmar
+10-8,62,Galleta de soda,Unidad cuadrada,3.4,TPCA-A24,0.81,coincidencia_por_confirmar
+10-11,62,Mayonesa,Cucharadita,8.0,,,sin_coincidencia_en_tpca
+10-12,62,Mayonesa,Cucharada al ras,12.0,,,sin_coincidencia_en_tpca
+10-13,62,Mayonesa,Cucharada colmada,25.0,,,sin_coincidencia_en_tpca
+11-1,63,frescas (en vainas),1/4 kilogramo,106.9,,,sin_coincidencia_en_tpca
+11-2,63,Arveja fresca (guisantes),Taza de loza al ras,205.1,,,sin_coincidencia_en_tpca
+11-3,63,Arveja fresca (guisantes),Taza de fierro enlozado al ras,247.5,,,sin_coincidencia_en_tpca
+11-4,63,Arveja fresca (guisantes),Cucharadita llena,5.9,,,sin_coincidencia_en_tpca
+11-5,63,Arveja fresca (guisantes),Cucharada llena,14.4,,,sin_coincidencia_en_tpca
+11-6,63,Arveja fresca (guisantes),Puñado,39.0,,,sin_coincidencia_en_tpca
+11-7,63,Arveja fresca (guisantes),Porción para guiso,7.0,,,sin_coincidencia_en_tpca
+11-8,63,Arveja seca partida,Taza de loza al ras,305.4,,,sin_coincidencia_en_tpca
+11-9,63,Arveja seca partida,Taza de loza llena,328.2,,,sin_coincidencia_en_tpca
+11-10,63,Arveja seca partida,Taza de fierro enlozado al ras,348.8,,,sin_coincidencia_en_tpca
+11-11,63,Arveja seca partida,Taza de Fierro enlozado llena,408.2,,,sin_coincidencia_en_tpca
+11-12,63,Arveja seca partida,Cucharadita llena,6.5,,,sin_coincidencia_en_tpca
+11-13,63,Arveja seca partida,Cucharada llena,16.9,,,sin_coincidencia_en_tpca
+11-14,63,Arveja seca partida Ω sancochada,Taza de loza al ras,295.7,,,sin_coincidencia_en_tpca
+11-15,63,Arveja seca partida Ω sancochada,Taza de fierro enlozado al ras,358.2,,,sin_coincidencia_en_tpca
+11-16,63,Arveja seca partida Ω sancochada,Cucharadita llena,9.2,,,sin_coincidencia_en_tpca
+11-17,63,Arveja seca partida Ω sancochada,Cucharadita colmada,15.6,,,sin_coincidencia_en_tpca
+11-18,63,Arveja seca partida Ω sancochada,Cucharada llena,22.9,,,sin_coincidencia_en_tpca
+11-19,63,Arveja seca partida Ω sancochada,Cucharada colmada,38.1,,,sin_coincidencia_en_tpca
+11-26,64,Frijol castilla Ω sancochado,Taza de loza al ras,233.5,,,sin_coincidencia_en_tpca
+11-27,64,Frijol castilla Ω sancochado,Taza de fierro enlozado al ras,278.9,,,sin_coincidencia_en_tpca
+11-28,64,Frijol castilla Ω sancochado,Cucharadita llena,6.0,,,sin_coincidencia_en_tpca
+11-29,64,Frijol castilla Ω sancochado,Cucharada llena,14.4,,,sin_coincidencia_en_tpca
+11-30,64,Frijol castilla Ω sancochado,Cucharada colmada,19.8,,,sin_coincidencia_en_tpca
+11-31,64,Frijol canario,Taza de loza al ras,298.8,TPCA-T76,0.67,coincidencia_por_confirmar
+11-32,64,Frijol canario,Taza de loza llena,336.7,TPCA-T76,0.67,coincidencia_por_confirmar
+11-33,64,Frijol canario,Taza de fierro enlozado al ras,344.2,TPCA-T76,0.67,coincidencia_por_confirmar
+11-34,64,Frijol canario,Taza de Fierro enlozado llena,417.5,TPCA-T76,0.67,coincidencia_por_confirmar
+11-35,64,Frijol canario,Cucharadita llena,7.7,TPCA-T76,0.67,coincidencia_por_confirmar
+11-36,64,Frijol canario,Cucharada llena,19.3,TPCA-T76,0.67,coincidencia_por_confirmar
+11-37,64,Frijol canario sancochado,Taza de loza al ras,243.8,,,sin_coincidencia_en_tpca
+11-38,64,Frijol canario sancochado,Taza de fierro enlozado al ras,283.9,,,sin_coincidencia_en_tpca
+11-39,64,Frijol canario sancochado,Cucharadita llena,7.4,,,sin_coincidencia_en_tpca
+11-40,64,Frijol canario sancochado,Cucharada llena,17.4,,,sin_coincidencia_en_tpca
+11-41,65,Frijol negro,Taza loza ras,285.7,TPCA-T29,0.61,coincidencia_por_confirmar
+11-42,65,Frijol negro,Taza loza llena,322.5,TPCA-T29,0.61,coincidencia_por_confirmar
+11-43,65,Frijol negro,Taza Plàstico ras,317.5,TPCA-T29,0.61,coincidencia_por_confirmar
+11-44,65,Frijol negro,Taza plastico llena,358.2,TPCA-T29,0.61,coincidencia_por_confirmar
+11-45,65,Frijol negro,Taza fierro enlzado ras,332.5,TPCA-T29,0.61,coincidencia_por_confirmar
+11-46,65,Frijol negro,Taza Fierro enlozado lleno,395.0,TPCA-T29,0.61,coincidencia_por_confirmar
+11-47,65,Frijol negro,"Puño cerrado (L:16,7 cm A:7,6 cm D:8,8 cm)",31.8,TPCA-T29,0.61,coincidencia_por_confirmar
+11-48,65,Frijol negro,"Puñado (L:16,7 cm A:7,6 cm D:8,8 cm)",47.2,TPCA-T29,0.61,coincidencia_por_confirmar
+11-49,65,Frijol negro,Cucharada llena,16.9,TPCA-T29,0.61,coincidencia_por_confirmar
+11-50,65,Frijol negro,Cucharadita llena,7.3,TPCA-T29,0.61,coincidencia_por_confirmar
+11-51,65,Frijol negro sancochado,Taza de fierro enlozado al ras,266.9,,,sin_coincidencia_en_tpca
+11-52,65,Frijol negro sancochado,Taza plàstico Ras,256.6,,,sin_coincidencia_en_tpca
+11-53,65,Frijol negro sancochado,Taza loza ras,231.8,,,sin_coincidencia_en_tpca
+11-54,65,Frijol negro sancochado,Cucharon colmado,88.7,,,sin_coincidencia_en_tpca
+11-55,65,Frijol negro sancochado,Cucharón lleno,57.7,,,sin_coincidencia_en_tpca
+11-56,65,Frijol negro sancochado,Cucharada llena,14.4,,,sin_coincidencia_en_tpca
+11-57,65,Frijol panamito,Taza de loza al ras,292.3,TPCA-T76,0.58,coincidencia_por_confirmar
+11-58,65,Frijol panamito,Taza de loza llena,318.0,TPCA-T76,0.58,coincidencia_por_confirmar
+11-59,65,Frijol panamito,Taza de plástico al ras,327.3,TPCA-T76,0.58,coincidencia_por_confirmar
+11-60,66,Frijol panamito,Taza de plástico llena,352.6,TPCA-T76,0.58,coincidencia_por_confirmar
+11-61,66,Frijol panamito,Taza de fierro enlozado al ras,341.8,TPCA-T76,0.58,coincidencia_por_confirmar
+11-62,66,Frijol panamito,Taza de fierro enlozado llena,386.2,TPCA-T76,0.58,coincidencia_por_confirmar
+11-63,66,Frijol panamito,Cucharadita llena,6.1,TPCA-T76,0.58,coincidencia_por_confirmar
+11-64,66,Frijol panamito,Cucharada llena,15.3,TPCA-T76,0.58,coincidencia_por_confirmar
+11-65,66,Frijol panamito Ω sancochado,Taza de loza al ras,240.9,,,sin_coincidencia_en_tpca
+11-66,66,Frijol panamito Ω sancochado,Taza de plástico al ras,268.0,,,sin_coincidencia_en_tpca
+11-67,66,Frijol panamito Ω sancochado,Taza de fierro enlozado al ras,276.2,,,sin_coincidencia_en_tpca
+11-68,66,Frijol panamito Ω sancochado,Cucharadita llena,6.4,,,sin_coincidencia_en_tpca
+11-69,66,Frijol panamito Ω sancochado,Cucharada llena,15.3,,,sin_coincidencia_en_tpca
+11-70,66,Frijol zarandaja Ω sancochado,Taza de fierro enlozado al ras,235.3,TPCA-T71,0.66,coincidencia_por_confirmar
+11-71,66,Frijol zarandaja Ω sancochado,Taza de plástico al ras,258.9,TPCA-T71,0.66,coincidencia_por_confirmar
+11-72,66,Frijol zarandaja Ω sancochado,Taza de fierro enlozado al ras,275.2,TPCA-T71,0.66,coincidencia_por_confirmar
+11-73,66,Frijol zarandaja Ω sancochado,Cucharadita llena,7.5,TPCA-T71,0.66,coincidencia_por_confirmar
+11-74,66,Frijol zarandaja Ω sancochado,Cucharada llena,14.8,TPCA-T71,0.66,coincidencia_por_confirmar
+11-75,67,Garbanzo,Taza de loza al ras,270.6,,,sin_coincidencia_en_tpca
+11-76,67,Garbanzo,Taza de loza llena,295.8,,,sin_coincidencia_en_tpca
+11-77,67,Garbanzo,Taza de fierro enlozado al ras,325.0,,,sin_coincidencia_en_tpca
+11-78,67,Garbanzo,Taza de fierro enlozado llena,357.7,,,sin_coincidencia_en_tpca
+11-79,67,Garbanzo,Cucharadita llena,7.7,,,sin_coincidencia_en_tpca
+11-80,67,Garbanzo,Cucharada llena,17.7,,,sin_coincidencia_en_tpca
+11-81,67,Garbanzo sancochado,Taza de loza al ras,230.6,TPCA-T43,0.82,coincidencia_por_confirmar
+11-82,67,Garbanzo sancochado,Taza de fierro enlozado al ras,277.5,TPCA-T43,0.82,coincidencia_por_confirmar
+11-83,67,Garbanzo sancochado,Cucharada llena,19.4,TPCA-T43,0.82,coincidencia_por_confirmar
+11-84,67,Habas frescas (en vainas),1/4 kilogramo,111.6,,,sin_coincidencia_en_tpca
+11-85,67,Habas frescas (en vainas),1/4 kilogramo,78.9,,,sin_coincidencia_en_tpca
+11-86,67,Haba fresca (guisante con cáscara),Unidad pequeña con cáscara,3.5,,,sin_coincidencia_en_tpca
+11-87,67,Haba fresca (guisante con cáscara),Unidad mediana con cáscara,5.5,,,sin_coincidencia_en_tpca
+11-88,67,Haba fresca (guisante con cáscara),Unidad grande con cáscara,7.4,,,sin_coincidencia_en_tpca
+11-89,67,Haba fresca (guisante sin cáscara),Unidad pequeña sin cáscara,2.4,,,sin_coincidencia_en_tpca
+11-90,67,Haba fresca (guisante sin cáscara),Unidad mediana sin cáscara,4.0,,,sin_coincidencia_en_tpca
+11-91,67,Haba fresca (guisante sin cáscara),Unidad grande sin cáscara,5.6,,,sin_coincidencia_en_tpca
+11-92,67,Haba fresca (guisante sin cáscara),Taza de loza al ras,179.8,,,sin_coincidencia_en_tpca
+11-93,67,Haba fresca (guisante sin cáscara),Taza de fierro enlozado al ras,223.7,,,sin_coincidencia_en_tpca
+11-94,68,Haba seca partida,Taza de loza al ras,213.4,TPCA-T62,0.55,coincidencia_por_confirmar
+11-95,68,Haba seca partida,Taza de loza llena,231.7,TPCA-T62,0.55,coincidencia_por_confirmar
+11-96,68,Haba seca partida,Taza de fierro enlozado al ras,256.2,TPCA-T62,0.55,coincidencia_por_confirmar
+11-97,68,Haba seca partida,Taza de fierro enlozado llena,285.3,TPCA-T62,0.55,coincidencia_por_confirmar
+11-98,68,Haba seca partida,Cucharadita llena,5.1,TPCA-T62,0.55,coincidencia_por_confirmar
+11-99,68,Haba seca partida,Cucharada llena,11.8,TPCA-T62,0.55,coincidencia_por_confirmar
+11-100,68,Haba seca sancochada,Taza de loza al ras,366.2,,,sin_coincidencia_en_tpca
+11-101,68,Haba seca sancochada,Taza de fierro enlozado al ras,423.0,,,sin_coincidencia_en_tpca
+11-102,68,Haba seca sancochada,Cucharadita llena,8.6,,,sin_coincidencia_en_tpca
+11-103,68,Haba seca sancochada,Cucharada llena,22.1,,,sin_coincidencia_en_tpca
+11-104,68,Haba tostada,Unidad pequeña,1.3,,,sin_coincidencia_en_tpca
+11-105,68,Haba tostada,Unidad mediana,1.7,,,sin_coincidencia_en_tpca
+11-106,68,Haba tostada,Puño cerrado,25.1,,,sin_coincidencia_en_tpca
+11-107,68,Haba tostada,Taza de fierro enlozado llena,191.1,,,sin_coincidencia_en_tpca
+11-108,68,Haba tostada,Cucharada llena,12.6,,,sin_coincidencia_en_tpca
+11-109,68,Haba tostada,Porción,25.9,,,sin_coincidencia_en_tpca
+11-110,68,Lenteja chica,Cucharadita llena,5.4,,,sin_coincidencia_en_tpca
+11-111,68,Lenteja chica,Cucharada llena,14.2,,,sin_coincidencia_en_tpca
+11-112,68,Lenteja chica sancochada,Cucharadita llena,5.9,,,sin_coincidencia_en_tpca
+11-113,68,Lenteja chica sancochada,Cucharadita colmada,8.5,,,sin_coincidencia_en_tpca
+11-114,68,Lenteja chica sancochada,Cucharada llena,13.5,,,sin_coincidencia_en_tpca
+11-115,68,Lenteja chica sancochada,Cucharada colmada,22.2,,,sin_coincidencia_en_tpca
+11-116,69,Lenteja grande,Taza de loza al ras,259.8,,,sin_coincidencia_en_tpca
+11-117,69,Lenteja grande,Taza de loza llena,291.6,,,sin_coincidencia_en_tpca
+11-118,69,Lenteja grande,Taza de fierro enlozado al ras,301.0,,,sin_coincidencia_en_tpca
+11-119,69,Lenteja grande,Taza de fierro enlozado llena,354.7,,,sin_coincidencia_en_tpca
+11-120,69,Lenteja grande,Cucharadita llena,5.8,,,sin_coincidencia_en_tpca
+11-121,69,Lenteja grande,Cucharada llena,14.5,,,sin_coincidencia_en_tpca
+11-122,69,Lenteja grande Ω sancochada,Taza de loza al ras,224.0,,,sin_coincidencia_en_tpca
+11-123,69,Lenteja grande Ω sancochada,Taza de fierro enlozado al ras,260.2,,,sin_coincidencia_en_tpca
+11-124,69,Lenteja grande Ω sancochada,Cucharadita llena,6.0,,,sin_coincidencia_en_tpca
+11-125,69,Lenteja grande Ω sancochada,Cucharadita colmada,11.0,,,sin_coincidencia_en_tpca
+11-126,69,Lenteja grande Ω sancochada,Cucharada llena,14.5,,,sin_coincidencia_en_tpca
+11-127,69,Lenteja grande Ω sancochada,Cucharada colmada,23.3,,,sin_coincidencia_en_tpca
+11-128,69,Pallar,Unidad mediana,1.8,,,sin_coincidencia_en_tpca
+11-129,69,Pallar,Unidad grande,2.9,,,sin_coincidencia_en_tpca
+11-130,69,Pallar,Cucharada llena,20.0,,,sin_coincidencia_en_tpca
+11-131,69,Pallar,Taza de loza llena,292.7,,,sin_coincidencia_en_tpca
+11-132,69,Pallar,Taza de fierro enlozado llena,355.0,,,sin_coincidencia_en_tpca
+11-133,69,Pallar sancochado,Taza de loza al ras,377.1,,,sin_coincidencia_en_tpca
+11-134,69,Pallar sancochado,Taza de fierro enlozado al ras,434.8,,,sin_coincidencia_en_tpca
+11-135,69,Pallar sancochado,Cucharadita llena,11.5,,,sin_coincidencia_en_tpca
+11-136,69,Pallar sancochado,Cucharada llena,20.3,,,sin_coincidencia_en_tpca
+11-137,69,Pallar sancochado,Cucharada colmada,29.2,,,sin_coincidencia_en_tpca
+12-8,70,Camote amarillo,Unidad pequeña,149.1,,,sin_coincidencia_en_tpca
+12-9,70,Camote amarillo,Unidad mediana,276.7,,,sin_coincidencia_en_tpca
+12-10,70,Camote amarillo,Unidad grande,407.5,,,sin_coincidencia_en_tpca
+12-11,70,Camote amarillo,Rodaja pequeña (4 cm diámetro x 1 cm grosor aprox.),7.9,,,sin_coincidencia_en_tpca
+12-12,70,Camote amarillo,Rodaja mediana (6 cm diámetro x 1 cm grosor aprox.),20.2,,,sin_coincidencia_en_tpca
+12-13,70,Camote amarillo,Rodaja grande (7 cm diámetro x 1 cm grosor aprox.),27.2,,,sin_coincidencia_en_tpca
+12-14,70,"Camote, harina de",Cucharadita al ras,2.0,,,sin_coincidencia_en_tpca
+12-15,70,"Camote, harina de",Cucharada al ras,5.0,,,sin_coincidencia_en_tpca
+12-16,70,Camote morado,Unidad pequeña,124.0,TPCA-U5,0.68,coincidencia_por_confirmar
+12-17,70,Camote morado,Unidad mediana,239.9,TPCA-U5,0.68,coincidencia_por_confirmar
+12-18,70,Camote morado,Unidad grande,318.2,TPCA-U5,0.68,coincidencia_por_confirmar
+12-19,70,Camote morado,Rodaja pequeña (4 cm diámetro x 1 cm grosor aprox.),10.6,TPCA-U5,0.68,coincidencia_por_confirmar
+12-20,70,Camote morado,Rodaja mediana (5 cm diámetro x 1 cm grosor aprox.),18.4,TPCA-U5,0.68,coincidencia_por_confirmar
+12-21,71,Camote morado,Rodaja grande (6 cm diámetro x 1 cm grosor aprox.),30.3,TPCA-U5,0.68,coincidencia_por_confirmar
+12-22,71,Camote morado,Porción de rodajas (6 rodajas medianas),102.8,TPCA-U5,0.68,coincidencia_por_confirmar
+12-23,71,Harina de chuño,Taza de acero al ras,175.6,,,sin_coincidencia_en_tpca
+12-24,71,Harina de chuño,Taza de acero llena,206.5,,,sin_coincidencia_en_tpca
+12-25,71,Harina de chuño,Taza de acero colmada,254.5,,,sin_coincidencia_en_tpca
+12-26,71,Harina de chuño,Cucharadita al ras,2.2,,,sin_coincidencia_en_tpca
+12-27,71,Harina de chuño,Cucharadita llena,5.9,,,sin_coincidencia_en_tpca
+12-28,71,Harina de chuño,Cucharadita colmada,15.2,,,sin_coincidencia_en_tpca
+12-29,71,Harina de chuño,Cucharada al ras,5.4,,,sin_coincidencia_en_tpca
+12-30,71,Harina de chuño,Cucharada llena,12.9,,,sin_coincidencia_en_tpca
+12-31,71,Harina de chuño,Cucharada colmada,33.0,,,sin_coincidencia_en_tpca
+12-32,71,Mashua,Unidad pequeña,44.3,,,sin_coincidencia_en_tpca
+12-33,71,Mashua,Unidad mediana,62.4,,,sin_coincidencia_en_tpca
+12-34,71,Mashua,Unidad grande,89.6,,,sin_coincidencia_en_tpca
+12-35,71,Oca,Unidad pequeña (8 cm largo),19.3,,,sin_coincidencia_en_tpca
+12-36,71,Oca,Unidad mediana (10 cm largo),39.1,,,sin_coincidencia_en_tpca
+12-37,71,Oca,Unidad grande (14 cm largo),60.8,,,sin_coincidencia_en_tpca
+12-38,71,"Olluco, entero",Unidad pequeña (6 cm largo),23.8,TPCA-U17,0.58,coincidencia_por_confirmar
+12-39,71,"Olluco, entero",Unidad mediana (8 cm largo),44.7,TPCA-U17,0.58,coincidencia_por_confirmar
+12-40,71,"Olluco, entero",Unidad grande (10 cm largo),75.7,TPCA-U17,0.58,coincidencia_por_confirmar
+12-41,72,"Olluco, picado (picado tipo juliana)",Taza de acero al ras,100.0,,,sin_coincidencia_en_tpca
+12-42,72,"Olluco, picado (picado tipo juliana)",Taza de acero llena,135.1,,,sin_coincidencia_en_tpca
+12-43,72,"Olluco, picado (picado tipo juliana)",Taza de acero colmada,140.0,,,sin_coincidencia_en_tpca
+12-44,72,Papa amarilla “peruanita”,Unidad pequeña,81.5,TPCA-U18,0.67,coincidencia_por_confirmar
+12-45,72,Papa amarilla “peruanita”,Unidad mediana,162.5,TPCA-U18,0.67,coincidencia_por_confirmar
+12-46,72,Papa amarilla “peruanita”,Unidad grande,232.0,TPCA-U18,0.67,coincidencia_por_confirmar
+12-47,72,Papa amarilla “peruanita”,Rodaja pequeña (5 cm diámetro x 1 cm grosor aprox.),13.9,TPCA-U18,0.67,coincidencia_por_confirmar
+12-48,72,Papa amarilla “peruanita”,Rodaja mediana (6 cm diámetro x 1 cm grosor aprox.),33.5,TPCA-U18,0.67,coincidencia_por_confirmar
+12-49,72,Papa amarilla “peruanita”,"""Rodaja grande (8 cm diámetro x 1 cm grosor aprox.)",52.5,TPCA-U18,0.67,coincidencia_por_confirmar
+12-50,72,Papa blanca “perricholi”,Taza de acero llena de cubitos,166.6,TPCA-U39,0.60,coincidencia_por_confirmar
+12-51,72,Papa blanca “perricholi”,Unidad pequeña,119.5,TPCA-U39,0.60,coincidencia_por_confirmar
+12-52,72,Papa blanca “perricholi”,Unidad mediana,197.7,TPCA-U39,0.60,coincidencia_por_confirmar
+12-53,72,Papa blanca “perricholi”,Unidad grande,303.7,TPCA-U39,0.60,coincidencia_por_confirmar
+12-54,72,Papa blanca “perricholi”,Rodaja pequeña (5 cm diámetro x 1 cm grosor aprox.),9.4,TPCA-U39,0.60,coincidencia_por_confirmar
+12-55,72,Papa blanca “perricholi”,Rodaja mediana (6 cm diámetro x 1 cm grosor aprox.),17.5,TPCA-U39,0.60,coincidencia_por_confirmar
+12-56,72,Papa blanca “perricholi”,"""Rodaja grande (8 cm diámetro x 1 cm grosor aprox.)",49.6,TPCA-U39,0.60,coincidencia_por_confirmar
+12-57,72,Papa blanca “perricholi”,"Puñado de bastones (L:16,7 cm A:7,6 cm D:8,8 cm )",160.4,TPCA-U39,0.60,coincidencia_por_confirmar
+12-58,72,Papa blanca sin cáscara*,Porción para salchipapa,204.0,TPCA-U18,0.79,coincidencia_por_confirmar
+12-59,73,Papa huayro,Taza de acero llena de cubitos,174.5,TPCA-U23,0.67,coincidencia_por_confirmar
+12-60,73,Papa huayro,Unidad pequeña,91.8,TPCA-U23,0.67,coincidencia_por_confirmar
+12-61,73,Papa huayro,Unidad mediana,185.8,TPCA-U23,0.67,coincidencia_por_confirmar
+12-62,73,Papa huayro,Unidad grande,271.2,TPCA-U23,0.67,coincidencia_por_confirmar
+12-63,73,Papa huayro,1 rodaja pequeña (5 cm diámetro x 1 cm grosor aprox.),17.8,TPCA-U23,0.67,coincidencia_por_confirmar
+12-64,73,Papa huayro,1 rodaja mediana (6 cm diámetro x 1 cm grosor aprox.),30.0,TPCA-U23,0.67,coincidencia_por_confirmar
+12-65,73,Papa huayro,1 rodaja grande (7 cm diámetro x 1 cm grosor aprox.),33.3,TPCA-U23,0.67,coincidencia_por_confirmar
+12-66,73,Papa huayro,"Puñado de bastones (L:16,7 cm A:7,6 cm D:8,8 cm )",112.2,TPCA-U23,0.67,coincidencia_por_confirmar
+12-71,73,Yacón,Unidad pequeña,144.9,TPCA-U10,0.73,coincidencia_por_confirmar
+12-72,73,Yacón,Unidad mediana,215.4,TPCA-U10,0.73,coincidencia_por_confirmar
+12-73,73,Yacón,Unidad grande,281.4,TPCA-U10,0.73,coincidencia_por_confirmar
+12-74,73,Yuca amarilla,Unidad pequeña,586.0,TPCA-U35,0.70,coincidencia_por_confirmar
+12-75,73,Yuca amarilla,Unidad mediana,972.5,TPCA-U35,0.70,coincidencia_por_confirmar
+12-76,73,Yuca amarilla,Unidad grande,1484.3,TPCA-U35,0.70,coincidencia_por_confirmar
+12-77,73,Yuca amarilla,1 trozo pequeño,82.9,TPCA-U35,0.70,coincidencia_por_confirmar
+12-78,73,Yuca amarilla,1 trozo mediano,225.4,TPCA-U35,0.70,coincidencia_por_confirmar
+12-79,74,Yuca amarilla,"1 trozo grande (8 cm largo x 7,8 cm diámetro)",388.8,TPCA-U35,0.70,coincidencia_por_confirmar
+12-80,74,Yuca amarilla,"Puñado de bastones (L:16,7 cm A:7,6 cm D:8,8 cm )",152.0,TPCA-U35,0.70,coincidencia_por_confirmar
+12-81,74,Yuca blanca,Unidad pequeña,489.3,,,sin_coincidencia_en_tpca
+12-82,74,Yuca blanca,Unidad mediana,628.9,,,sin_coincidencia_en_tpca
+12-83,74,Yuca blanca,Unidad grande,829.3,,,sin_coincidencia_en_tpca
+12-84,74,Yuca blanca,Trozo pequeño (3 cm longitud x 5 cm diámetro),67.1,,,sin_coincidencia_en_tpca
+12-85,74,Yuca blanca,Trozo mediano (6 cm longitud x 7 cm diámetro),158.5,,,sin_coincidencia_en_tpca
+12-86,74,Yuca blanca,Trozo grande (7 cm longitud x 8 cm diámetro),261.9,,,sin_coincidencia_en_tpca
+12-87,74,"Yuca, harina de",Cucharadita al ras,1.3,,,sin_coincidencia_en_tpca
+12-88,74,"Yuca, harina de",Cucharadita llena,4.3,,,sin_coincidencia_en_tpca
+12-89,74,"Yuca, harina de",Cucharadita colmada,7.3,,,sin_coincidencia_en_tpca
+12-90,74,"Yuca, harina de",Cucharada al ras,2.6,,,sin_coincidencia_en_tpca
+12-91,74,"Yuca, harina de",Cucharada llena,11.2,,,sin_coincidencia_en_tpca
+12-92,74,"Yuca, harina de",Cucharada colmada,17.3,,,sin_coincidencia_en_tpca

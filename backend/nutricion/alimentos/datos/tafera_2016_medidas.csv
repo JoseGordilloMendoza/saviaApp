@@ -1,0 +1,151 @@
+alimento_codigo,medida,gramos,codigo_tafera,alimento_tafera,similitud
+TPCA-A3,Taza de acero al ras,203.8,1-1,Arroz blanco corriente,1.00
+TPCA-A3,Taza de acero llena,240.5,1-2,Arroz blanco corriente,1.00
+TPCA-A3,Taza de acero colmada,258.4,1-3,Arroz blanco corriente,1.00
+TPCA-A3,Taza loza al ras,281.8,1-4,Arroz blanco corriente,1.00
+TPCA-A3,Taza loza llena,301.1,1-5,Arroz blanco corriente,1.00
+TPCA-A3,Taza loza colmada,319.7,1-6,Arroz blanco corriente,1.00
+TPCA-A3,Taza plástico al ras,317.9,1-7,Arroz blanco corriente,1.00
+TPCA-A3,Taza plástico llena,338.8,1-8,Arroz blanco corriente,1.00
+TPCA-A3,Taza plástico colmada,355.4,1-9,Arroz blanco corriente,1.00
+TPCA-A3,Taza fierro enlozado al ras,327.4,1-10,Arroz blanco corriente,1.00
+TPCA-A3,Taza fierro enlozado llena,368.2,1-11,Arroz blanco corriente,1.00
+TPCA-A3,Taza fierro enlozado colmada,409.2,1-12,Arroz blanco corriente,1.00
+TPCA-A3,"Puño (L:16,7 cm A:7,6 cm D:8,8 cm)",30.2,1-13,Arroz blanco corriente,1.00
+TPCA-A3,"Puñado (L:16,7 cm A:7,6 cm D:8,8 cm)",64.4,1-14,Arroz blanco corriente,1.00
+TPCA-A3,Cucharada llena,14.7,1-15,Arroz blanco corriente,1.00
+TPCA-A3,Cucharada colmada,21.7,1-16,Arroz blanco corriente,1.00
+TPCA-A3,Porción pequeña,60.0,1-17,Arroz blanco corriente,1.00
+TPCA-A3,Porción mediana,80.0,1-18,Arroz blanco corriente,1.00
+TPCA-A3,Porción grande,100.0,1-19,Arroz blanco corriente,1.00
+TPCA-A7,Taza de acero al ras,84.6,1-38,Avena Hojuela cruda,1.00
+TPCA-A7,Taza de acero llena,96.7,1-39,Avena Hojuela cruda,1.00
+TPCA-A7,Taza de acero colmada,105.7,1-40,Avena Hojuela cruda,1.00
+TPCA-A7,"Puño (L:16,7 cm; A:7,6 cm; D:8,8 cm)",32.4,1-41,Avena Hojuela cruda,1.00
+TPCA-A7,Cucharadita llena,2.4,1-42,Avena Hojuela cruda,1.00
+TPCA-A7,Cucharadita colmada,4.6,1-43,Avena Hojuela cruda,1.00
+TPCA-A7,Cucharada llena,7.0,1-44,Avena Hojuela cruda,1.00
+TPCA-A7,Cucharada colmada,10.4,1-45,Avena Hojuela cruda,1.00
+TPCA-A13,Taza de acero colmada,180.0,1-46,"Cebada, llunka de (morón americano)",1.00
+TPCA-A13,Cucharada colmada,17.0,1-47,"Cebada, llunka de (morón americano)",1.00
+TPCA-A37,Taza de acero,125.0,1-110,"Maíz, maicena*",1.00
+TPCA-A37,Cucharadita al ras,2.0,1-111,"Maíz, maicena*",1.00
+TPCA-A37,Cucharadita colmada,7.0,1-112,"Maíz, maicena*",1.00
+TPCA-A37,Cucharada al ras,5.0,1-113,"Maíz, maicena*",1.00
+TPCA-A37,Cucharada colmada,15.0,1-114,"Maíz, maicena*",1.00
+TPCA-A109,Unidad mediana,36.2,1-126,Pan chapla,1.00
+TPCA-A45,Unidad mediana,40.0,1-127,Pan serrano (cebada),1.00
+TPCA-A72,Taza de acero colmada,229.9,1-174,"Trigo, sémola de",1.00
+TPCA-A72,Cucharadita al ras,2.0,1-175,"Trigo, sémola de",1.00
+TPCA-A72,Cucharadita llena,4.4,1-176,"Trigo, sémola de",1.00
+TPCA-A72,Cucharadita colmada,5.9,1-177,"Trigo, sémola de",1.00
+TPCA-A72,Cucharada al ras,5.1,1-178,"Trigo, sémola de",1.00
+TPCA-A72,Cucharada llena,12.8,1-179,"Trigo, sémola de",1.00
+TPCA-A72,Cucharada colmada,15.0,1-180,"Trigo, sémola de",1.00
+TPCA-B21,Cabeza mediana con hojas,419.4,2-30,Brócoli,1.00
+TPCA-B21,Ramita pequeña,2.6,2-31,Brócoli,1.00
+TPCA-B21,Ramita mediana,5.0,2-32,Brócoli,1.00
+TPCA-B21,Ramita grande,7.6,2-33,Brócoli,1.00
+TPCA-B22,Unidad pequeña,75.0,2-34,Caigua,1.00
+TPCA-B22,Unidad mediana,105.2,2-35,Caigua,1.00
+TPCA-B22,Unidad grande,139.1,2-36,Caigua,1.00
+TPCA-B28,Atado mediano,316.0,2-47,Cebolla china*,0.93
+TPCA-B28,Atado pequeño,202.0,2-48,Cebolla china*,0.93
+TPCA-B87,Unidad pequeña,100,2-91,Zapallo italiano*,1.00
+TPCA-C14,Unidad mediana,368.6,3-13,Coco,1.00
+TPCA-C14,Tajada de unidad mediana,90.9,3-15,Coco,1.00
+TPCA-C16,Unidad pequeña,88.9,3-20,Cocona,1.00
+TPCA-C16,Unidad mediana,122.7,3-23,Cocona,1.00
+TPCA-C16,Unidad grande,162.2,3-26,Cocona,1.00
+TPCA-C18,Unidad pequeña,6.9,3-27,Fresa,1.00
+TPCA-C52,6 unidades,62.0,3-98,Níspero*,1.00
+TPCA-C131,Unidad pequeña,115.9,3-121,Palta fuerte,1.00
+TPCA-C131,Unidad mediana,201.4,3-122,Palta fuerte,1.00
+TPCA-C131,Unidad grande,263.4,3-123,Palta fuerte,1.00
+TPCA-C131,Porción para entrada,109.0,3-125,Palta fuerte,1.00
+TPCA-C70,Unidad pequeña,84.6,3-150,Plátano de la isla,1.00
+TPCA-C70,Unidad mediana,105.4,3-151,Plátano de la isla,1.00
+TPCA-C70,Unidad grande,151.2,3-152,Plátano de la isla,1.00
+TPCA-C70,Rodaja de unidad mediana,9.0,3-153,Plátano de la isla,1.00
+TPCA-C73,Unidad pequeña,43.3,3-158,Plátano manzano,1.00
+TPCA-C73,Unidad mediana,53.4,3-159,Plátano manzano,1.00
+TPCA-C73,Unidad grande,76.9,3-160,Plátano manzano,1.00
+TPCA-C73,Rodaja mediana,5.3,3-161,Plátano manzano,1.00
+TPCA-C83,Rodaja mediana,311.3,3-165,Sandia,1.00
+TPCA-C91,Unidad pequeña,59.3,3-167,Tuna roja,1.00
+TPCA-C91,Unidad mediana,80.7,3-168,Tuna roja,1.00
+TPCA-C91,Unidad grande,114.7,3-169,Tuna roja,1.00
+TPCA-D9,Taza de loza al ras,314.4,4-1,Aceite vegetal de soya,1.00
+TPCA-D9,Taza de plástico al ras,349.3,4-2,Aceite vegetal de soya,1.00
+TPCA-D9,Taza de fierro enlozado al ras,364.8,4-3,Aceite vegetal de soya,1.00
+TPCA-D9,Cucharadita llena,2.4,4-4,Aceite vegetal de soya,1.00
+TPCA-D9,Cucharada llena,6.6,4-5,Aceite vegetal de soya,1.00
+TPCA-D9,Porción para fritura,17.0,4-6,Aceite vegetal de soya,1.00
+TPCA-D9,Porción para aderezos,8.0,4-7,Aceite vegetal de soya,1.00
+TPCA-D9,Porción para ensaladas,3.0,4-8,Aceite vegetal de soya,1.00
+TPCA-F12,Trozo mediano,70.0,6-1,"Carnero, pulpa semigorda de*",1.00
+TPCA-F12,1/3 taza de acero picada,55.0,6-2,"Carnero, pulpa semigorda de*",1.00
+TPCA-F15,Unidad,56.0,6-7,"Cerdo, pata semigorda de*",0.89
+TPCA-F13,Filete mediano,132,6-8,"Cerdo, carne sin hueso*",1.00
+TPCA-F13,1 trozo mediano,70.0,6-9,"Cerdo, carne sin hueso*",1.00
+TPCA-F28,Unidad pequeña,44.9,6-98,"Pollo, hígado de",1.00
+TPCA-F28,Unidad mediana,51.5,6-99,"Pollo, hígado de",1.00
+TPCA-F28,Unidad grande,61.9,6-100,"Pollo, hígado de",1.00
+TPCA-F35,Filete pequeño,62.3,6-128,"Res, carne pulpa de",1.00
+TPCA-F35,Filete mediana,96.9,6-129,"Res, carne pulpa de",1.00
+TPCA-F35,Filete grande,149.9,6-130,"Res, carne pulpa de",1.00
+TPCA-F35,Trozo pequeño,96.2,6-131,"Res, carne pulpa de",1.00
+TPCA-F35,Trozo mediano,123.3,6-132,"Res, carne pulpa de",1.00
+TPCA-F35,Trozo grande,162.8,6-133,"Res, carne pulpa de",1.00
+TPCA-F58,Unidad mediana,36.0,6-142,Hot dog,1.00
+TPCA-F47,Trozo pequeño,40.0,6-143,Chicharrón de cerdo (cocido)*,1.00
+TPCA-G11,Taza de loza al ras,359.8,7-7,Leche fresca de vaca,1.00
+TPCA-G11,Taza de plástico al ras,404.9,7-8,Leche fresca de vaca,1.00
+TPCA-G11,Taza fierro enlozado al ras,410.7,7-9,Leche fresca de vaca,1.00
+TPCA-G11,Vaso grande de vidrio al ras,337.2,7-10,Leche fresca de vaca,1.00
+TPCA-G11,Cucharadita llena,3.4,7-11,Leche fresca de vaca,1.00
+TPCA-G11,Cucharada llena,8.6,7-12,Leche fresca de vaca,1.00
+TPCA-G14,Tajada pequeña delgada,11.7,7-21,Queso fresco de vaca,1.00
+TPCA-G14,Tajada mediana delgada,19.4,7-22,Queso fresco de vaca,1.00
+TPCA-G14,Tajada grande delgada,32.8,7-23,Queso fresco de vaca,1.00
+TPCA-G13,Tajada delgada,30.0,7-24,Queso fresco de cabra,1.00
+TPCA-J2,Unidad mediana,40.9,8-5,"Gallina, clara de huevo",1.00
+TPCA-J7,Unidad mediana,60.0,8-7,"Pata, huevo de*",1.00
+TPCA-K2,Taza de loza al ras,293.2,9-1,Azúcar rubia,1.00
+TPCA-K2,Taza de loza llena,338.9,9-2,Azúcar rubia,1.00
+TPCA-K2,Taza de loza colmada,350.8,9-3,Azúcar rubia,1.00
+TPCA-K2,Taza de plástico al ras,337.1,9-4,Azúcar rubia,1.00
+TPCA-K2,Taza de plástico llena,371.6,9-5,Azúcar rubia,1.00
+TPCA-K2,Taza de plástico colmada,411.5,9-6,Azúcar rubia,1.00
+TPCA-K2,Taza de fierro enlozado al ras,349.7,9-7,Azúcar rubia,1.00
+TPCA-K2,Taza de fierro enlozado llena,390.3,9-8,Azúcar rubia,1.00
+TPCA-K2,Taza de fierro enlozado colmada,430.1,9-9,Azúcar rubia,1.00
+TPCA-K2,Cucharadita ras,2.8,9-10,Azúcar rubia,1.00
+TPCA-K2,Cucharadita llena,6.5,9-11,Azúcar rubia,1.00
+TPCA-K2,Cucharadita colmada,10.0,9-12,Azúcar rubia,1.00
+TPCA-K2,Cucharada al ras,6.5,9-13,Azúcar rubia,1.00
+TPCA-K2,Cucharada llena,16.1,9-14,Azúcar rubia,1.00
+TPCA-K2,Cucharada colmada,27.5,9-15,Azúcar rubia,1.00
+TPCA-K3,"Unidad tipo ""tapa""",458.6,9-16,Chancaca,1.00
+TPCA-K3,"Unidad tipo ""bola""",941.8,9-17,Chancaca,1.00
+TPCA-A91,Paquete de 4 unidades redondas,31.9,10-5,Galleta dulce con relleno de chocolate,0.85
+TPCA-A91,Unidad redonda,7.7,10-6,Galleta dulce con relleno de chocolate,0.85
+TPCA-A25,Paquete de 8 unidades cuadradas,37.5,10-9,Galleta de vainilla,0.86
+TPCA-A25,Unidad cuadrada,4.6,10-10,Galleta de vainilla,0.86
+TPCA-T20,Taza de loza al ras,270.8,11-20,Frijol castilla,0.93
+TPCA-T20,Taza de loza llena,303.4,11-21,Frijol castilla,0.93
+TPCA-T20,Taza de fierro enlozado al ras,316.4,11-22,Frijol castilla,0.93
+TPCA-T20,Taza de fierro enlozado llena,368.4,11-23,Frijol castilla,0.93
+TPCA-T20,Cucharadita llena,6.6,11-24,Frijol castilla,0.93
+TPCA-T20,Cucharada llena,16.7,11-25,Frijol castilla,0.93
+TPCA-U31,Taza de acero llena,149.1,12-1,Betarraga,1.00
+TPCA-U31,Unidad pequeña,114.9,12-2,Betarraga,1.00
+TPCA-U31,Unidad mediana,152.7,12-3,Betarraga,1.00
+TPCA-U31,Unidad grande,227.6,12-4,Betarraga,1.00
+TPCA-U31,Rodaja pequeña (4 cm diámetro x 1 cm grosor aprox.),10.5,12-5,Betarraga,1.00
+TPCA-U31,Rodaja mediana (6 cm diámetro x 1 cm grosor aprox.),24.1,12-6,Betarraga,1.00
+TPCA-U31,Rodaja grande (8 cm diámetro x 1 cm grosor aprox.),42.4,12-7,Betarraga,1.00
+TPCA-U25,Taza de acero llena,186.5,12-67,Papa seca,1.00
+TPCA-U25,Taza de acero colmada,201.3,12-68,Papa seca,1.00
+TPCA-U25,Cucharada llena,13.1,12-69,Papa seca,1.00
+TPCA-U25,Cucharada colmada,21.6,12-70,Papa seca,1.00

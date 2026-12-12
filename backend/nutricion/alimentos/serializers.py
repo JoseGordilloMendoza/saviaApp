@@ -45,6 +45,7 @@ class AlimentoSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerialize
     factor_correccion = _num(6, 3)
     origen = serializers.SerializerMethodField()
     factor_correccion_propio = serializers.SerializerMethodField()
+    medidas = serializers.SerializerMethodField()
 
     class Meta:
         model = Alimento
@@ -57,6 +58,7 @@ class AlimentoSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerialize
             "energia_kcal",
             "proteinas_g",
             "carbohidratos_g",
+            "carbohidratos_aproximados",
             "grasas_g",
             "fibra_g",
             "otros_nutrientes",
@@ -66,13 +68,41 @@ class AlimentoSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerialize
             "crudo_equivalente",
             "fuente",
             "origen",
+            "medidas",
             "version",
         ]
-        read_only_fields = ["codigo_fuente", "fuente"]
+        read_only_fields = ["codigo_fuente", "fuente", "carbohidratos_aproximados"]
 
     @extend_schema_field(OpenApiTypes.STR)
     def get_origen(self, alimento) -> str:
         return "comun" if alimento.es_comun else "propio"
+
+    @extend_schema_field(
+        {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "medida": {"type": "string"},
+                    "gramos": {"type": "number", "format": "double"},
+                },
+                "required": ["medida", "gramos"],
+            },
+        }
+    )
+    def get_medidas(self, alimento):
+        """Medidas caseras con sus gramos para este alimento (comunes y de la persona)."""
+        equivalencias = getattr(alimento, "medidas_visibles", None)
+        if equivalencias is None:
+            espacio = self.context["request"].user.nutricionista
+            equivalencias = (
+                alimento.medidas.filter(
+                    Q(medida__nutricionista__isnull=True) | Q(medida__nutricionista=espacio)
+                )
+                .select_related("medida")
+                .order_by("medida__nombre")
+            )
+        return [{"medida": e.medida.nombre, "gramos": float(e.gramos)} for e in equivalencias]
 
     @extend_schema_field(OpenApiTypes.NUMBER)
     def get_factor_correccion_propio(self, alimento):
@@ -108,6 +138,8 @@ class FactorPropioSerializer(serializers.ModelSerializer):
 class EquivalenciaSerializer(serializers.Serializer):
     alimento = serializers.PrimaryKeyRelatedField(queryset=Alimento.objects.none())
     gramos = NumeroDecimal(max_digits=8, decimal_places=2, min_value=Decimal("0.01"))
+    alimento_nombre = serializers.CharField(read_only=True)
+    alimento_estado = serializers.CharField(read_only=True)
 
     def get_fields(self):
         campos = super().get_fields()
@@ -130,8 +162,13 @@ class MedidaCaseraSerializer(ConcurrenciaSerializerMixin, serializers.ModelSeria
     def to_representation(self, medida):
         datos = super().to_representation(medida)
         datos["equivalencias"] = [
-            {"alimento": str(e.alimento_id), "gramos": float(e.gramos)}
-            for e in medida.equivalencias.all()
+            {
+                "alimento": str(e.alimento_id),
+                "alimento_nombre": e.alimento.nombre,
+                "alimento_estado": e.alimento.estado,
+                "gramos": float(e.gramos),
+            }
+            for e in sorted(medida.equivalencias.all(), key=lambda e: e.alimento.nombre)
         ]
         return datos
 

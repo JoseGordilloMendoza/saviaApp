@@ -1,6 +1,6 @@
 """Alimentos, medidas caseras y recetas (historia 4)."""
 
-from django.db.models import Q
+from django.db.models import Count, Prefetch, Q
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, status
@@ -12,7 +12,7 @@ from nucleo.permisos import EsNutricionista
 from nucleo.texto import normalizar
 
 from . import serializers as s
-from .models import Alimento, FactorPropio, MedidaCasera
+from .models import Alimento, EquivalenciaMedida, FactorPropio, MedidaCasera
 from .recetas import Receta
 
 SOLO_LECTURA = "Los alimentos de la base común son de solo lectura."
@@ -23,7 +23,7 @@ def _visibles(espacio):
 
 
 class AlimentosVista(generics.ListCreateAPIView):
-    """`GET alimentos/?q=&estado=&origen=` y `POST alimentos/` (alimento propio)."""
+    """`GET alimentos/?q=&estado=&origen=&grupo=` y `POST alimentos/` (alimento propio)."""
 
     permission_classes = [EsNutricionista]
     serializer_class = s.AlimentoSerializer
@@ -42,7 +42,16 @@ class AlimentosVista(generics.ListCreateAPIView):
             alimentos = alimentos.filter(nutricionista__isnull=True)
         elif p.get("origen") == "propio":
             alimentos = alimentos.filter(nutricionista=espacio)
-        return alimentos
+        if p.get("grupo"):
+            alimentos = alimentos.filter(grupo__iexact=p["grupo"])
+        medidas = EquivalenciaMedida.objects.filter(
+            Q(medida__nutricionista__isnull=True) | Q(medida__nutricionista=espacio)
+        ).select_related("medida")
+        return alimentos.prefetch_related(
+            Prefetch(
+                "medidas", queryset=medidas.order_by("medida__nombre"), to_attr="medidas_visibles"
+            )
+        )
 
     def get_serializer_context(self):
         contexto = super().get_serializer_context()
@@ -59,6 +68,9 @@ class AlimentosVista(generics.ListCreateAPIView):
             OpenApiParameter("q", str, description="Texto a buscar, sin acentos ni mayúsculas"),
             OpenApiParameter("estado", str, description="crudo o cocido"),
             OpenApiParameter("origen", str, description="comun o propio"),
+            OpenApiParameter(
+                "grupo", str, description="Grupo de alimentos, sin distinguir mayúsculas"
+            ),
         ]
     )
     def get(self, request, *args, **kwargs):
@@ -66,6 +78,34 @@ class AlimentosVista(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(nutricionista=self.request.user.nutricionista)
+
+
+class AlimentoGruposVista(APIView):
+    """`GET alimentos/grupos/`: los grupos que tienen alimentos visibles y cuántos son."""
+
+    permission_classes = [EsNutricionista]
+
+    @extend_schema(
+        responses={
+            200: {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {"grupo": {"type": "string"}, "total": {"type": "integer"}},
+                    "required": ["grupo", "total"],
+                },
+            }
+        }
+    )
+    def get(self, request):
+        grupos = (
+            _visibles(request.user.nutricionista)
+            .exclude(grupo="")
+            .values("grupo")
+            .annotate(total=Count("id"))
+            .order_by("grupo")
+        )
+        return Response(list(grupos))
 
 
 class AlimentoDetalleVista(generics.RetrieveUpdateDestroyAPIView):
@@ -132,7 +172,7 @@ class FactorPropioVista(APIView):
 def _medidas(espacio):
     return MedidaCasera.objects.filter(
         Q(nutricionista__isnull=True) | Q(nutricionista=espacio)
-    ).prefetch_related("equivalencias")
+    ).prefetch_related("equivalencias__alimento")
 
 
 class MedidasCaserasVista(generics.ListCreateAPIView):

@@ -1,8 +1,11 @@
 """Importa alimentos de la base común desde un CSV (FR-040).
 
 Columnas: codigo, nombre, estado, grupo, energia_kcal, proteinas_g, carbohidratos_g, grasas_g,
-fibra_g, porcentaje_rendimiento, factor_correccion, crudo_codigo. Una celda vacía queda como
-nulo («no disponible»), nunca como cero. Es idempotente: vuelve a correr sin duplicar.
+fibra_g, porcentaje_rendimiento, factor_correccion, crudo_codigo. Opcionales:
+`carbohidratos_aproximados` (1 = son carbohidratos totales, no disponibles) y columnas
+`otro_<nutriente>_<unidad>` (p. ej. `otro_calcio_mg`) que van a `otros_nutrientes` como
+`{"calcio": {"valor": 236, "unidad": "mg"}}`. Una celda vacía queda como nulo («no disponible»),
+nunca como cero. Es idempotente: vuelve a correr sin duplicar.
 
 Uso: `python manage.py importar_alimentos archivo.csv --fuente "Tabla Peruana 2025"`
 Sin archivo usa los alimentos ficticios de desarrollo (`datos/alimentos_demo.csv`).
@@ -29,6 +32,23 @@ NUMERICAS = [
 ]
 
 
+UNIDADES = {"g": "g", "mg": "mg", "ug": "µg", "kj": "kJ", "kcal": "kcal"}
+
+
+def _otros_nutrientes(fila, n):
+    """Columnas `otro_<nombre>_<unidad>` -> {nombre: {valor, unidad}}; las vacías se omiten."""
+    otros = {}
+    for columna, texto in fila.items():
+        if not columna.startswith("otro_") or not (texto or "").strip():
+            continue
+        nombre, _, unidad = columna[len("otro_") :].rpartition("_")
+        if unidad not in UNIDADES:
+            raise CommandError(f"Fila {n}: la columna «{columna}» no termina en una unidad válida.")
+        valor = _numero(texto, columna, n)
+        otros[nombre] = {"valor": float(valor), "unidad": UNIDADES[unidad]}
+    return otros
+
+
 def _numero(texto, columna, fila):
     texto = (texto or "").strip().replace(",", ".")
     if not texto:
@@ -48,6 +68,8 @@ def importar(ruta: Path, fuente: str) -> int:
             if not fila["codigo"].strip() or not fila["nombre"].strip():
                 raise CommandError(f"Fila {n}: faltan el código o el nombre.")
             valores = {c: _numero(fila.get(c), c, n) for c in NUMERICAS}
+            marca = (fila.get("carbohidratos_aproximados") or "").strip().lower()
+            aproximados = marca in ("1", "true", "si")
             alimento, _ = Alimento.objects.update_or_create(
                 nutricionista=None,
                 codigo_fuente=fila["codigo"].strip(),
@@ -56,6 +78,8 @@ def importar(ruta: Path, fuente: str) -> int:
                     "estado": fila["estado"].strip(),
                     "grupo": fila["grupo"].strip(),
                     "fuente": fuente,
+                    "carbohidratos_aproximados": aproximados,
+                    "otros_nutrientes": _otros_nutrientes(fila, n),
                     **valores,
                 },
             )

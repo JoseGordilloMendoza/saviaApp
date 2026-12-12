@@ -102,7 +102,8 @@ y fecha de la última consulta.
 
 | Método y ruta | Uso |
 |---|---|
-| `GET alimentos/?q=&estado=&origen=` | Base común y propios; búsqueda sin acentos |
+| `GET alimentos/?q=&estado=&origen=&grupo=&page=` | Base común y propios; búsqueda sin acentos; cada alimento trae `carbohidratos_aproximados`, `otros_nutrientes` y sus `medidas` (medida y gramos) |
+| `GET alimentos/grupos/` | Grupos con alimentos visibles y cuántos tiene cada uno (`[{grupo, total}]`) |
 | `POST alimentos/`, `PATCH, DELETE alimentos/{id}/` | Solo propios; sobre la base común responde 403 |
 | `PUT, DELETE alimentos/{id}/factor-propio/` | Factor de corrección propio para un alimento de la base común (FR-054) |
 | `GET, POST medidas-caseras/` y `PATCH, DELETE medidas-caseras/{id}/` | Medidas caseras comunes y propias, con sus equivalencias en gramos por alimento (FR-036) |
