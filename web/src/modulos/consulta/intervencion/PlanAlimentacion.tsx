@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 import { Provisional } from '../clinicos/ModuloAutoguardado'
 import { useConsulta } from '../clinicos/useConsulta'
 import { Selector, Tarjeta, filas } from '../clinicos/ui'
+import { HojaImpresion, type DatosImpresion } from './HojaImpresion'
 import type {
   Adecuacion,
   Cantidad,
@@ -71,6 +72,12 @@ export function PlanAlimentacionPantalla() {
     queryFn: () => api.get<Plan>(`planes/${actual!.id}/`),
     enabled: !!actual,
   })
+  // Cuelga de la clave ['plan']: se vuelve a pedir cada vez que cambia el plan
+  const hoja = useQuery({
+    queryKey: ['plan', actual?.id, 'impresion'],
+    queryFn: () => api.get<DatosImpresion>(`planes/${actual!.id}/impresion/`),
+    enabled: !!actual,
+  })
   const refrescar = () => {
     void cliente.invalidateQueries({ queryKey: ['planes', consultaId] })
     void cliente.invalidateQueries({ queryKey: ['plan'] })
@@ -108,7 +115,8 @@ export function PlanAlimentacionPantalla() {
           {datos && (
             <button
               type="button"
-              className="inline-flex h-10 items-center gap-1 rounded-campo border border-linea px-3 text-sm"
+              className="inline-flex h-10 items-center gap-1 rounded-campo border border-linea px-3 text-sm disabled:opacity-50"
+              disabled={!hoja.data}
               onClick={() => window.print()}
             >
               <Printer aria-hidden className="size-4" /> Imprimir A4
@@ -170,17 +178,11 @@ export function PlanAlimentacionPantalla() {
             ))}
           </nav>
           <ResumenDia plan={datos} dia={dia} />
-          <div className="hidden print:block">
-            <h2 className="text-lg font-semibold">
-              Plan de alimentación · versión {datos.numero_version}
-            </h2>
-          </div>
-          {(editable ? [dia] : [dia]).map((d) => (
-            <Dia key={d} plan={datos} dia={d} editable={editable} alCambiar={refrescar} />
-          ))}
+          <Dia key={dia} plan={datos} dia={dia} editable={editable} alCambiar={refrescar} />
           <Semaforo />
         </>
       )}
+      {hoja.data && <HojaImpresion datos={hoja.data} />}
     </section>
   )
 }
