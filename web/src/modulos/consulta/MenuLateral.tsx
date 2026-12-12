@@ -24,13 +24,19 @@ export function MenuLateral({ modulo }: { modulo: Modulo }) {
               title={`${s.numero} ${s.nombre}`}
               className={({ isActive }) =>
                 cn(
-                  'flex h-11 items-center gap-3 overflow-hidden rounded-xl px-3 text-sm whitespace-nowrap',
+                  'flex h-12 items-center gap-3 overflow-hidden rounded-xl px-1 text-sm whitespace-nowrap',
                   'outline-none focus-visible:ring-2 focus-visible:ring-aji',
                   isActive ? 'bg-aji text-bosque font-semibold' : 'text-white/85 hover:bg-white/10',
                 )
               }
             >
-              <s.icono aria-hidden className="size-6 shrink-0" />
+              <span
+                aria-hidden
+                className="grid size-10 shrink-0 place-items-center rounded-xl text-white shadow-sm"
+                style={{ backgroundColor: modulo.color }}
+              >
+                <s.icono className="size-6" />
+              </span>
               <span className="opacity-0 transition-opacity group-hover/menu:opacity-100 group-focus-within/menu:opacity-100">
                 {s.numero} {s.nombre}
               </span>
