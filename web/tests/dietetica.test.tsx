@@ -130,6 +130,36 @@ describe('dietética', () => {
     })
     montar('/consulta/c1/dietetica/frecuencia-consumo')
     expect(await screen.findByText(/Pendiente de definición/)).toBeInTheDocument()
-    expect(screen.getByLabelText('Leche: Diario')).toBeInTheDocument()
+    expect(screen.getByLabelText('Lácteos: Diario')).toBeInTheDocument()
+  })
+
+  it('frecuencia: encabezados de solo texto y subgrupos antes de la fila que califica (FR-029)', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+      'GET consultas/c1/frecuencia-consumo/': {
+        id: 'f1',
+        respuestas: {},
+        version_estructura: '',
+        ias: { valor: null, motivo: 'pendiente_definicion', pendiente: 'P-02' },
+        version: 1,
+      },
+    })
+    montar('/consulta/c1/dietetica/frecuencia-consumo')
+
+    const encabezado = await screen.findByRole('columnheader', { name: '5. Carnes en general' })
+    const grupo = encabezado.closest('tbody')!
+    expect(within(encabezado.closest('tr')!).queryByRole('radio')).not.toBeInTheDocument()
+    expect(
+      within(grupo)
+        .getAllByRole('rowheader')
+        .map((f) => f.textContent),
+    ).toEqual([
+      'Carnes blancas: pollo y aves',
+      'Pescado y mariscos',
+      'Carnes rojas y vísceras (cuenta para el IAS)',
+    ])
+    expect(screen.getAllByText('(cuenta para el IAS)', { exact: false })).toHaveLength(9)
   })
 })
