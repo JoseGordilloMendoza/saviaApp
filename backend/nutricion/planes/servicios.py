@@ -106,6 +106,23 @@ def totales(items) -> dict:
     return a_json(calc.sumar(de_json(i.nutrientes) for i in items))
 
 
+def plan_publicado(paciente):
+    """La dieta vigente del paciente, o `None` si todavía no tiene una publicada."""
+    return (
+        PlanAlimentacion.objects.filter(consulta__paciente=paciente, estado=EstadoPlan.PUBLICADO)
+        .order_by("-publicado_en")
+        .first()
+    )
+
+
+def promedio_diario(plan: PlanAlimentacion) -> tuple[int, dict]:
+    """Días con alimentos y promedio de sus nutrientes; los días del plan pueden ser distintos."""
+    items = [(c.dia, i) for c in plan.comidas.prefetch_related("items") for i in c.items.all()]
+    dias = len({dia for dia, _ in items})
+    total = calc.sumar(de_json(i.nutrientes) for _, i in items)
+    return dias, calc.dividir(total, dias) if dias else total
+
+
 def adecuaciones(total: dict, requerimiento, limites) -> dict:
     req = requerimiento or {}
     return {
