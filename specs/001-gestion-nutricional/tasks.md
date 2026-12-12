@@ -377,7 +377,7 @@ indicaciones de la reunión del 2026-12-04) y el código.
 - [X] T155 [US5] Agregar recetas al plan desde la pantalla, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 y FR-049 (missing)
 - [X] T156 [US2] Abrir las notas en una ventana grande desde un ícono, en `web/src/modulos/consulta/NotaRica.tsx` per FR-014 (partial)
 - [X] T157 [P] Usar íconos más grandes, de color y representativos (balanza en mediciones) en `web/src/modulos/consulta/modulos.ts` y sus menús, según la sesión 2026-12-04 (partial; T139 figuraba hecha)
-- [ ] T158 [P] Dibujar el cronómetro como un reloj en `web/src/modulos/consulta/Cronometro.tsx`, según la sesión 2026-12-04 (missing)
+- [X] T158 [P] Dibujar el cronómetro como un reloj en `web/src/modulos/consulta/Cronometro.tsx`, según la sesión 2026-12-04 (missing)
 
 ### Faltantes anotados, sin implementar todavía
 
