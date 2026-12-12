@@ -28,7 +28,7 @@ export function ResumenPantalla() {
   const s = r.signos_vitales
   const lista = (v: string[]) => (v.length ? v.join(', ') : 'Sin registros')
   return (
-    <section className="flex flex-col gap-4 p-6">
+    <section className="flex flex-col gap-5 p-6">
       <h2 className="text-xl font-semibold text-bosque">1.0 Resumen</h2>
       <div className="grid gap-4 md:grid-cols-2">
         <Tarjeta titulo="Paciente">

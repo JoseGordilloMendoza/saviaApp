@@ -7,6 +7,10 @@ import { formatearNumero } from '@/componentes/formato'
 import { aNumero } from '@/modulos/consulta/clinicos/ModuloAutoguardado'
 import { Tarjeta } from '@/modulos/consulta/clinicos/ui'
 import type { Alimento, Nutriente, Pagina, Receta } from './tipos'
+import { TituloVista, Vista } from '@/componentes/Vista'
+import { Plus } from 'lucide-react'
+import { PanelLateral } from '@/componentes/PanelLateral'
+import { Button } from '@/components/ui/button'
 
 const texto = (n?: Nutriente, unidad = '') =>
   !n || n.valor === null ? 'No disponible' : `${formatearNumero(n.valor, 1)} ${unidad}`.trim()
@@ -30,6 +34,7 @@ export default function Recetas() {
   const [q, setQ] = useState('')
   const [cantidad, setCantidad] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [panel, setPanel] = useState(false)
   const busqueda = useQuery({
     queryKey: ['alimentos-receta', q],
     enabled: q.trim().length > 1,
@@ -52,6 +57,7 @@ export default function Recetas() {
       setPreparacion('')
       setFilas([])
       setError(null)
+      setPanel(false)
       refrescar()
     },
     onError: (e) => setError(mensajeDe(e)),
@@ -62,8 +68,13 @@ export default function Recetas() {
   })
 
   return (
-    <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold text-bosque">Base de datos · Recetas</h1>
+    <Vista>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <TituloVista>Base de datos · Recetas</TituloVista>
+        <Button onClick={() => setPanel(true)}>
+          <Plus aria-hidden /> Nueva receta
+        </Button>
+      </div>
       {lista.data?.results.length === 0 && (
         <p className="text-sm text-secundario">Aún no hay recetas.</p>
       )}
@@ -102,7 +113,7 @@ export default function Recetas() {
           </li>
         ))}
       </ul>
-      <Tarjeta titulo="Nueva receta">
+      <PanelLateral abierto={panel} titulo="Nueva receta" alCerrar={() => setPanel(false)}>
         <form
           className="flex flex-col gap-3"
           onSubmit={(e) => {
@@ -174,15 +185,11 @@ export default function Recetas() {
               </li>
             ))}
           </ul>
-          <button
-            type="submit"
-            className="h-10 self-start rounded-campo bg-bosque px-3 text-sm text-white"
-            disabled={crear.isPending}
-          >
+          <Button type="submit" disabled={crear.isPending} className="self-start">
             Guardar receta
-          </button>
+          </Button>
         </form>
-      </Tarjeta>
-    </section>
+      </PanelLateral>
+    </Vista>
   )
 }

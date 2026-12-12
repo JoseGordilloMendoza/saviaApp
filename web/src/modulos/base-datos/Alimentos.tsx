@@ -1,12 +1,19 @@
 import { useState } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '@/api/cliente'
 import { Campo } from '@/componentes/Campo'
 import { mensajeDe } from '@/componentes/errores'
 import { formatearNumero } from '@/componentes/formato'
 import { aNumero } from '@/modulos/consulta/clinicos/ModuloAutoguardado'
 import { Selector, Tarjeta } from '@/modulos/consulta/clinicos/ui'
-import type { Alimento, Pagina } from './tipos'
+import { DetalleAlimento } from './DetalleAlimento'
+import type { Alimento, GrupoAlimento, Pagina } from './tipos'
+import { TituloVista, Vista } from '@/componentes/Vista'
+import { Plus } from 'lucide-react'
+import { PanelLateral } from '@/componentes/PanelLateral'
+import { Button } from '@/components/ui/button'
+
+const POR_PAGINA = 50
 
 const NUTRIENTES: { clave: keyof Alimento; etiqueta: string }[] = [
   { clave: 'energia_kcal', etiqueta: 'Energía (kcal)' },
@@ -66,13 +73,32 @@ export default function Alimentos() {
   const [q, setQ] = useState('')
   const [estado, setEstado] = useState('')
   const [origen, setOrigen] = useState('')
+  const [grupo, setGrupo] = useState('')
+  const [pagina, setPagina] = useState(1)
+  const [panel, setPanel] = useState(false)
   const [nuevo, setNuevo] = useState<Record<string, string>>({ nombre: '', estado: 'crudo' })
   const [error, setError] = useState<string | null>(null)
-  const lista = useQuery({
-    queryKey: ['alimentos', q, estado, origen],
-    queryFn: () =>
-      api.get<Pagina<Alimento>>('alimentos/', { consulta: { q, estado, origen, page_size: 50 } }),
+  const grupos = useQuery({
+    queryKey: ['alimentos-grupos'],
+    queryFn: () => api.get<GrupoAlimento[]>('alimentos/grupos/'),
   })
+  const lista = useQuery({
+    queryKey: ['alimentos', q, estado, origen, grupo, pagina],
+    queryFn: () =>
+      api.get<Pagina<Alimento>>('alimentos/', {
+        consulta: { q, estado, origen, grupo, page: pagina, page_size: POR_PAGINA },
+      }),
+    placeholderData: keepPreviousData,
+  })
+  // Al cambiar un filtro se vuelve a la primera página.
+  const filtrar = (poner: (valor: string) => void) => (valor: string) => {
+    poner(valor)
+    setPagina(1)
+  }
+  const total = lista.data?.count ?? 0
+  const paginas = Math.max(1, Math.ceil(total / POR_PAGINA))
+  const desde = total === 0 ? 0 : (pagina - 1) * POR_PAGINA + 1
+  const hasta = Math.min(total, pagina * POR_PAGINA)
   const refrescar = () => void cliente.invalidateQueries({ queryKey: ['alimentos'] })
   const crear = useMutation({
     mutationFn: () => {
@@ -89,6 +115,7 @@ export default function Alimentos() {
     onSuccess: () => {
       setNuevo({ nombre: '', estado: 'crudo' })
       setError(null)
+      setPanel(false)
       refrescar()
     },
     onError: (e) => setError(mensajeDe(e)),
@@ -100,21 +127,46 @@ export default function Alimentos() {
   })
 
   return (
-    <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold text-bosque">Base de datos · Alimentos</h1>
+    <Vista>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <TituloVista>Base de datos · Alimentos</TituloVista>
+        <Button onClick={() => setPanel(true)}>
+          <Plus aria-hidden /> Agregar alimento
+        </Button>
+      </div>
       <div className="flex flex-wrap items-end gap-3">
         <Campo
           etiqueta="Buscar"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => filtrar(setQ)(e.target.value)}
           placeholder="Nombre del alimento"
         />
-        <Selector etiqueta="Estado" value={estado} onChange={(e) => setEstado(e.target.value)}>
+        <Selector
+          etiqueta="Filtrar por grupo"
+          value={grupo}
+          onChange={(e) => filtrar(setGrupo)(e.target.value)}
+        >
+          <option value="">Todos</option>
+          {grupos.data?.map((g) => (
+            <option key={g.grupo} value={g.grupo}>
+              {g.grupo} ({g.total})
+            </option>
+          ))}
+        </Selector>
+        <Selector
+          etiqueta="Estado"
+          value={estado}
+          onChange={(e) => filtrar(setEstado)(e.target.value)}
+        >
           <option value="">Todos</option>
           <option value="crudo">Crudo</option>
           <option value="cocido">Cocido</option>
         </Selector>
-        <Selector etiqueta="Origen" value={origen} onChange={(e) => setOrigen(e.target.value)}>
+        <Selector
+          etiqueta="Origen"
+          value={origen}
+          onChange={(e) => filtrar(setOrigen)(e.target.value)}
+        >
           <option value="">Todos</option>
           <option value="comun">Base común</option>
           <option value="propio">Propios</option>
@@ -128,6 +180,12 @@ export default function Alimentos() {
       {lista.isPending && <p role="status">Cargando…</p>}
       {lista.data?.results.length === 0 && (
         <p className="text-sm text-secundario">No hay alimentos con esos filtros.</p>
+      )}
+      {total > 0 && (
+        <p className="text-sm text-secundario" aria-live="polite">
+          Mostrando {formatearNumero(desde, 0)}–{formatearNumero(hasta, 0)} de{' '}
+          {formatearNumero(total, 0)} alimentos
+        </p>
       )}
       <ul className="flex flex-col gap-3">
         {lista.data?.results.map((a) => (
@@ -155,10 +213,26 @@ export default function Alimentos() {
                 {NUTRIENTES.map((n) => (
                   <div key={n.clave}>
                     <dt className="text-xs text-secundario">{n.etiqueta}</dt>
-                    <dd>{valor(a[n.clave])}</dd>
+                    <dd>
+                      {valor(a[n.clave])}
+                      {n.clave === 'carbohidratos_g' && a.carbohidratos_aproximados && (
+                        <span
+                          className="ml-1 text-xs text-secundario"
+                          title="La fuente solo trae los carbohidratos totales de este alimento: el valor es aproximado."
+                        >
+                          (aprox.)
+                        </span>
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>
+              {a.carbohidratos_aproximados && (
+                <p className="mt-1 text-xs text-secundario">
+                  Carbohidratos aproximados: la fuente solo trae los carbohidratos totales (incluyen
+                  la fibra) de este alimento.
+                </p>
+              )}
               <p className="mt-1 text-xs text-secundario">
                 Rendimiento:{' '}
                 {a.porcentaje_rendimiento === null
@@ -169,13 +243,45 @@ export default function Alimentos() {
                 {a.factor_correccion_propio !== null && ' (el tuyo)'}
               </p>
               {a.origen === 'comun' && <FactorPropio a={a} alCambiar={refrescar} />}
+              <DetalleAlimento a={a} />
             </Tarjeta>
           </li>
         ))}
       </ul>
-      <Tarjeta titulo="Agregar un alimento propio">
+      {paginas > 1 && (
+        <nav aria-label="Páginas de alimentos" className="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            className="h-10 rounded-campo border border-linea px-3 text-sm disabled:opacity-50"
+            disabled={pagina <= 1}
+            onClick={() => setPagina(pagina - 1)}
+          >
+            Anterior
+          </button>
+          <span className="text-sm">
+            Página {pagina} de {formatearNumero(paginas, 0)}
+          </span>
+          <button
+            type="button"
+            className="h-10 rounded-campo border border-linea px-3 text-sm disabled:opacity-50"
+            disabled={pagina >= paginas}
+            onClick={() => setPagina(pagina + 1)}
+          >
+            Siguiente
+          </button>
+        </nav>
+      )}
+      <p className="text-xs text-secundario">
+        Los alimentos de la base común provienen de la Tabla Peruana de Composición de Alimentos
+        2023 (INS/CENAN) y sus medidas caseras de la TAFERA 2016 (INS).
+      </p>
+      <PanelLateral
+        abierto={panel}
+        titulo="Agregar un alimento propio"
+        alCerrar={() => setPanel(false)}
+      >
         <form
-          className="grid gap-3 sm:grid-cols-3"
+          className="grid gap-3 @xl:grid-cols-2"
           onSubmit={(e) => {
             e.preventDefault()
             crear.mutate()
@@ -220,15 +326,15 @@ export default function Alimentos() {
             value={nuevo.factor_correccion ?? ''}
             onChange={(e) => setNuevo({ ...nuevo, factor_correccion: e.target.value })}
           />
-          <button
+          <Button
             type="submit"
-            className="h-10 self-end rounded-campo bg-bosque px-3 text-sm text-white"
             disabled={crear.isPending}
+            className="justify-self-start @xl:col-span-2"
           >
-            Agregar alimento
-          </button>
+            Guardar alimento
+          </Button>
         </form>
-      </Tarjeta>
-    </section>
+      </PanelLateral>
+    </Vista>
   )
 }

@@ -317,7 +317,7 @@ export function ExamenesPantalla() {
   const ids = elegidos.map((e) => e.id)
   const disponibles = filas(catalogo.data).filter((e) => e.visible && !ids.includes(e.id))
   return (
-    <section className="flex flex-col gap-4 p-6">
+    <section className="flex flex-col gap-5 p-6">
       <header className="flex flex-wrap items-center gap-3">
         <h2 className="text-xl font-semibold text-bosque">1.4 Exámenes clínicos</h2>
         <button

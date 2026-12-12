@@ -6,6 +6,7 @@ import { mensajeDe } from '@/componentes/errores'
 import { Provisional, aNumero } from '@/modulos/consulta/clinicos/ModuloAutoguardado'
 import { Tarjeta, filas } from '@/modulos/consulta/clinicos/ui'
 import type { ExamenCatalogo } from '@/modulos/consulta/clinicos/tipos'
+import { TituloVista, Vista } from '@/componentes/Vista'
 
 /** Base de datos de exámenes (FR-018): referencias editables y exámenes propios. */
 export default function ExamenesBase() {
@@ -44,8 +45,8 @@ export default function ExamenesBase() {
     onError: (e) => setError(mensajeDe(e)),
   })
   return (
-    <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-6">
-      <h1 className="text-2xl font-semibold text-bosque">Base de datos · Exámenes</h1>
+    <Vista>
+      <TituloVista>Base de datos · Exámenes</TituloVista>
       <p className="text-sm text-secundario">
         Los valores de referencia marcados como provisionales se confirman con la clienta.
       </p>
@@ -117,6 +118,6 @@ export default function ExamenesBase() {
           Crear
         </button>
       </form>
-    </section>
+    </Vista>
   )
 }

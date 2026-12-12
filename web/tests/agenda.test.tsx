@@ -73,6 +73,7 @@ describe('agenda', () => {
     montar('/agenda')
     expect(await screen.findByText(/Lucía Prueba · 33 años/)).toBeInTheDocument()
     const u = userEvent.setup()
+    await u.click(screen.getByRole('button', { name: 'Nueva cita' }))
     await u.selectOptions(await screen.findByLabelText('Paciente'), 'p1')
     await u.click(screen.getByRole('button', { name: 'Guardar cita' }))
     expect(await screen.findByText(/se cruza con otra cita/)).toBeInTheDocument()

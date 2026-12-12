@@ -22,8 +22,11 @@ const arroz = {
   energia_kcal: 356,
   proteinas_g: 7,
   carbohidratos_g: 78,
+  carbohidratos_aproximados: false,
   grasas_g: 0.6,
   fibra_g: null,
+  otros_nutrientes: {},
+  medidas: [],
   porcentaje_rendimiento: null,
   factor_correccion: null,
   factor_correccion_propio: null,
@@ -48,6 +51,19 @@ function simular(tabla: Record<string, unknown>) {
   return llamadas
 }
 
+function renderizar() {
+  const enrutador = createMemoryRouter(rutas, { initialEntries: ['/base-de-datos/alimentos'] })
+  render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <ProveedorSesion>
+        <RouterProvider router={enrutador} />
+      </ProveedorSesion>
+    </QueryClientProvider>,
+  )
+}
+
 beforeEach(() => {
   localStorage.clear()
   borrarTokens()
@@ -61,6 +77,7 @@ describe('base de datos de alimentos', () => {
       'GET auth/yo/': usuario,
       'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
       'GET alimentos/': { count: 1, results: [arroz] },
+      'GET alimentos/grupos/': [],
       'PUT alimentos/a1/factor-propio/': { factor_correccion: 1.2 },
     })
     const enrutador = createMemoryRouter(rutas, { initialEntries: ['/base-de-datos/alimentos'] })
@@ -74,10 +91,90 @@ describe('base de datos de alimentos', () => {
       </QueryClientProvider>,
     )
     expect(await screen.findByText('Arroz blanco')).toBeInTheDocument()
-    expect(screen.getByText('No disponible')).toBeInTheDocument() // fibra nula, no 0
+    expect(screen.getByText('Fibra (g)').nextElementSibling).toHaveTextContent('No disponible') // nula, no 0
     const u = userEvent.setup()
     await u.type(screen.getByLabelText('Mi factor de corrección'), '1,2')
     await u.click(screen.getByRole('button', { name: 'Guardar mi factor' }))
     expect(llamadas).toContain('PUT alimentos/a1/factor-propio/')
+  })
+
+  it('avisa que los carbohidratos son aproximados cuando la fuente solo trae los totales', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET alimentos/grupos/': [],
+      'GET alimentos/': {
+        count: 2,
+        results: [
+          { ...arroz, id: 'a2', nombre: 'Arroz pilado cocido', carbohidratos_aproximados: true },
+          arroz,
+        ],
+      },
+    })
+    const enrutador = createMemoryRouter(rutas, { initialEntries: ['/base-de-datos/alimentos'] })
+    render(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <ProveedorSesion>
+          <RouterProvider router={enrutador} />
+        </ProveedorSesion>
+      </QueryClientProvider>,
+    )
+    expect(await screen.findByText('Arroz pilado cocido')).toBeInTheDocument()
+    expect(screen.getAllByText('(aprox.)')).toHaveLength(1) // solo el alimento aproximado
+    expect(screen.getAllByText(/Carbohidratos aproximados: la fuente solo trae/)).toHaveLength(1)
+  })
+
+  it('muestra otros nutrientes, medidas caseras y fuente de un alimento de la base común', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET alimentos/grupos/': [{ grupo: 'Cereales y derivados', total: 198 }],
+      'GET alimentos/': {
+        count: 1,
+        results: [
+          {
+            ...arroz,
+            fuente: 'TPCA 2023 (INS/CENAN, 11.ª ed.)',
+            otros_nutrientes: {
+              calcio: { valor: 236, unidad: 'mg' },
+              zinc: { valor: 2.68, unidad: 'mg' },
+            },
+            medidas: [{ medida: 'Taza de acero al ras', gramos: 203.8 }],
+          },
+        ],
+      },
+    })
+    renderizar()
+    expect(await screen.findByText('Arroz blanco')).toBeInTheDocument()
+    expect(screen.getByText('Calcio').nextElementSibling).toHaveTextContent('236 mg')
+    expect(screen.getByText('Zinc').nextElementSibling).toHaveTextContent('2,68 mg')
+    expect(screen.getByText('Hierro').nextElementSibling).toHaveTextContent('No disponible')
+    expect(screen.getByText('Taza de acero al ras')).toBeInTheDocument()
+    expect(screen.getByText('203,8 g')).toBeInTheDocument()
+    expect(screen.getByText('Fuente: TPCA 2023 (INS/CENAN, 11.ª ed.)')).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Cereales y derivados (198)' })).toBeInTheDocument()
+  })
+
+  it('pagina y filtra por grupo volviendo a la primera página', async () => {
+    const llamadas = simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET alimentos/grupos/': [{ grupo: 'Frutas y derivados', total: 120 }],
+      'GET alimentos/': { count: 120, results: [arroz] },
+    })
+    renderizar()
+    expect(await screen.findByText('Mostrando 1–50 de 120 alimentos')).toBeInTheDocument()
+    expect(screen.getByText('Página 1 de 3')).toBeInTheDocument()
+    const u = userEvent.setup()
+    await u.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(await screen.findByText('Mostrando 51–100 de 120 alimentos')).toBeInTheDocument()
+    expect(llamadas.some((l) => l.includes('page=2'))).toBe(true)
+    await u.selectOptions(screen.getByLabelText('Filtrar por grupo'), 'Frutas y derivados')
+    expect(await screen.findByText('Mostrando 1–50 de 120 alimentos')).toBeInTheDocument()
+    expect(
+      llamadas.some((l) => l.includes('grupo=Frutas+y+derivados') && l.includes('page=1')),
+    ).toBe(true)
   })
 })

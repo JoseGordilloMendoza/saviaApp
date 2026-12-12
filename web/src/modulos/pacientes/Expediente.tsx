@@ -21,6 +21,7 @@ import {
 import { Avatar } from './Listado'
 import { Fichas, SelectorEtiquetas, useEtiquetas } from './SelectorEtiquetas'
 import type { Consulta, CuentaApp, Paciente } from './tipos'
+import { Migas, TituloVista, Vista } from '@/componentes/Vista'
 
 /** Expediente: datos del paciente, edición con control de versión, archivo y cuenta de la app. */
 export default function Expediente() {
@@ -32,22 +33,22 @@ export default function Expediente() {
 
   if (isPending)
     return (
-      <p role="status" className="p-8 text-secundario">
+      <p role="status" className="p-6 text-secundario">
         Cargando el expediente…
       </p>
     )
   if (error)
     return (
-      <div className="mx-auto max-w-3xl p-8">
+      <Vista ancho="angosta">
         <p role="alert" className="text-error">
           {error instanceof ErrorApi && error.estado === 404
             ? 'No encontramos a este paciente.'
             : mensajeDe(error)}
         </p>
-        <Link to="/pacientes" className="mt-3 inline-block text-verde hover:underline">
+        <Link to="/pacientes" className="inline-block text-verde hover:underline">
           Volver a pacientes
         </Link>
-      </div>
+      </Vista>
     )
   // La clave reinicia el formulario cuando llega una versión nueva del paciente
   return <Ficha key={`${data.id}-${data.version}`} paciente={data} />
@@ -124,17 +125,17 @@ function Ficha({ paciente }: { paciente: Paciente }) {
     .filter((n): n is string => Boolean(n))
 
   return (
-    <section className="mx-auto w-full max-w-3xl p-6">
-      <nav aria-label="Ruta" className="mb-2 text-sm">
+    <Vista ancho="angosta">
+      <Migas>
         <Link to="/pacientes" className="text-verde underline-offset-4 hover:underline">
           Pacientes
         </Link>
-      </nav>
+      </Migas>
 
       <header className="flex flex-wrap items-center gap-4">
         <Avatar nombres={paciente.nombres} apellidos={paciente.apellidos} />
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-semibold text-bosque">{paciente.nombre_completo}</h1>
+          <TituloVista>{paciente.nombre_completo}</TituloVista>
           <p className="text-sm text-secundario">
             {textoEdad(paciente.edad)} · DNI {paciente.dni}
             {archivado && (
@@ -152,17 +153,17 @@ function Ficha({ paciente }: { paciente: Paciente }) {
       </header>
 
       {aviso && (
-        <p role="status" className="mt-4 rounded-campo bg-crema px-3 py-2 text-sm text-tinta">
+        <p role="status" className="rounded-campo bg-crema px-3 py-2 text-sm text-tinta">
           {aviso}
         </p>
       )}
       {general && (
-        <p role="alert" className="mt-4 rounded-campo bg-error/10 px-3 py-2 text-sm text-error">
+        <p role="alert" className="rounded-campo bg-error/10 px-3 py-2 text-sm text-error">
           {general}
         </p>
       )}
 
-      <form onSubmit={handleSubmit(guardar)} noValidate className="mt-5 flex flex-col gap-5">
+      <form onSubmit={handleSubmit(guardar)} noValidate className="flex flex-col gap-5">
         <CamposPaciente
           register={register}
           errors={errors}
@@ -170,7 +171,7 @@ function Ficha({ paciente }: { paciente: Paciente }) {
           deshabilitado={!editando}
         />
 
-        <fieldset className="flex flex-col gap-3 rounded-tarjeta border border-linea bg-white p-5">
+        <fieldset className="flex flex-col gap-3 rounded-tarjeta border border-linea bg-white p-4">
           <legend className="px-1 text-base font-semibold text-bosque">Etiquetas</legend>
           {editando ? (
             <Controller
@@ -188,7 +189,7 @@ function Ficha({ paciente }: { paciente: Paciente }) {
         {paciente.tutores.length > 0 && (
           <section
             aria-label="Tutores"
-            className="rounded-tarjeta border border-linea bg-white p-5 text-sm"
+            className="rounded-tarjeta border border-linea bg-white p-4 text-sm"
           >
             <h2 className="mb-2 text-base font-semibold text-bosque">Tutor</h2>
             <ul className="flex flex-col gap-1">
@@ -242,10 +243,7 @@ function Ficha({ paciente }: { paciente: Paciente }) {
         onCambio={() => void cliente.invalidateQueries({ queryKey: ['paciente', paciente.id] })}
       />
 
-      <section
-        aria-label="Archivo"
-        className="mt-6 rounded-tarjeta border border-linea bg-white p-5"
-      >
+      <section aria-label="Archivo" className="rounded-tarjeta border border-linea bg-white p-4">
         <h2 className="text-base font-semibold text-bosque">
           {archivado ? 'Paciente archivado' : 'Archivar paciente'}
         </h2>
@@ -284,7 +282,7 @@ function Ficha({ paciente }: { paciente: Paciente }) {
           )}
         </div>
       </section>
-    </section>
+    </Vista>
   )
 }
 
@@ -335,7 +333,7 @@ function CuentaAppPanel({ paciente, onCambio }: { paciente: Paciente; onCambio: 
   return (
     <section
       aria-label="Cuenta de la app"
-      className="mt-6 rounded-tarjeta border border-linea bg-white p-5"
+      className="rounded-tarjeta border border-linea bg-white p-4"
     >
       <h2 className="text-base font-semibold text-bosque">Cuenta de la app</h2>
       <p className="mt-1 text-sm text-secundario">

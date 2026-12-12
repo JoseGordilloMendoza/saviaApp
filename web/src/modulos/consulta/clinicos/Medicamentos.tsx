@@ -120,7 +120,7 @@ function Bloque<T extends Item>({
 
 export function MedicamentosPantalla() {
   return (
-    <section className="flex flex-col gap-4 p-6">
+    <section className="flex flex-col gap-5 p-6">
       <h2 className="text-xl font-semibold text-bosque">1.3 Medicamentos y suplementos</h2>
       <Bloque<Medicamento>
         titulo="Medicamentos"

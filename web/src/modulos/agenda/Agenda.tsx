@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router'
-import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react'
 import { api } from '@/api/cliente'
 import { Campo } from '@/componentes/Campo'
 import { mensajeDe } from '@/componentes/errores'
+import { PanelLateral } from '@/componentes/PanelLateral'
+import { Button } from '@/components/ui/button'
 import { Selector, Tarjeta, filas } from '../consulta/clinicos/ui'
+import { TituloVista, Vista } from '@/componentes/Vista'
 
 interface Cita {
   id: string
@@ -41,6 +44,8 @@ const edad = (e: Cita['paciente_edad']) =>
 export default function Agenda() {
   const [params] = useSearchParams()
   const cliente = useQueryClient()
+  // Si se llega desde un expediente (?paciente=…), el panel de nueva cita se abre solo.
+  const [panel, setPanel] = useState(() => params.has('paciente'))
   const [vista, setVista] = useState<'semana' | 'dia'>('semana')
   const [ancla, setAncla] = useState(() => aTexto(new Date()))
   const [paciente, setPaciente] = useState(params.get('paciente') ?? '')
@@ -86,6 +91,7 @@ export default function Agenda() {
       setAviso(null)
       setError(null)
       setNota('')
+      setPanel(false)
       refrescar()
     },
     onError: (e) => setError(mensajeDe(e)),
@@ -109,11 +115,9 @@ export default function Agenda() {
   }
 
   return (
-    <section aria-labelledby="titulo-agenda" className="flex flex-col gap-5 p-6">
+    <Vista ancho="completa" aria-labelledby="titulo-agenda">
       <header className="flex flex-wrap items-center gap-3">
-        <h1 id="titulo-agenda" className="text-2xl font-semibold text-bosque">
-          Agenda
-        </h1>
+        <TituloVista id="titulo-agenda">Agenda</TituloVista>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -154,6 +158,9 @@ export default function Agenda() {
             <option value="semana">Semana</option>
             <option value="dia">Día</option>
           </Selector>
+          <Button onClick={() => setPanel(true)}>
+            <Plus aria-hidden /> Nueva cita
+          </Button>
         </div>
       </header>
 
@@ -206,8 +213,8 @@ export default function Agenda() {
         })}
       </div>
 
-      <Tarjeta titulo="Nueva cita">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <PanelLateral abierto={panel} titulo="Nueva cita" alCerrar={() => setPanel(false)}>
+        <div className="grid gap-3 @xl:grid-cols-2">
           <Selector
             etiqueta="Paciente"
             value={paciente}
@@ -269,16 +276,11 @@ export default function Agenda() {
           </div>
         )}
         {!aviso && (
-          <button
-            type="button"
-            disabled={guardar.isPending}
-            className="mt-3 rounded-campo bg-verde px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-            onClick={intentar}
-          >
+          <Button type="button" disabled={guardar.isPending} className="mt-4" onClick={intentar}>
             Guardar cita
-          </button>
+          </Button>
         )}
-      </Tarjeta>
-    </section>
+      </PanelLateral>
+    </Vista>
   )
 }

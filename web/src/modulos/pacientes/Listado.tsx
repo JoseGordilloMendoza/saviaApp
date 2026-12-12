@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { iniciales, textoEdad } from './edad'
 import { Fichas, useEtiquetas } from './SelectorEtiquetas'
 import type { Pagina, PacienteLista } from './tipos'
+import { TituloVista, Vista } from '@/componentes/Vista'
 
 const POR_PAGINA = 20
 
@@ -53,9 +54,9 @@ export default function Listado() {
   }
 
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col gap-5 p-6">
+    <Vista ancho="ancha">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold text-bosque">Pacientes</h1>
+        <TituloVista>Pacientes</TituloVista>
         <Button render={<Link to="/pacientes/nuevo" />} nativeButton={false}>
           <Plus aria-hidden /> Nuevo paciente
         </Button>
@@ -210,6 +211,6 @@ export default function Listado() {
           </div>
         </nav>
       )}
-    </section>
+    </Vista>
   )
 }

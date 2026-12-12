@@ -12,6 +12,7 @@ import { esMenorDeEdad } from './edad'
 import { aCuerpo, CAMPOS_PACIENTE, type DatosPaciente, esquemaPaciente, VACIO } from './esquema'
 import { SelectorEtiquetas } from './SelectorEtiquetas'
 import type { Consulta, Paciente } from './tipos'
+import { Migas, TituloVista, Vista } from '@/componentes/Vista'
 
 type Salida = 'consulta' | 'cita' | 'guardar'
 
@@ -82,22 +83,22 @@ export default function NuevoPaciente() {
   }
 
   return (
-    <section className="mx-auto w-full max-w-3xl p-6">
-      <nav aria-label="Ruta" className="mb-2 text-sm">
+    <Vista ancho="angosta">
+      <Migas>
         <Link to="/pacientes" className="text-verde underline-offset-4 hover:underline">
           Pacientes
         </Link>
-      </nav>
-      <h1 className="text-2xl font-semibold text-bosque">Nuevo paciente</h1>
+      </Migas>
+      <TituloVista>Nuevo paciente</TituloVista>
 
       <form
         onSubmit={handleSubmit((d) => guardar(d, 'guardar'))}
         noValidate
-        className="mt-5 flex flex-col gap-5"
+        className="flex flex-col gap-5"
       >
         <CamposPaciente register={register} errors={errors} femenino={femenino} />
 
-        <fieldset className="flex flex-col gap-4 rounded-tarjeta border border-linea bg-white p-5">
+        <fieldset className="flex flex-col gap-4 rounded-tarjeta border border-linea bg-white p-4">
           <legend className="px-1 text-base font-semibold text-bosque">Etiquetas</legend>
           <Controller
             control={control}
@@ -111,7 +112,7 @@ export default function NuevoPaciente() {
         {menor && (
           <fieldset
             aria-label="Datos del tutor"
-            className="flex flex-col gap-4 rounded-tarjeta border border-aji/70 bg-crema p-5"
+            className="flex flex-col gap-4 rounded-tarjeta border border-aji/70 bg-crema p-4"
           >
             <legend className="px-1 text-base font-semibold text-bosque">Tutor</legend>
             <p className="text-sm text-secundario">
@@ -153,7 +154,7 @@ export default function NuevoPaciente() {
           </fieldset>
         )}
 
-        <div className="flex flex-col gap-1 rounded-tarjeta border border-linea bg-white p-5">
+        <div className="flex flex-col gap-1 rounded-tarjeta border border-linea bg-white p-4">
           <label className="inline-flex items-start gap-3 text-sm">
             <input
               type="checkbox"
@@ -209,6 +210,6 @@ export default function NuevoPaciente() {
           </Button>
         </div>
       </form>
-    </section>
+    </Vista>
   )
 }

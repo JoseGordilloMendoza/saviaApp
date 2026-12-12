@@ -11,10 +11,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description `GET alimentos/?q=&estado=&origen=` y `POST alimentos/` (alimento propio). */
+        /** @description `GET alimentos/?q=&estado=&origen=&grupo=` y `POST alimentos/` (alimento propio). */
         get: operations["alimentos_list"];
         put?: never;
-        /** @description `GET alimentos/?q=&estado=&origen=` y `POST alimentos/` (alimento propio). */
+        /** @description `GET alimentos/?q=&estado=&origen=&grupo=` y `POST alimentos/` (alimento propio). */
         post: operations["alimentos_create"];
         delete?: never;
         options?: never;
@@ -53,6 +53,23 @@ export interface paths {
         post?: never;
         /** @description `PUT, DELETE alimentos/{id}/factor-propio/` (FR-054): solo para alimentos comunes. */
         delete: operations["alimentos_factor_propio_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alimentos/grupos/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET alimentos/grupos/`: los grupos que tienen alimentos visibles y cuántos son. */
+        get: operations["alimentos_grupos_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1219,6 +1236,7 @@ export interface components {
             proteinas_g?: number | null;
             /** Format: double */
             carbohidratos_g?: number | null;
+            readonly carbohidratos_aproximados: boolean;
             /** Format: double */
             grasas_g?: number | null;
             /** Format: double */
@@ -1233,6 +1251,11 @@ export interface components {
             crudo_equivalente?: string | null;
             readonly fuente: string;
             readonly origen: string;
+            readonly medidas: {
+                medida: string;
+                /** Format: double */
+                gramos: number;
+            }[];
             version?: number;
         };
         /**
@@ -1412,6 +1435,8 @@ export interface components {
             alimento: string;
             /** Format: double */
             gramos: number;
+            readonly alimento_nombre: string;
+            readonly alimento_estado: string;
         };
         /**
          * @description * `abierta` - Abierta
@@ -1845,6 +1870,7 @@ export interface components {
             proteinas_g?: number | null;
             /** Format: double */
             carbohidratos_g?: number | null;
+            readonly carbohidratos_aproximados?: boolean;
             /** Format: double */
             grasas_g?: number | null;
             /** Format: double */
@@ -1859,6 +1885,11 @@ export interface components {
             crudo_equivalente?: string | null;
             readonly fuente?: string;
             readonly origen?: string;
+            readonly medidas?: {
+                medida: string;
+                /** Format: double */
+                gramos: number;
+            }[];
             version?: number;
         };
         PatchedAntecedentesDieteticos: {
@@ -2404,6 +2435,8 @@ export interface operations {
             query?: {
                 /** @description crudo o cocido */
                 estado?: string;
+                /** @description Grupo de alimentos, sin distinguir mayúsculas */
+                grupo?: string;
                 /** @description comun o propio */
                 origen?: string;
                 /** @description Un número de página dentro del conjunto de resultados paginado. */
@@ -2545,6 +2578,28 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    alimentos_grupos_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        grupo: string;
+                        total: number;
+                    }[];
+                };
             };
         };
     };
