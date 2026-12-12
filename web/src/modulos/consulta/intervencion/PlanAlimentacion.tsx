@@ -4,11 +4,12 @@ import { Printer } from 'lucide-react'
 import { api } from '@/api/cliente'
 import { Campo } from '@/componentes/Campo'
 import { mensajeDe } from '@/componentes/errores'
-import { formatearNumero } from '@/componentes/formato'
+import { formatearNumero, formatearPorciones } from '@/componentes/formato'
 import { cn } from '@/lib/utils'
 import { Provisional } from '../clinicos/ModuloAutoguardado'
 import { useConsulta } from '../clinicos/useConsulta'
 import { Selector, Tarjeta, filas } from '../clinicos/ui'
+import { BuscadorComida, type ComidaElegida } from '../BuscadorComida'
 import { HojaImpresion, type DatosImpresion } from './HojaImpresion'
 import type {
   Adecuacion,
@@ -277,26 +278,10 @@ function Comida({
   editable: boolean
   alCambiar: () => void
 }) {
-  const [texto, setTexto] = useState('')
-  const [gramos, setGramos] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const buscar = useQuery({
-    queryKey: ['alimentos-busqueda', texto],
-    queryFn: () =>
-      api.get<{ results: { id: string; nombre: string; estado: string }[] }>(
-        `alimentos/?q=${encodeURIComponent(texto)}&page_size=8`,
-      ),
-    enabled: editable && texto.trim().length >= 2,
-  })
   const agregar = useMutation({
-    mutationFn: (alimento: string) =>
-      api.post(`comidas/${comida.id}/items/`, {
-        tipo: 'alimento',
-        alimento,
-        cantidad_g: Number(gramos.replace(',', '.')),
-      }),
+    mutationFn: (elegida: ComidaElegida) => api.post(`comidas/${comida.id}/items/`, elegida),
     onSuccess: () => {
-      setTexto('')
       setError(null)
       alCambiar()
     },
@@ -333,39 +318,18 @@ function Comida({
         </tbody>
       </table>
       {editable && (
-        <div className="mt-3 flex flex-wrap items-end gap-2 border-t border-linea pt-3 print:hidden">
-          <Campo
-            etiqueta="Buscar alimento"
-            value={texto}
-            onChange={(e) => setTexto(e.target.value)}
-          />
-          <Campo
-            etiqueta="Peso neto (g)"
-            inputMode="decimal"
-            value={gramos}
-            onChange={(e) => setGramos(e.target.value)}
+        <div className="mt-3 flex flex-col gap-2 border-t border-linea pt-3 print:hidden">
+          <BuscadorComida
+            ocupado={agregar.isPending}
+            agregar={(elegida, alTerminar) => agregar.mutate(elegida, { onSuccess: alTerminar })}
           />
           <button
             type="button"
-            className="h-10 px-2 text-sm text-error"
+            className="self-start px-2 text-sm text-error"
             onClick={() => quitarComida.mutate()}
           >
             Quitar comida
           </button>
-          <ul className="flex w-full flex-wrap gap-2">
-            {(buscar.data?.results ?? []).map((a) => (
-              <li key={a.id}>
-                <button
-                  type="button"
-                  className="h-9 rounded-pildora border border-linea px-3 text-sm disabled:opacity-50"
-                  disabled={!gramos || agregar.isPending}
-                  onClick={() => agregar.mutate(a.id)}
-                >
-                  {a.nombre} ({a.estado})
-                </button>
-              </li>
-            ))}
-          </ul>
           {error && (
             <p role="alert" className="w-full text-sm text-error">
               {error}
@@ -394,9 +358,11 @@ function Fila({
       <td>{g(item.pesos.crudo)}</td>
       <td>{g(item.pesos.cocido)}</td>
       <td>
-        {medida && 'medida' in medida
-          ? `${formatearNumero(medida.cantidad)} ${medida.medida}`
-          : 'sin medida'}
+        {item.tipo === 'receta' && item.porciones != null
+          ? formatearPorciones(item.porciones)
+          : medida && 'medida' in medida
+            ? `${formatearNumero(medida.cantidad)} ${medida.medida}`
+            : 'sin medida'}
       </td>
       <td>
         {item.nutrientes.energia_kcal == null ? '—' : formatearNumero(item.nutrientes.energia_kcal)}

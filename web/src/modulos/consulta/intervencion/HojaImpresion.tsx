@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom'
-import { formatearFecha, formatearNumero } from '@/componentes/formato'
+import { formatearFecha, formatearNumero, formatearPorciones } from '@/componentes/formato'
 import type { Cantidad, ItemPlan, Plan } from './tipos'
 
 /** Respuesta de `GET planes/{id}/impresion/`. */
@@ -87,7 +87,7 @@ export function HojaImpresion({ datos }: { datos: DatosImpresion }) {
                   <tr key={it.id} className="border-t border-linea align-top">
                     <td className="py-0.5 pr-2">
                       {it.nombre}
-                      {it.porciones ? ` (${formatearNumero(it.porciones)} porciones)` : ''}
+                      {it.porciones ? ` (${formatearPorciones(it.porciones)})` : ''}
                     </td>
                     <td>{medidaCasera(it)}</td>
                     <td className="text-right">{gramos(it.pesos.neto)}</td>

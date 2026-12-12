@@ -1,14 +1,22 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Cell, Pie, PieChart, ResponsiveContainer, Sector, Tooltip } from 'recharts'
+import {
+  Cell,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Sector,
+  type PieSectorShapeProps,
+} from 'recharts'
 import { Trash2 } from 'lucide-react'
 import { api } from '@/api/cliente'
 import { Campo } from '@/componentes/Campo'
 import { mensajeDe } from '@/componentes/errores'
-import { formatearNumero } from '@/componentes/formato'
+import { formatearNumero, formatearPorciones } from '@/componentes/formato'
 import { useConsulta } from '../clinicos/useConsulta'
-import { Selector, Tarjeta, filas } from '../clinicos/ui'
-import type { Cantidad, Recordatorio } from './tipos'
+import { Selector, Tarjeta } from '../clinicos/ui'
+import { BuscadorComida, type ComidaElegida } from '../BuscadorComida'
+import type { Cantidad, ItemRecordatorio, Recordatorio } from './tipos'
 
 const TIEMPOS = ['Desayuno', 'Media mañana', 'Almuerzo', 'Media tarde', 'Cena', 'Otro']
 const MACROS: [string, string, string][] = [
@@ -22,19 +30,45 @@ const texto = (c: Cantidad | undefined, decimales: 0 | 1 | 2 = 1) =>
     ? 'no disponible'
     : `${formatearNumero(c.valor, decimales)} ${'unidad' in c ? c.unidad : ''}`.trim()
 
-// Al pasar el cursor, el sector se agranda (FR-058).
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const sectorAgrandado = (props: any) => (
-  <Sector {...props} outerRadius={(props.outerRadius ?? 0) + 8} />
-)
+const cantidadDe = (i: ItemRecordatorio) => {
+  if (i.tipo === 'receta' && i.porciones != null) return formatearPorciones(i.porciones)
+  return i.cantidad_g != null ? `${formatearNumero(i.cantidad_g)} g` : ''
+}
+
+/** Total de kcal en el centro; al señalar un macronutriente, su porcentaje y sus gramos. */
+function CentroDelGrafico({
+  activo,
+  recordatorio,
+}: {
+  activo: (typeof MACROS)[number] | undefined
+  recordatorio: Recordatorio
+}) {
+  const [clave, nombre] = activo ?? []
+  return (
+    <div className="pointer-events-none absolute inset-0 grid place-content-center text-center">
+      <p className="font-heading text-2xl font-semibold text-bosque">
+        {clave
+          ? texto(recordatorio.porcentajes[clave], 0)
+          : texto(recordatorio.totales.energia_kcal, 0)}
+      </p>
+      {clave && (
+        <p className="text-xs text-secundario">
+          {texto(recordatorio.totales[clave])}
+          <br />
+          {nombre}
+        </p>
+      )}
+    </div>
+  )
+}
 
 export function RecordatorioPantalla() {
   const { consultaId } = useConsulta()
   const cliente = useQueryClient()
   const clave = ['recordatorio', consultaId]
   const [tiempo, setTiempo] = useState('Desayuno')
-  const [busqueda, setBusqueda] = useState('')
-  const [gramos, setGramos] = useState('')
+  /** Macronutriente señalado con el cursor o el teclado: su sector se agranda (FR-058). */
+  const [activo, setActivo] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const datos = useQuery({
@@ -42,25 +76,14 @@ export function RecordatorioPantalla() {
     queryFn: () => api.get<Recordatorio>(`consultas/${consultaId}/recordatorio/`),
     refetchOnWindowFocus: false,
   })
-  const resultados = useQuery({
-    queryKey: ['alimentos-busqueda', busqueda],
-    queryFn: () =>
-      api.get<{ results: { id: string; nombre: string; estado: string }[] }>(
-        `alimentos/?q=${encodeURIComponent(busqueda)}&page_size=8`,
-      ),
-    enabled: busqueda.trim().length >= 2,
-  })
   const refrescar = () => cliente.invalidateQueries({ queryKey: clave })
   const agregar = useMutation({
-    mutationFn: (alimento: string) =>
+    mutationFn: (elegida: ComidaElegida) =>
       api.post(`consultas/${consultaId}/recordatorio/items/`, {
         tiempo_comida: tiempo,
-        tipo: 'alimento',
-        alimento,
-        cantidad_g: Number(gramos.replace(',', '.')),
+        ...elegida,
       }),
     onSuccess: () => {
-      setBusqueda('')
       setError(null)
       refrescar()
     },
@@ -93,7 +116,7 @@ export function RecordatorioPantalla() {
   const r = datos.data
   const sector = MACROS.flatMap(([k, nombre, color]) => {
     const p = r.porcentajes[k]
-    return p && p.valor !== null ? [{ nombre, color, valor: p.valor }] : []
+    return p && p.valor !== null ? [{ clave: k, nombre, color, valor: p.valor }] : []
   })
 
   return (
@@ -118,50 +141,19 @@ export function RecordatorioPantalla() {
                 <option key={t}>{t}</option>
               ))}
             </Selector>
-            <Campo
-              etiqueta="Buscar alimento"
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
+            <BuscadorComida
+              ocupado={agregar.isPending}
+              agregar={(elegida, alTerminar) => agregar.mutate(elegida, { onSuccess: alTerminar })}
             />
-            <Campo
-              etiqueta="Peso neto (g)"
-              inputMode="decimal"
-              value={gramos}
-              onChange={(e) => setGramos(e.target.value)}
-            />
-            <ul className="flex flex-col gap-1">
-              {filas(resultados.data).map((a) => (
-                <li key={a.id}>
-                  <button
-                    type="button"
-                    className="w-full rounded-campo px-2 py-1.5 text-left text-sm hover:bg-crema disabled:opacity-50"
-                    disabled={!gramos || agregar.isPending}
-                    onClick={() => agregar.mutate(a.id)}
-                  >
-                    {a.nombre} <span className="text-secundario">({a.estado})</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p className="text-xs text-secundario">
-              Escribe el peso y toca el alimento para agregarlo.
-            </p>
           </div>
         </Tarjeta>
         <Tarjeta titulo="Total del día">
           <p className="text-sm text-tinta">
             Energía: <strong>{texto(r.totales.energia_kcal, 0)}</strong>
           </p>
-          <ul className="mt-2 flex flex-col gap-1 text-sm">
-            {MACROS.map(([k, nombre]) => (
-              <li key={k}>
-                {nombre}: {texto(r.totales[k])} · {texto(r.porcentajes[k])} de la energía
-              </li>
-            ))}
-          </ul>
           {sector.length > 0 ? (
             <div
-              className="mt-3 h-52"
+              className="relative mt-3 h-56"
               role="img"
               aria-label="Reparto de la energía por macronutriente"
             >
@@ -171,23 +163,52 @@ export function RecordatorioPantalla() {
                     data={sector}
                     dataKey="valor"
                     nameKey="nombre"
-                    innerRadius={40}
-                    outerRadius={70}
-                    activeShape={sectorAgrandado}
+                    innerRadius={62}
+                    outerRadius={92}
+                    isAnimationActive={false}
+                    onMouseEnter={(_, i) => setActivo(sector[i].clave)}
+                    onMouseLeave={() => setActivo(null)}
+                    shape={(p: PieSectorShapeProps) => (
+                      <Sector
+                        {...p}
+                        outerRadius={p.outerRadius + (sector[p.index]?.clave === activo ? 10 : 0)}
+                      />
+                    )}
                   >
                     {sector.map((s) => (
-                      <Cell key={s.nombre} fill={s.color} />
+                      <Cell key={s.clave} fill={s.color} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(v) => `${formatearNumero(Number(v), 1)} %`} />
                 </PieChart>
               </ResponsiveContainer>
+              <CentroDelGrafico activo={MACROS.find(([k]) => k === activo)} recordatorio={r} />
             </div>
           ) : (
             <p className="mt-3 text-sm text-secundario">
               Sin gráfico: faltan datos de algún macronutriente (no disponible).
             </p>
           )}
+          <ul className="mt-3 flex flex-col gap-1 text-sm">
+            {MACROS.map(([k, nombre, color]) => (
+              <li key={k}>
+                <button
+                  type="button"
+                  className="flex w-full items-center gap-2 rounded-campo px-2 py-1 text-left outline-none hover:bg-crema focus-visible:ring-2 focus-visible:ring-verde"
+                  onMouseEnter={() => setActivo(k)}
+                  onMouseLeave={() => setActivo(null)}
+                  onFocus={() => setActivo(k)}
+                  onBlur={() => setActivo(null)}
+                >
+                  <span
+                    aria-hidden
+                    className="size-3 shrink-0 rounded-full"
+                    style={{ backgroundColor: color }}
+                  />
+                  {nombre}: {texto(r.totales[k])} · {texto(r.porcentajes[k])} de la energía
+                </button>
+              </li>
+            ))}
+          </ul>
         </Tarjeta>
       </div>
       <Tarjeta titulo="Alimentos registrados">
@@ -199,7 +220,7 @@ export function RecordatorioPantalla() {
               <li key={i.id} className="flex items-center gap-3 py-2 text-sm">
                 <span className="w-28 text-secundario">{i.tiempo_comida}</span>
                 <span className="flex-1">{i.nombre}</span>
-                <span>{i.cantidad_g != null ? `${formatearNumero(i.cantidad_g)} g` : ''}</span>
+                <span>{cantidadDe(i)}</span>
                 <button
                   type="button"
                   aria-label={`Quitar ${i.nombre}`}
