@@ -354,6 +354,46 @@ comparar totales y puntaje con un cálculo aprobado.
 
 ---
 
+## Phase 12: Convergence
+
+**Purpose**: cerrar las diferencias halladas el 2026-12-12 entre [spec.md](spec.md) (incluidas las
+indicaciones de la reunión del 2026-12-04) y el código.
+
+### Ya resuelto
+
+- [X] T145 Restaurar las pruebas de `backend/tests/api/test_clinicos.py`, dañadas en el repositorio, según la constitución (flujo de trabajo)
+- [X] T146 [US5] Imprimir en A4 la dieta completa, con nombres y todos los días, sin la columna privada, en `web/src/modulos/consulta/intervencion/HojaImpresion.tsx` per FR-039 (partial)
+- [X] T147 [US7] Reorganizar la frecuencia de consumo en nueve grupos con encabezado, subgrupos sin calificar y fila del IAS resaltada, en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` per FR-029 (partial)
+- [X] T148 [US2] Completar los campos de estilo de vida en `web/src/modulos/consulta/clinicos/EstiloVida.tsx` per FR-020 (partial)
+- [X] T149 [US2] Describir cada nivel de actividad y registrar actividades por filas con aviso de horas en `web/src/modulos/consulta/clinicos/ActividadFisica.tsx` per FR-021 (partial)
+- [X] T150 [US2] Mostrar en el resumen las medidas y la dieta vigente, en `backend/consultas/resumen.py` y `web/src/modulos/consulta/clinicos/Resumen.tsx` per FR-012 (partial; la fase queda en T160)
+
+### Indicaciones de la reunión
+
+- [ ] T151 [US2] Ordenar la historia clínica: motivo, cirugías, antecedentes personales, familiares y condición actual, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016 (contradicts)
+- [ ] T152 [US2] Elegir el parentesco de una lista, guardar solo filas completas y poder agregar a las sugerencias lo que no está, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016, FR-017 y US2/AC5 (partial)
+- [ ] T153 [US7] Agregar recetas por porciones al recordatorio en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-027 (missing; T130 figuraba hecha)
+- [ ] T154 [US7] Mostrar las kcal y, sobre cada sector, porcentaje y gramos, en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-058 (partial)
+- [ ] T155 [US5] Agregar recetas al plan desde la pantalla, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 y FR-049 (missing)
+- [ ] T156 [US2] Abrir las notas en una ventana grande desde un ícono, en `web/src/modulos/consulta/NotaRica.tsx` per FR-014 (partial)
+- [ ] T157 [P] Usar íconos más grandes, de color y representativos (balanza en mediciones) en `web/src/modulos/consulta/modulos.ts` y sus menús, según la sesión 2026-12-04 (partial; T139 figuraba hecha)
+- [ ] T158 [P] Dibujar el cronómetro como un reloj en `web/src/modulos/consulta/Cronometro.tsx`, según la sesión 2026-12-04 (missing)
+
+### Faltantes anotados, sin implementar todavía
+
+- [ ] T159 ⛔ BLOQUEADA (P-02) Cargar la tabla de puntos del IAS en `backend/nutricion/datos/ias_reglas.json` y mostrar adecuado o no adecuado per FR-030
+- [ ] T160 ⛔ BLOQUEADA (sin fórmula) Definir con la clienta la fase (déficit, superávit o balance) y mostrarla en el resumen per FR-012
+- [ ] T161 ⛔ BLOQUEADA (P-03) Factores de actividad distintos por sexo y descripciones de los niveles intermedios en `backend/nutricion/datos/factores_actividad.csv` per FR-021
+- [ ] T162 [US6] Crear la pantalla de cambio de contraseña de la app en `mobile/lib/pantallas/` per FR-003 (missing)
+- [ ] T163 Guardar el historial de `ItemPlan`, `ComidaPlan`, `IngredienteReceta`, `FactorPropio`, `MedidaCasera` y `EquivalenciaMedida` per FR-004 (partial)
+- [ ] T164 [US1] Ofrecer en el listado iniciar consulta, agendar y archivar, y mostrar la foto, en `web/src/modulos/pacientes/Listado.tsx` per FR-008 (partial)
+- [ ] T165 [US1] Mostrar la edad en años y meses a toda edad en `web/src/modulos/pacientes/edad.ts` per FR-006 (partial)
+- [ ] T166 Crear las pantallas de estructura de Base de datos · Suplementos, Medicamentos y Ejercicios per FR-049 (missing; T109 figuraba hecha)
+- [ ] T167 [US6] Completar el porcentaje de rendimiento de la base común y permitir registrarlo en alimentos comunes per FR-040 (partial)
+- [ ] T168 Añadir `importar_alimentos` e `importar_medidas` a `docs/despliegue.md` (partial)
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
