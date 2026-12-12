@@ -187,10 +187,25 @@ export interface ResumenConsulta {
     factor: { valor: number | null; provisional?: boolean } | null
     horas: number | null
   }
-  antropometria: unknown
-  intervencion: unknown
+  antropometria: {
+    talla: Dato
+    cintura_medida: Dato
+    imc: Dato & { clasificacion?: string }
+    cintura: Dato & { riesgo?: string }
+    porcentaje_grasa: Dato & { clasificacion?: string | null; provisional?: boolean }
+  } | null
+  /** La dieta vigente, como promedio diario del plan publicado. */
+  intervencion: {
+    publicado_en: string
+    dias: number
+    promedio_diario: Record<'energia_kcal' | Macronutriente, Dato>
+    porcentajes: Record<Macronutriente, Dato>
+  } | null
   actividad_reciente: unknown
 }
+
+type Dato = { valor: number | null; unidad?: string; motivo?: string }
+type Macronutriente = 'proteinas_g' | 'carbohidratos_g' | 'grasas_g'
 
 /** Los minutos de las curvas (FR-055); falta confirmar si el último es 180 (P-07). */
 export const MINUTOS_CURVA = ['0', '30', '60', '120', '190'] as const
