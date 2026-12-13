@@ -80,6 +80,11 @@ void main() {
     expect(textoMedida({'medida': 'taza', 'cantidad': 1.5}), '1.5 taza');
   });
 
+  test('las fechas se leen como día/mes/año', () {
+    expect(fechaVisible(DateTime(2026, 3, 5)), '05/03/2026');
+    expect(fechaIso(DateTime(2026, 3, 5)), '2026-03-05');
+  });
+
   test('la sesión decide la pantalla', () {
     expect(redirigirSegunSesion(const SesionAnonima(), '/dieta'), '/ingreso');
     expect(redirigirSegunSesion(const SesionAnonima(), '/recuperar'), isNull);
