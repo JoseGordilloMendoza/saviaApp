@@ -397,9 +397,9 @@ indicaciones de la reunión del 2026-12-04) y el código.
 Los mockups sirven de referencia; si difieren, rigen [spec.md](spec.md) y las indicaciones de la
 clienta.
 
-- [ ] T169 [P] Escribir con tildes y «ñ» los motivos de dato faltante en `web/src/componentes/ValorCalculado.tsx` per FR-023 (partial)
-- [ ] T170 [P] Usar coma decimal en el borrador del diagnóstico PES en `backend/nutricion/calculos/diagnostico.py` per FR-034 (partial)
-- [ ] T171 [P] [US6] Mostrar como día/mes/año la fecha de la dieta del día en `mobile/lib/pantallas/dieta_dia.dart` per FR-041 (partial)
+- [X] T169 [P] Escribir con tildes y «ñ» los motivos de dato faltante en `web/src/componentes/ValorCalculado.tsx` per FR-023 (partial)
+- [X] T170 [P] Usar coma decimal en el borrador del diagnóstico PES en `backend/nutricion/calculos/diagnostico.py` per FR-034 (partial)
+- [X] T171 [P] [US6] Mostrar como día/mes/año la fecha de la dieta del día en `mobile/lib/pantallas/dieta_dia.dart` per FR-041 (partial)
 - [ ] T172 Construir el Inicio con los datos de la cuenta, accesos, cifras de pacientes y citas de hoy en `web/src/modulos/inicio/Inicio.tsx`, según `contracts/pantallas.md` (missing)
 - [ ] T173 Crear las pantallas de estructura de Catálogos y Complementos según `contracts/pantallas.md` (missing; T109 figuraba hecha)
 - [ ] T174 Llevar a Configuración el ajuste del semáforo, que hoy solo está al final del plan, según `contracts/pantallas.md` (partial)
