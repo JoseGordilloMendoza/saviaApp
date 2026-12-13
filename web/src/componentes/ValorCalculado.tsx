@@ -17,19 +17,28 @@ interface Props {
   className?: string
 }
 
-const MOTIVOS_FALTA: Record<string, string> = {
+/** Motivos que no se leen bien con solo cambiar los guiones bajos (tildes, «ñ», artículos). */
+const MOTIVOS: Record<string, string> = {
   falta_peso: 'Falta el peso',
   falta_talla: 'Falta la talla',
   falta_edad: 'Falta la fecha de nacimiento',
   falta_sexo: 'Falta el sexo',
   falta_cintura: 'Falta la cintura',
   falta_cadera: 'Falta la cadera',
+  falta_muneca: 'Falta la muñeca',
+  falta_peso_usual: 'Falta el peso usual',
+  falta_peso_inicial: 'Falta el peso inicial',
+  falta_peso_maximo: 'Falta el peso máximo',
+  falta_peso_minimo: 'Falta el peso mínimo',
+  falta_porcentaje_grasa: 'Falta el porcentaje de grasa',
+  falta_nivel: 'Falta el nivel de actividad',
+  elige_un_metodo: 'Elige un método',
 }
 
 /** Convierte el motivo de la API en un texto para la persona. */
 export function textoMotivo(motivo: string | null | undefined): string {
   if (!motivo || motivo === 'pendiente_definicion') return 'Pendiente de definición'
-  if (MOTIVOS_FALTA[motivo]) return MOTIVOS_FALTA[motivo]
+  if (MOTIVOS[motivo]) return MOTIVOS[motivo]
   const legible = motivo.replace(/_/g, ' ').trim()
   // «falta talla» → «Falta talla»
   return legible.charAt(0).toUpperCase() + legible.slice(1)
