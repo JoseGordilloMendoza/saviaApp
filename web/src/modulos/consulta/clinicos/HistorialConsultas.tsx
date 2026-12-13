@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '@/api/cliente'
+import { formatearFecha } from '@/componentes/formato'
 import { useConsulta } from './useConsulta'
 import { filas } from './ui'
 
@@ -37,7 +38,7 @@ export function HistorialConsultas() {
       >
         {items.map((c) => (
           <option key={c.id} value={c.id}>
-            {c.numero} · {c.fecha}
+            {c.numero} · {formatearFecha(c.fecha)}
           </option>
         ))}
       </select>

@@ -169,6 +169,9 @@ describe('marco de la consulta', () => {
       'POST auth/renovar/': { cuerpo: { acceso: 'a', renovacion: 'r' } },
       'GET auth/yo/': { cuerpo: usuario },
       'GET consultas/c1/': { cuerpo: consulta },
+      'GET pacientes/p1/consultas/': {
+        cuerpo: [consulta, { ...consulta, id: 'c0', numero: 2, fecha: '2026-11-05' }],
+      },
       'POST consultas/c1/terminar/': {
         cuerpo: {
           ...consulta,
@@ -202,6 +205,12 @@ describe('marco de la consulta', () => {
     expect(screen.getAllByText('En desarrollo').length).toBeGreaterThan(0)
     for (const campo of screen.getAllByRole('textbox', { name: /Campo/ }))
       expect(campo).toBeDisabled()
+  })
+
+  it('el selector de consultas escribe las fechas como día/mes/año', async () => {
+    montar('/consulta/c1/evaluacion/signos-vitales')
+    expect(await screen.findByRole('option', { name: '3 · 10/12/2026' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: '2 · 05/11/2026' })).toBeInTheDocument()
   })
 
   it('la columna derecha muestra el cronómetro y permite terminar la consulta', async () => {
