@@ -9,18 +9,8 @@ import { PanelLateral } from '@/componentes/PanelLateral'
 import { Button } from '@/components/ui/button'
 import { Selector, Tarjeta, filas } from '../consulta/clinicos/ui'
 import { TituloVista, Vista } from '@/componentes/Vista'
+import type { Cita } from './citas'
 
-interface Cita {
-  id: string
-  paciente: string
-  paciente_nombre: string
-  paciente_edad: { anios: number; meses: number }
-  inicio: string
-  fin: string
-  nota: string
-  version: number
-  cruces?: Cita[]
-}
 interface PacienteFila {
   id: string
   nombre_completo: string
