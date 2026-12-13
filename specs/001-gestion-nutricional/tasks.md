@@ -413,6 +413,16 @@ clienta.
 - [ ] T182 [P] [US6] Acercar el inicio y la dieta del día de la app a los mockups, sin las secciones de progreso ni de fotos, per FR-041 (partial)
 
 
+### Verificación del flujo completo (2026-12-13)
+
+Recorrido del portal y de la app sobre una base nueva con datos ficticios.
+
+- [X] T183 [US1] Mantener a la vista la contraseña temporal al crear la cuenta de la app, en `web/src/modulos/pacientes/Expediente.tsx` per FR-002 (contradicts)
+- [X] T184 [US2] Mostrar como día/mes/año las fechas de los exámenes y del selector de consultas, en `web/src/modulos/consulta/clinicos/` (partial)
+- [ ] T185 [US6] Mostrar en la dieta de la app las porciones de cada receta en lugar de pesos vacíos, en `mobile/lib/pantallas/dieta_dia.dart` per FR-041 (partial)
+- [ ] T186 [US4] Poner primero en la búsqueda de alimentos los que empiezan por lo escrito; hoy "arroz" ofrece antes un alimento infantil (partial)
+
+
 ---
 
 ## Dependencies & Execution Order
