@@ -166,6 +166,127 @@ void main() {
     expect(find.text('1.5 porciones'), findsOneWidget);
   });
 
+  testWidgets(
+    'dieta permite elegir días de la semana sin mostrar progreso ni fotos',
+    (tester) async {
+      await montar(tester, 'paciente', {
+        'GET app/pacientes/': (
+          200,
+          [
+            {'id': 'p1', 'nombres': 'Ana', 'apellidos': 'Prueba'},
+          ],
+        ),
+        'GET app/pacientes/p1/inicio/': (
+          200,
+          {
+            'paciente': {'id': 'p1', 'nombres': 'Ana'},
+            'nutricionista': {'nombres': 'Dra. Rosa'},
+            'tiene_plan': true,
+          },
+        ),
+        'GET app/pacientes/p1/dieta/': (
+          200,
+          {
+            'comidas': [
+              {
+                'tiempo_comida': 'Almuerzo',
+                'items': [
+                  {
+                    'id': 'i1',
+                    'nombre': 'Sopa',
+                    'tipo': 'receta',
+                    'porciones': 2,
+                  },
+                ],
+              },
+            ],
+          },
+        ),
+      });
+      await tester.tap(find.text('Dieta'));
+      await tester.pumpAndSettle();
+      final hoy = DateTime.now();
+      final lunes = DateTime(
+        hoy.year,
+        hoy.month,
+        hoy.day,
+      ).subtract(Duration(days: hoy.weekday - 1));
+      final elegido = hoy.weekday == 1
+          ? lunes.add(const Duration(days: 1))
+          : lunes;
+      await tester.tap(find.byKey(ValueKey('dia-${fechaIso(elegido)}')));
+      await tester.pumpAndSettle();
+      expect(find.text('2 porciones'), findsOneWidget);
+      expect(find.text('Progreso'), findsNothing);
+      expect(find.text('Mis fotos'), findsNothing);
+    },
+  );
+
+  testWidgets('inicio muestra la cita real y abre la dieta', (tester) async {
+    await montar(tester, 'paciente', {
+      'GET app/pacientes/': (
+        200,
+        [
+          {'id': 'p1', 'nombres': 'Ana', 'apellidos': 'Prueba'},
+        ],
+      ),
+      'GET app/pacientes/p1/inicio/': (
+        200,
+        {
+          'paciente': {'id': 'p1', 'nombres': 'Ana'},
+          'nutricionista': {'nombres': 'Dra. Rosa', 'contacto': 'consultorio'},
+          'proxima_cita': {'inicio': '2026-12-30T10:30:00-05:00'},
+          'tiene_plan': true,
+        },
+      ),
+      'GET app/pacientes/p1/dieta/': (200, {'comidas': <Object>[]}),
+    });
+    final fecha = DateTime.parse('2026-12-30T10:30:00-05:00').toLocal();
+    final hora =
+        '${fecha.hour.toString().padLeft(2, '0')}:'
+        '${fecha.minute.toString().padLeft(2, '0')}';
+    expect(find.text('Hola, Ana'), findsOneWidget);
+    expect(find.textContaining(hora), findsOneWidget);
+    expect(find.text('Progreso'), findsNothing);
+    expect(find.text('Mis fotos'), findsNothing);
+    await tester.tap(find.text('Dieta de hoy'));
+    await tester.pumpAndSettle();
+    expect(find.text('Este día no tiene comidas.'), findsOneWidget);
+  });
+
+  testWidgets('dieta muestra el error y permite reintentar', (tester) async {
+    await montar(tester, 'paciente', {
+      'GET app/pacientes/': (
+        200,
+        [
+          {'id': 'p1', 'nombres': 'Ana', 'apellidos': 'Prueba'},
+        ],
+      ),
+      'GET app/pacientes/p1/inicio/': (
+        200,
+        {
+          'paciente': {'id': 'p1', 'nombres': 'Ana'},
+          'nutricionista': {'nombres': 'Dra. Rosa'},
+          'tiene_plan': true,
+        },
+      ),
+      'GET app/pacientes/p1/dieta/': (
+        500,
+        {
+          'codigo': 'error',
+          'mensaje': 'No se pudo cargar la dieta',
+          'campos': {},
+        },
+      ),
+    });
+    await tester.tap(find.text('Dieta'));
+    await tester.pumpAndSettle();
+    expect(find.text('No se pudo cargar la dieta'), findsOneWidget);
+    await tester.tap(find.text('Reintentar'));
+    await tester.pumpAndSettle();
+    expect(find.text('No se pudo cargar la dieta'), findsOneWidget);
+  });
+
   test('la sesión decide la pantalla', () {
     expect(redirigirSegunSesion(const SesionAnonima(), '/dieta'), '/ingreso');
     expect(redirigirSegunSesion(const SesionAnonima(), '/recuperar'), isNull);

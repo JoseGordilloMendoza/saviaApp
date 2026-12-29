@@ -410,7 +410,7 @@ clienta.
 - [x] T179 [US8] Presentar la agenda como cuadrícula por día y hora en `web/src/modulos/agenda/Agenda.tsx` per FR-010
 - [x] T180 [US5] Incluir la especialidad y el contacto de la nutricionista en la dieta impresa, en `web/src/modulos/consulta/intervencion/HojaImpresion.tsx` per FR-039
 - [X] T181 [P] Dar más elementos visuales (tarjetas, íconos y gráficos) a las pantallas que hoy son solo texto y números, empezando por el resumen y las mediciones, según la sesión 2026-12-04
-- [ ] T182 [P] [US6] Acercar el inicio y la dieta del día de la app a los mockups, sin las secciones de progreso ni de fotos, per FR-041 (partial)
+- [X] T182 [P] [US6] Acercar el inicio y la dieta del día de la app a los mockups, sin las secciones de progreso ni de fotos, per FR-041
 
 
 ### Verificación del flujo completo (2026-12-13)
