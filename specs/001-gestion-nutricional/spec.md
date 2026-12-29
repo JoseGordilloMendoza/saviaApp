@@ -332,13 +332,15 @@ comparar totales y puntaje con un cálculo aprobado.
 
 ---
 
-### User Story 8 - Agendar citas (Priority: P2)
+### User Story 8 - Agendar citas y consultar el Inicio web (Priority: P2)
 
-La nutricionista programa y revisa citas por día y hora.
+La nutricionista programa y revisa citas por día y hora. Al ingresar al portal, consulta las
+citas del día desde Inicio y puede acceder a Agenda y Pacientes.
 
 **Why this priority**: Organiza su trabajo y apoya el seguimiento periódico.
 
-**Independent Test**: Crear, mover y consultar citas de pacientes de prueba.
+**Independent Test**: Crear, mover y consultar citas de pacientes de prueba. Ingresar con dos
+cuentas de nutricionista y comprobar que cada Inicio muestra solo las citas de su espacio.
 
 **Acceptance Scenarios**:
 
@@ -348,6 +350,17 @@ La nutricionista programa y revisa citas por día y hora.
    disponibles.
 3. **Dado** un horario ocupado, **Cuando** agenda otra cita que se cruza, **Entonces** el sistema
    advierte el cruce antes de guardar.
+4. **Dada** una nutricionista autenticada con citas para hoy, **Cuando** abre Inicio,
+   **Entonces** ve un saludo con su nombre y las citas de su espacio para la fecha actual de Lima,
+   ordenadas por hora de inicio, con hora y nombre del paciente.
+5. **Dadas** citas de otra nutricionista o de otra fecha, **Cuando** abre Inicio, **Entonces** esas
+   citas no aparecen en el resumen.
+6. **Dado** que no tiene citas hoy, **Cuando** abre Inicio, **Entonces** ve un mensaje que indica
+   que no hay citas para hoy y puede acceder a Agenda y Pacientes.
+7. **Dado** que la información está cargando, **Cuando** abre Inicio, **Entonces** ve un indicador
+   de carga. Si falla la conexión, ve un mensaje comprensible y puede reintentar.
+8. **Dado** que está en Inicio, **Cuando** elige Agenda o Pacientes, **Entonces** se abre la
+   sección correspondiente.
 
 ---
 
@@ -684,6 +697,11 @@ y que no llega al paciente sin aprobación.
   cualquier consulta anterior. Confirmado por la clienta el 2026-12-04.
 - **FR-051**: Solo un administrador MUST poder crear cuentas de nutricionista; no habrá registro
   público. El administrador MUST NOT ver ni modificar datos de pacientes.
+- **FR-058**: Inicio del portal MUST saludar a la nutricionista autenticada y mostrar únicamente
+  las citas de su espacio cuya hora de inicio corresponda al día actual en Lima. MUST ordenarlas
+  por hora de inicio y mostrar la hora y el nombre del paciente. MUST ofrecer acceso a Agenda y
+  Pacientes, indicar cuando no hay citas y mostrar estados de carga y error con opción de reintento.
+  Los permisos de acceso a las citas MUST verificarse en el servidor según FR-001.
 
 ### Datos personales: uso y acceso
 
@@ -693,6 +711,7 @@ de 18 años, donde dice "paciente" accede su tutor y no el menor.
 | Dato | Para qué se usa | Quién puede verlo |
 |---|---|---|
 | Identificación y contacto, incluido DNI | Identificar y contactar | Nutricionista y paciente |
+| Nombre del paciente y horario de la cita en Inicio | Mostrar la agenda del día | Nutricionista responsable |
 | Nombres, DNI, parentesco, contacto y consentimiento del tutor | Identificar al responsable del menor | Nutricionista y tutor |
 | Foto de perfil y fotos corporales o de comidas | Identificar y seguir avances | Nutricionista y paciente |
 | Historia clínica, antecedentes familiares, signos, medicamentos y exámenes | Evaluar la salud | Nutricionista; el paciente, lo que se muestre en la app |
@@ -754,6 +773,9 @@ Los tiempos son metas iniciales que el equipo debe validar.
   responde en 2 segundos o menos.
 - **SC-010**: Disponibilidad mensual de 99,9 %, pérdida máxima de 15 minutos de datos y
   recuperación en 4 horas o menos.
+- **SC-011**: En los casos de prueba de Inicio, el 100 % de las citas mostradas corresponde al
+  espacio de la nutricionista y al día actual en Lima. Los casos sin citas, de carga, de error y
+  de navegación cumplen los escenarios de aceptación de la historia 8.
 
 ## Assumptions
 

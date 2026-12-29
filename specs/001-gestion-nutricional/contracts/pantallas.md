@@ -14,7 +14,7 @@ Referencia visual: mockups de Figma revisados con la clienta. Estados de cada pa
 | Pantalla | Estado | Requisitos |
 |---|---|---|
 | Ingreso, recuperar y cambiar contraseña | Funcional | FR-003 |
-| Inicio | Funcional | — |
+| Inicio | Funcional prevista, pendiente de implementación | FR-058, FR-001, FR-010 |
 | Listado de pacientes | Funcional (cumplimiento "sin datos") | FR-008, FR-009 |
 | Nuevo paciente y expediente | Funcional | FR-006, FR-007, FR-053 |
 | Agenda | Funcional | FR-010 |
@@ -45,6 +45,18 @@ Referencia visual: mockups de Figma revisados con la clienta. Estados de cada pa
 Elementos comunes de toda pantalla de consulta: menú lateral de íconos que se despliega al
 pasar el cursor; columna derecha con cronómetro (hora de inicio y tiempo transcurrido), botón
 "Terminar consulta", nota permanente y nota de la consulta; indicador de guardado.
+
+### Inicio del portal
+
+- Saluda a la nutricionista autenticada por su nombre.
+- Muestra las citas de su espacio para el día actual en Lima, ordenadas por hora de inicio, con
+  hora y nombre del paciente. El servidor verifica el acceso al espacio.
+- Ofrece acceso a Agenda y Pacientes. Si no hay citas hoy, muestra un mensaje claro y conserva
+  ambos accesos.
+- Durante la carga muestra un indicador. Si falla la conexión, muestra un mensaje y permite
+  reintentar.
+- Mantiene el diseño visual del portal. Los escenarios de aceptación están en la historia 8 de
+  [spec.md](../spec.md).
 
 ## App del paciente o tutor
 

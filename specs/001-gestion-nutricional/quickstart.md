@@ -79,3 +79,25 @@ Pendiente al aplicar las migraciones nuevas en Supabase: volver a revisar el ase
 nueva debe nacer con RLS activo (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY`) o la clave pública
 podría leerla. Hoy la base solo tiene las tablas de las primeras migraciones.
 
+### Validar Inicio web (FR-058, SC-011)
+
+Con la API y el portal en marcha, ingresar como nutricionista y abrir Inicio. Crear citas para hoy
+y para otro día desde Agenda. Inicio debe mostrar el saludo y solo las citas de hoy en Lima,
+ordenadas por hora. Repetir con otra nutricionista y comprobar que los datos se mantienen separados.
+
+Comprobar un día sin citas, la navegación a Agenda y Pacientes, y la recuperación al restablecer la
+conexión después de un error. Las pruebas automatizadas del portal deben cubrir también carga y
+paginación. Ejecutar las comprobaciones del portal desde la raíz del repositorio.
+
+```powershell
+npm.cmd --prefix web test
+npm.cmd --prefix web run lint
+npm.cmd --prefix web run build
+```
+
+Para verificar el aislamiento de la API, ejecutar desde `backend` las pruebas de citas.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/api/test_citas.py -q
+```
+

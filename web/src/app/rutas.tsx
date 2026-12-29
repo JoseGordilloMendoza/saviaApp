@@ -10,6 +10,7 @@ import Ingreso from './sesion/Ingreso'
 import Recuperar from './sesion/Recuperar'
 import { RutaProtegida } from './sesion/RutaProtegida'
 import Agenda from '@/modulos/agenda/Agenda'
+import Inicio from '@/modulos/inicio/Inicio'
 import AlimentosBase from '@/modulos/base-datos/Alimentos'
 import ExamenesBase from '@/modulos/base-datos/Examenes'
 import MarcoBaseDatos from '@/modulos/base-datos/MarcoBaseDatos'
@@ -43,15 +44,7 @@ export const rutas: RouteObject[] = [
           {
             element: <Diseno />,
             children: [
-              {
-                index: true,
-                element: (
-                  <PaginaEnConstruccion
-                    titulo="Inicio"
-                    detalle="Aquí verás tu resumen del día cuando estén listos pacientes y agenda."
-                  />
-                ),
-              },
+              { index: true, element: <Inicio /> },
               { path: 'pacientes', element: <Listado /> },
               { path: 'pacientes/nuevo', element: <NuevoPaciente /> },
               { path: 'pacientes/:pacienteId', element: <Expediente /> },

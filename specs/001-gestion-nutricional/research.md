@@ -175,3 +175,12 @@ porque pueden cambiar.
 - **Decisión**: zona horaria America/Lima; fechas en formato dd/mm/aaaa; decimales con coma en
   pantalla y punto en la API; talla en cm con un decimal; peso en kg con un decimal; energía en
   kcal.
+
+## R-20. Inicio del portal
+
+- **Decisión**: reutilizar el listado autenticado de citas con `desde` y `hasta` iguales a la fecha
+  actual en Lima. Recorrer las páginas de resultados y mostrar hora y paciente en orden de inicio.
+- **Razón**: la agenda ya filtra por espacio y fecha en el servidor. La vista puede usar la sesión
+  y los componentes del portal sin añadir datos ni permisos nuevos.
+- **Alternativas**: crear un endpoint de resumen específico añadiría otra ruta y pruebas de permisos
+  para los mismos datos. Se podrá evaluar si el volumen o el rendimiento lo requieren.

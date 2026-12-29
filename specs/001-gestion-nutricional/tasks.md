@@ -334,7 +334,8 @@ comparar totales y puntaje con un cálculo aprobado.
 - [X] T134 [US8] Crear `Cita` (`paciente`, `inicio`, `fin`, `nota`, con historial) y los endpoints `citas/` con filtros `desde`/`hasta`, y registrarlos en `backend/tests/aislamiento/endpoints.py`, en `backend/pacientes/citas.py`
 - [X] T135 [US8] Crear la agenda por día y semana con nombre y edad en cada cita, navegación a fechas pasadas y aviso de cruce antes de guardar, en `web/src/modulos/agenda/Agenda.tsx`
 
-**Checkpoint**: All user stories should now be independently functional
+**Checkpoint**: Agenda funcional. El Inicio del portal se completa en la ampliación de US8
+de la fase 12.
 
 ---
 
@@ -354,6 +355,31 @@ comparar totales y puntaje con un cálculo aprobado.
 
 ---
 
+## Phase 12: Ampliación de User Story 8 - Inicio web (FR-058, SC-011)
+
+**Goal**: Reemplazar el marcador de Inicio por el saludo y las citas de hoy del espacio privado,
+con accesos a Agenda y Pacientes y estados de carga, ausencia de citas y error.
+
+**Independent Test**: Ingresar con dos nutricionistas y comprobar el resumen de cada una para la
+fecha actual en Lima, incluyendo días sin citas y recuperación tras un error.
+
+### Tests for Inicio web
+
+- [X] T145 [P] [US8] Ampliar las pruebas de `GET citas/` para dos nutricionistas, filtros inclusivos del día y límites de fecha en Lima, en `backend/tests/api/test_citas.py`.
+- [X] T146 [P] [US8] Crear pruebas de Inicio con sesión y API simuladas para saludo, citas del día, paginación, ausencia de citas, carga, error, reintento y navegación a Agenda y Pacientes, en `web/tests/inicio.test.tsx`.
+
+### Implementation for Inicio web
+
+- [X] T147 [US8] Crear la consulta de citas del día en `web/src/modulos/inicio/citasDia.ts`: usar la API autenticada, recorrer todas las páginas, calcular la fecha en America/Lima y actualizarla al volver a Inicio o cambiar el día; incluir usuario y fecha en la clave de caché.
+- [X] T148 [US8] Crear `web/src/modulos/inicio/Inicio.tsx` con saludo desde la sesión, citas ordenadas por inicio con hora de Lima y nombre del paciente, accesos a Agenda y Pacientes, y estados de carga, vacío y error con reintento. Reutilizar el diseño visual del portal.
+- [X] T149 [US8] Conectar la vista Inicio a la ruta índice en `web/src/app/rutas.tsx` y retirar el marcador provisional de esa ruta.
+- [X] T150 [US8] Validar FR-058 y SC-011 ejecutando `backend/tests/api/test_citas.py` y `web/tests/inicio.test.tsx`, las pruebas completas, lint y build del portal según `specs/001-gestion-nutricional/quickstart.md`.
+
+**Checkpoint**: Inicio muestra solo las citas del espacio y del día en Lima. La navegación y los
+estados de la pantalla pasan sus pruebas.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
@@ -362,6 +388,8 @@ comparar totales y puntaje con un cálculo aprobado.
 - **Foundational (Phase 2)**: depende de Setup y bloquea todas las historias.
 - **Historias (Phase 3 a 10)**: dependen de Foundational.
 - **Polish (Phase 11)**: depende de las historias que se vayan a entregar.
+- **Ampliación US8 (Phase 12)**: reutiliza la agenda y la sesión existentes. T145 y T146 pueden
+  avanzar en paralelo, seguidas de T147, T148, T149 y T150.
 
 ### User Story Dependencies
 
@@ -388,6 +416,8 @@ Foundational ─┬─ US1 Pacientes ─┬─ US2 Consulta ─ US3 Mediciones
 - Las tareas ⛔ no impiden cerrar una historia: la pantalla muestra "Pendiente de definición".
 
 ### Parallel Opportunities
+
+- Inicio web: T145 y T146 se escriben en archivos distintos y pueden avanzar en paralelo.
 
 - Setup: T003 a T008 en paralelo.
 - Foundational: T020, T021, T024, T028 y el bloque del portal (T031 a T036) y de la app (T038)

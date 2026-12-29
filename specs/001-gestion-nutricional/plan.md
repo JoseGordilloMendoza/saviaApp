@@ -75,6 +75,27 @@ nutricionista, unas 35 pantallas web (10 solo de estructura) y 6 pantallas de ap
 
 **Resultado**: pasa con dos desvíos justificados. Re-evaluado tras la fase 1: sin cambios.
 
+## Diseño del Inicio web (FR-058, SC-011)
+
+El portal reemplazará el marcador de Inicio por una vista de solo lectura. Reutilizará la sesión,
+los componentes visuales y la API de citas existentes. La historia 8 cubre la vista y la agenda.
+
+1. Crear una vista de Inicio y conectarla a la ruta índice en `web/src/app/rutas.tsx`. Obtener el
+   nombre de la nutricionista de la sesión y ofrecer enlaces a `/agenda` y `/pacientes`.
+2. Consultar `GET citas/?desde=AAAA-MM-DD&hasta=AAAA-MM-DD` para el día actual en
+   `America/Lima`. Recorrer las páginas de resultados para incluir todas las citas del día.
+   Formatear las horas en Lima y ordenar por inicio. Mostrar hora y nombre del paciente.
+3. Usar la consulta autenticada del portal y el filtrado de espacio del servidor. Incluir la
+   identidad y la fecha en la clave de caché. Actualizar la fecha al volver a la vista y al cambiar
+   el día en Lima. Mostrar carga, ausencia de citas y error con reintento.
+4. Probar la vista con datos simulados para citas de hoy, fechas ajenas, varias páginas, día vacío,
+   carga, error, reintento y navegación. Verificar el aislamiento en las pruebas de API con dos
+   nutricionistas y filtros del día. Ejecutar las pruebas, lint y compilación del portal.
+
+No se requieren modelos, migraciones ni endpoints nuevos. La API existente conserva la autoridad
+sobre los permisos de acceso. La revisión de la constitución mantiene los principios I y II mediante
+la autorización del servidor y los datos mínimos. Los demás principios conservan el diseño previo.
+
 ## Project Structure
 
 ### Documentation (this feature)

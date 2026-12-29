@@ -1,6 +1,7 @@
 """Agenda: cruces sin bloquear, citas pasadas conservadas y aislamiento entre espacios."""
 
-from datetime import timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from django.utils import timezone
 
@@ -80,6 +81,19 @@ def test_otra_nutricionista_no_ve_ni_toca_las_citas(espacio_a, espacio_b):
     cita = _crear(espacio_a, _hora()).data["id"]
     assert all(c["id"] != cita for c in espacio_b.cliente.get("/api/v1/citas/").data["results"])
     assert espacio_b.cliente.delete(f"/api/v1/citas/{cita}/").status_code == 404
+
+
+def test_inicio_filtra_dia_de_lima_y_espacio(espacio_a, espacio_b):
+    zona = ZoneInfo("America/Lima")
+    inicio = datetime(2026, 12, 10, tzinfo=zona)
+    primera = _crear(espacio_a, inicio).data["id"]
+    ultima = _crear(espacio_a, inicio + timedelta(hours=23, minutes=59)).data["id"]
+    _crear(espacio_a, inicio - timedelta(minutes=1))
+    _crear(espacio_a, inicio + timedelta(days=1))
+    _crear(espacio_b, inicio + timedelta(hours=12))
+    respuesta = espacio_a.cliente.get("/api/v1/citas/?desde=2026-12-10&hasta=2026-12-10")
+    assert respuesta.status_code == 200
+    assert [c["id"] for c in respuesta.data["results"]] == [primera, ultima]
 
 
 def test_mover_una_cita_devuelve_sus_cruces_y_borrar_la_quita(espacio_a):
