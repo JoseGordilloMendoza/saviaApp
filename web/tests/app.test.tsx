@@ -97,7 +97,7 @@ describe('sesión', () => {
       within(barra)
         .getAllByRole('link')
         .map((l) => l.textContent),
-    ).toEqual(['Inicio', 'Pacientes', 'Agenda', 'Base de datos', 'Configuración'])
+    ).toEqual(['Inicio', 'Pacientes', 'Agenda', 'Base de datos', 'Catálogos', 'Complementos', 'Configuración'])
     expect(within(barra).getByRole('link', { name: 'Inicio' })).toHaveAttribute(
       'aria-current',
       'page',

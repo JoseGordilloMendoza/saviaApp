@@ -8,6 +8,27 @@ from django.core.management import call_command
 from nutricion.alimentos.models import Alimento, FactorPropio
 
 
+def test_busqueda_prioriza_prefijos_antes_de_paginar_y_respeta_filtros(espacio_a, espacio_b):
+    for nombre in ("Bebida de arroz", "Arroz blanco", "Arroz integral"):
+        Alimento.objects.create(
+            nutricionista=None, nombre=nombre, estado="cocido", grupo="Cereales"
+        )
+    Alimento.objects.create(
+        nutricionista=espacio_b.nutricionista,
+        nombre="Arroz privado",
+        estado="cocido",
+        grupo="Cereales",
+    )
+    parametros = {
+        "q": "ARROZ", "estado": "cocido", "grupo": "Cereales", "origen": "comun", "page_size": 2
+    }
+    primera = espacio_a.cliente.get("/api/v1/alimentos/", parametros)
+    segunda = espacio_a.cliente.get("/api/v1/alimentos/", {**parametros, "page": 2})
+    assert primera.status_code == segunda.status_code == 200
+    assert [a["nombre"] for a in primera.data["results"]] == ["Arroz blanco", "Arroz integral"]
+    assert [a["nombre"] for a in segunda.data["results"]] == ["Bebida de arroz"]
+
+
 def test_un_alimento_comun_no_se_edita_ni_se_borra(espacio_a):
     url = f"/api/v1/alimentos/{espacio_a.alimento_comun.pk}/"
     assert (

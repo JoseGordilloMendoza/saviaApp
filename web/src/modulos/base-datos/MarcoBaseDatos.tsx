@@ -1,11 +1,13 @@
 import { NavLink, Outlet } from 'react-router'
 import { cn } from '@/lib/utils'
+import { BASE_ESTRUCTURAS } from './Estructura'
 
 const SECCIONES = [
   { a: 'examenes', nombre: 'Exámenes clínicos' },
   { a: 'alimentos', nombre: 'Alimentos' },
   { a: 'recetas', nombre: 'Recetas' },
   { a: 'medidas-caseras', nombre: 'Medidas caseras' },
+  ...BASE_ESTRUCTURAS.map((s) => ({ a: s.ruta, nombre: s.nombre })),
 ]
 
 /** Diseño de la sección «Base de datos»: pestañas y el contenido de la elegida. */
@@ -14,7 +16,7 @@ export default function MarcoBaseDatos() {
     <div className="flex min-h-0 flex-1 flex-col">
       <nav
         aria-label="Base de datos"
-        className="flex gap-1 border-b border-linea bg-white px-4 py-2"
+        className="flex flex-wrap gap-1 border-b border-linea bg-white px-4 py-2"
       >
         {SECCIONES.map((s) => (
           <NavLink

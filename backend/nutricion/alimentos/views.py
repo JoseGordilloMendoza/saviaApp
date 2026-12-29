@@ -1,6 +1,6 @@
 """Alimentos, medidas caseras y recetas (historia 4)."""
 
-from django.db.models import Count, Prefetch, Q
+from django.db.models import Case, Count, IntegerField, Prefetch, Q, Value, When
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, status
@@ -34,8 +34,15 @@ class AlimentosVista(generics.ListCreateAPIView):
         espacio = self.request.user.nutricionista
         alimentos = _visibles(espacio)
         p = self.request.query_params
-        if p.get("q"):
-            alimentos = alimentos.filter(nombre_busqueda__contains=normalizar(p["q"]))
+        busqueda = normalizar(p.get("q", "").strip())
+        if busqueda:
+            alimentos = alimentos.filter(nombre_busqueda__contains=busqueda).annotate(
+                prioridad=Case(
+                    When(nombre_busqueda__startswith=busqueda, then=Value(0)),
+                    default=Value(1),
+                    output_field=IntegerField(),
+                )
+            ).order_by("prioridad", "nombre", "id")
         if p.get("estado") in ("crudo", "cocido"):
             alimentos = alimentos.filter(estado=p["estado"])
         if p.get("origen") == "comun":

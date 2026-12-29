@@ -388,7 +388,7 @@ indicaciones de la reunión del 2026-12-04) y el código.
 - [x] T163 Guardar el historial de `ItemPlan`, `ComidaPlan`, `IngredienteReceta`, `FactorPropio`, `MedidaCasera` y `EquivalenciaMedida` per FR-004
 - [x] T164 [US1] Ofrecer en el listado iniciar consulta, agendar y archivar, y mostrar la foto, en `web/src/modulos/pacientes/Listado.tsx` per FR-008
 - [x] T165 [US1] Mostrar la edad en años y meses a toda edad en `web/src/modulos/pacientes/edad.ts` per FR-006
-- [ ] T166 Crear las pantallas de estructura de Base de datos · Suplementos, Medicamentos y Ejercicios per FR-049 (missing; T109 figuraba hecha)
+- [x] T166 Crear las pantallas de estructura de Base de datos · Suplementos, Medicamentos y Ejercicios per FR-049
 - [ ] T167 [US6] Completar el porcentaje de rendimiento de la base común y permitir registrarlo en alimentos comunes per FR-040 (partial)
 - [x] T168 Añadir `importar_alimentos` e `importar_medidas` a `docs/despliegue.md`
 
@@ -401,7 +401,7 @@ clienta.
 - [X] T170 [P] Usar coma decimal en el borrador del diagnóstico PES en `backend/nutricion/calculos/diagnostico.py` per FR-034 (partial)
 - [X] T171 [P] [US6] Mostrar como día/mes/año la fecha de la dieta del día en `mobile/lib/pantallas/dieta_dia.dart` per FR-041 (partial)
 - [X] T172 Construir el Inicio con los datos de la cuenta, accesos, cifras de pacientes y citas de hoy en `web/src/modulos/inicio/Inicio.tsx`, según `contracts/pantallas.md` (missing)
-- [ ] T173 Crear las pantallas de estructura de Catálogos y Complementos según `contracts/pantallas.md` (missing; T109 figuraba hecha)
+- [x] T173 Crear las pantallas de estructura de Catálogos y Complementos según `contracts/pantallas.md`
 - [X] T174 Llevar a Configuración el ajuste del semáforo, que hoy solo está al final del plan, según `contracts/pantallas.md` (partial)
 - [x] T175 [US2] Mostrar "Sin datos" en la actividad reciente del resumen, en `web/src/modulos/consulta/clinicos/Resumen.tsx` per FR-012
 - [x] T176 [US5] Cambiar la cantidad de un alimento o receta del plan sin quitarlo y agregarlo de nuevo, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036
@@ -420,7 +420,7 @@ Recorrido del portal y de la app sobre una base nueva con datos ficticios.
 - [X] T183 [US1] Mantener a la vista la contraseña temporal al crear la cuenta de la app, en `web/src/modulos/pacientes/Expediente.tsx` per FR-002 (contradicts)
 - [X] T184 [US2] Mostrar como día/mes/año las fechas de los exámenes y del selector de consultas, en `web/src/modulos/consulta/clinicos/` (partial)
 - [ ] T185 [US6] Mostrar en la dieta de la app las porciones de cada receta en lugar de pesos vacíos, en `mobile/lib/pantallas/dieta_dia.dart` per FR-041 (partial)
-- [ ] T186 [US4] Poner primero en la búsqueda de alimentos los que empiezan por lo escrito; hoy "arroz" ofrece antes un alimento infantil (partial)
+- [x] T186 [US4] Poner primero en la búsqueda de alimentos los que empiezan por lo escrito; hoy "arroz" ofrece antes un alimento infantil
 
 
 ---

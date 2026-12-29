@@ -16,6 +16,7 @@ import ExamenesBase from '@/modulos/base-datos/Examenes'
 import MarcoBaseDatos from '@/modulos/base-datos/MarcoBaseDatos'
 import MedidasCaseras from '@/modulos/base-datos/MedidasCaseras'
 import RecetasBase from '@/modulos/base-datos/Recetas'
+import { EstructuraBase, EstructuraSeccion } from '@/modulos/base-datos/Estructura'
 import MarcoConsulta from '@/modulos/consulta/MarcoConsulta'
 import Expediente from '@/modulos/pacientes/Expediente'
 import Listado from '@/modulos/pacientes/Listado'
@@ -58,8 +59,15 @@ export const rutas: RouteObject[] = [
                   { path: 'alimentos', element: <AlimentosBase /> },
                   { path: 'recetas', element: <RecetasBase /> },
                   { path: 'medidas-caseras', element: <MedidasCaseras /> },
+                  { path: 'suplementos', element: <EstructuraBase ruta="suplementos" /> },
+                  { path: 'medicamentos', element: <EstructuraBase ruta="medicamentos" /> },
+                  { path: 'ejercicios', element: <EstructuraBase ruta="ejercicios" /> },
                 ],
               },
+              { path: 'catalogos', element: <Navigate to="/catalogos/regimenes" replace /> },
+              { path: 'catalogos/:seccion', element: <EstructuraSeccion tipo="catalogos" /> },
+              { path: 'complementos', element: <Navigate to="/complementos/dietas-automaticas" replace /> },
+              { path: 'complementos/:seccion', element: <EstructuraSeccion tipo="complementos" /> },
               { path: 'base-de-datos/examenes', element: <ExamenesBase /> },
               { path: 'configuracion', element: <Configuracion /> },
               { path: 'cambiar-contrasena', element: <CambiarContrasena /> },

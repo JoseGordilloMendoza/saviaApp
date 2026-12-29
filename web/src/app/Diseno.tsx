@@ -1,4 +1,4 @@
-import { CalendarDays, Database, House, LogOut, Settings, Users, KeyRound } from 'lucide-react'
+import { CalendarDays, Database, House, LogOut, Settings, Users, KeyRound, Library, Layers } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router'
 import { cn } from '@/lib/utils'
 import { useSesion } from './sesion/useSesion'
@@ -8,6 +8,8 @@ const SECCIONES = [
   { a: '/pacientes', nombre: 'Pacientes', icono: Users },
   { a: '/agenda', nombre: 'Agenda', icono: CalendarDays },
   { a: '/base-de-datos', nombre: 'Base de datos', icono: Database },
+  { a: '/catalogos', nombre: 'Catálogos', icono: Library },
+  { a: '/complementos', nombre: 'Complementos', icono: Layers },
   { a: '/configuracion', nombre: 'Configuración', icono: Settings },
 ] as const
 
@@ -18,9 +20,9 @@ export default function Diseno() {
 
   return (
     <div className="flex min-h-svh flex-col bg-fondo">
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-6 bg-bosque px-4 text-white">
+      <header className="sticky top-0 z-40 flex min-h-14 items-center gap-3 bg-bosque px-4 text-white">
         <span className="font-heading text-xl font-semibold tracking-tight">SAVIA</span>
-        <nav aria-label="Secciones" className="flex flex-1 items-center gap-1">
+        <nav aria-label="Secciones" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
           {SECCIONES.map(({ a, nombre: etiqueta, icono: Icono, ...resto }) => (
             <NavLink
               key={a}
