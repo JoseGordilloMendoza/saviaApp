@@ -16,20 +16,6 @@ const _diasSemana = [
   'Sábado',
   'Domingo',
 ];
-const _meses = [
-  'enero',
-  'febrero',
-  'marzo',
-  'abril',
-  'mayo',
-  'junio',
-  'julio',
-  'agosto',
-  'septiembre',
-  'octubre',
-  'noviembre',
-  'diciembre',
-];
 
 class PantallaDietaDia extends ConsumerStatefulWidget {
   const PantallaDietaDia({super.key});
@@ -78,7 +64,7 @@ class _PantallaDietaDiaState extends ConsumerState<PantallaDietaDia> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${_diasSemana[_fecha.weekday - 1]} · ${_meses[_fecha.month - 1]}',
+                          '${_diasSemana[_fecha.weekday - 1]} · ${fechaVisible(_fecha)}',
                           style: const TextStyle(
                             fontSize: 12,
                             color: Huerto.textoSecundario,

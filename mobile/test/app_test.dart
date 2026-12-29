@@ -206,6 +206,7 @@ void main() {
       await tester.tap(find.text('Dieta'));
       await tester.pumpAndSettle();
       final hoy = DateTime.now();
+      expect(find.textContaining(fechaVisible(hoy)), findsOneWidget);
       final lunes = DateTime(
         hoy.year,
         hoy.month,
@@ -216,6 +217,8 @@ void main() {
           : lunes;
       await tester.tap(find.byKey(ValueKey('dia-${fechaIso(elegido)}')));
       await tester.pumpAndSettle();
+      expect(find.textContaining(fechaVisible(elegido)), findsOneWidget);
+      expect(find.textContaining(fechaVisible(hoy)), findsNothing);
       expect(find.text('2 porciones'), findsOneWidget);
       expect(find.text('Progreso'), findsNothing);
       expect(find.text('Mis fotos'), findsNothing);
