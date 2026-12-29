@@ -187,6 +187,8 @@ describe('hoja para imprimir (FR-039)', () => {
       'GET planes/pl1/impresion/': {
         paciente: 'María Quispe',
         nutricionista: 'Nutricionista Demo',
+          especialidad: 'Nutrición clínica',
+          contacto: 'contacto@demo.test',
         plan: semana,
       },
       'GET configuracion/semaforo/': { limite_inferior: 80, limite_superior: 120, version: 1 },
@@ -195,6 +197,8 @@ describe('hoja para imprimir (FR-039)', () => {
     const hoja = await screen.findByRole('article', { name: 'Hoja para imprimir' })
     expect(hoja.parentElement).toBe(document.body)
     expect(hoja).toHaveTextContent('María Quispe')
+    expect(hoja).toHaveTextContent('Nutrición clínica')
+    expect(hoja).toHaveTextContent('contacto@demo.test')
     expect(hoja).toHaveTextContent('Lunes')
     expect(hoja).toHaveTextContent('Martes')
     expect(hoja).toHaveTextContent('Lenteja cocida')

@@ -6,6 +6,8 @@ import type { Cantidad, ItemPlan, Plan } from './tipos'
 export interface DatosImpresion {
   paciente: string
   nutricionista: string
+  especialidad?: string
+  contacto?: string
   plan: Plan
 }
 
@@ -46,6 +48,8 @@ export function HojaImpresion({ datos }: { datos: DatosImpresion }) {
       <header className="mb-4 border-b-2 border-bosque pb-2">
         <h1 className="text-2xl font-semibold text-bosque">Plan de alimentación</h1>
         <p>Nutricionista: {datos.nutricionista}</p>
+        {datos.especialidad && <p>Especialidad: {datos.especialidad}</p>}
+        {datos.contacto && <p>Contacto: {datos.contacto}</p>}
         <p className="mt-2 text-sm">
           Paciente: <strong>{datos.paciente}</strong>
         </p>

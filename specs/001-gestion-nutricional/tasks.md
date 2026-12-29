@@ -386,7 +386,7 @@ indicaciones de la reunión del 2026-12-04) y el código.
 - [ ] T161 ⛔ BLOQUEADA (P-03) Factores de actividad distintos por sexo y descripciones de los niveles intermedios en `backend/nutricion/datos/factores_actividad.csv` per FR-021
 - [ ] T162 [US6] Crear la pantalla de cambio de contraseña de la app en `mobile/lib/pantallas/` per FR-003 (missing)
 - [x] T163 Guardar el historial de `ItemPlan`, `ComidaPlan`, `IngredienteReceta`, `FactorPropio`, `MedidaCasera` y `EquivalenciaMedida` per FR-004
-- [ ] T164 [US1] Ofrecer en el listado iniciar consulta, agendar y archivar, y mostrar la foto, en `web/src/modulos/pacientes/Listado.tsx` per FR-008 (partial)
+- [x] T164 [US1] Ofrecer en el listado iniciar consulta, agendar y archivar, y mostrar la foto, en `web/src/modulos/pacientes/Listado.tsx` per FR-008
 - [x] T165 [US1] Mostrar la edad en años y meses a toda edad en `web/src/modulos/pacientes/edad.ts` per FR-006
 - [ ] T166 Crear las pantallas de estructura de Base de datos · Suplementos, Medicamentos y Ejercicios per FR-049 (missing; T109 figuraba hecha)
 - [ ] T167 [US6] Completar el porcentaje de rendimiento de la base común y permitir registrarlo en alimentos comunes per FR-040 (partial)
@@ -407,8 +407,8 @@ clienta.
 - [ ] T176 [US5] Cambiar la cantidad de un alimento o receta del plan sin quitarlo y agregarlo de nuevo, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 (partial)
 - [ ] T177 [US3] Presentar los alimentos en una tabla compacta con panel de detalle, en `web/src/modulos/base-datos/Alimentos.tsx` per FR-054 (partial)
 - [ ] T178 Agrupar en columnas los campos de composición corporal (perímetros, pliegues y diámetros), sin cálculos, per FR-025 y FR-049 (partial)
-- [ ] T179 [US8] Presentar la agenda como cuadrícula por día y hora en `web/src/modulos/agenda/Agenda.tsx` per FR-010 (partial)
-- [ ] T180 [US5] Incluir la especialidad y el contacto de la nutricionista en la dieta impresa, en `web/src/modulos/consulta/intervencion/HojaImpresion.tsx` per FR-039 (partial)
+- [x] T179 [US8] Presentar la agenda como cuadrícula por día y hora en `web/src/modulos/agenda/Agenda.tsx` per FR-010
+- [x] T180 [US5] Incluir la especialidad y el contacto de la nutricionista en la dieta impresa, en `web/src/modulos/consulta/intervencion/HojaImpresion.tsx` per FR-039
 - [ ] T181 [P] Dar más elementos visuales (tarjetas, íconos y gráficos) a las pantallas que hoy son solo texto y números, empezando por el resumen y las mediciones, según la sesión 2026-12-04 (partial)
 - [ ] T182 [P] [US6] Acercar el inicio y la dieta del día de la app a los mockups, sin las secciones de progreso ni de fotos, per FR-041 (partial)
 
@@ -449,6 +449,10 @@ fecha actual en Lima, incluyendo días sin citas y recuperación tras un error.
 estados de la pantalla pasan sus pruebas.
 
 ---
+
+### Foto de perfil del paciente
+
+- [X] T193 [US1] Permitir cargar y reemplazar la foto de perfil desde el expediente. Validar formato y tamaño, guardar en el bucket privado, conservar las referencias históricas y mostrar la URL firmada en el expediente y listado. Probar carga, errores y aislamiento por nutricionista (FR-007, FR-008).
 
 ## Dependencies & Execution Order
 

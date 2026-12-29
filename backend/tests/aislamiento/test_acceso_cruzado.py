@@ -1,6 +1,7 @@
 """Acceso cruzado entre espacios (constitución I, SC-002): 100 % de los intentos se rechaza."""
 
 import re
+from io import BytesIO
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -50,7 +51,14 @@ def _url(endpoint, espacio):
 
 def _llamar(cliente, metodo, url, endpoint, espacio):
     if endpoint.multipart:
-        archivo = SimpleUploadedFile("examen.pdf", b"%PDF-1.4 prueba", "application/pdf")
+        if endpoint.imagen:
+            from PIL import Image
+
+            imagen = BytesIO()
+            Image.new("RGB", (2, 2)).save(imagen, format="PNG")
+            archivo = SimpleUploadedFile("foto.png", imagen.getvalue(), "image/png")
+        else:
+            archivo = SimpleUploadedFile("examen.pdf", b"%PDF-1.4 prueba", "application/pdf")
         return getattr(cliente, metodo.lower())(url, {"archivo": archivo}, format="multipart")
     cuerpo = endpoint.cuerpo(espacio) if callable(endpoint.cuerpo) else endpoint.cuerpo
     cuerpo = cuerpo if metodo in ("POST", "PATCH", "PUT") else None

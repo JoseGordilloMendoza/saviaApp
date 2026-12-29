@@ -1,9 +1,12 @@
 """Historia 1: registrar y organizar pacientes (T039). Todos los datos son ficticios."""
 
 from datetime import timedelta
+from io import BytesIO
 
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
+from PIL import Image
 
 from cuentas.models import Rol, Usuario
 from pacientes.etiquetas import PREDEFINIDAS
@@ -11,6 +14,70 @@ from pacientes.models import Consentimiento, Etiqueta, NotaPermanente, Paciente,
 from tests.factories import ConsultaFactory, PacienteFactory, TutorFactory
 
 URL = "/api/v1/pacientes/"
+
+
+def foto_png():
+    salida = BytesIO()
+    Image.new("RGB", (4, 4), "green").save(salida, format="PNG")
+    return SimpleUploadedFile("foto.png", salida.getvalue(), "image/png")
+
+
+def test_subir_y_reemplazar_foto_privada(espacio_a, almacenamiento_falso):
+    url = f"{URL}{espacio_a.paciente.pk}/foto/"
+    respuesta = espacio_a.cliente.post(url, {"archivo": foto_png()}, format="multipart")
+    assert respuesta.status_code == 200
+    espacio_a.paciente.refresh_from_db()
+    anterior = espacio_a.paciente.foto
+    assert anterior.startswith(f"pacientes/{espacio_a.paciente.pk}/perfil/")
+    assert respuesta.data["foto_url"] == f"https://firmada.test/{anterior}"
+    assert anterior in almacenamiento_falso.subidos
+    segunda = espacio_a.cliente.post(url, {"archivo": foto_png()}, format="multipart")
+    assert segunda.status_code == 200
+    espacio_a.paciente.refresh_from_db()
+    assert espacio_a.paciente.foto != anterior
+    assert anterior in almacenamiento_falso.subidos
+    assert espacio_a.paciente.history.filter(foto=anterior).exists()
+
+
+@pytest.mark.parametrize(
+    ("contenido", "tipo"),
+    [(b"<html>no es foto</html>", "image/png"), (b"%PDF", "application/pdf"), (b"", "image/jpeg")],
+)
+def test_foto_invalida_no_cambia_el_paciente(espacio_a, contenido, tipo, almacenamiento_falso):
+    archivo = SimpleUploadedFile("archivo", contenido, tipo)
+    respuesta = espacio_a.cliente.post(
+        f"{URL}{espacio_a.paciente.pk}/foto/", {"archivo": archivo}, format="multipart"
+    )
+    assert respuesta.status_code == 400
+    espacio_a.paciente.refresh_from_db()
+    assert not espacio_a.paciente.foto
+    assert not almacenamiento_falso.subidos
+
+
+def test_listado_firma_solo_la_foto_del_espacio(espacio_a, espacio_b):
+    espacio_a.paciente.foto = "pacientes/a.png"
+    espacio_a.paciente.save()
+    espacio_b.paciente.foto = "pacientes/b.png"
+    espacio_b.paciente.save()
+    respuesta = espacio_a.cliente.get(URL)
+    assert respuesta.status_code == 200
+    filas = respuesta.data["results"]
+    assert [f["id"] for f in filas] == [str(espacio_a.paciente.pk)]
+    assert filas[0]["foto_url"] == "https://firmada.test/pacientes/a.png"
+    assert "foto" not in filas[0]
+
+
+def test_fallo_al_firmar_foto_no_impide_listar(espacio_a, almacenamiento_falso, monkeypatch):
+    espacio_a.paciente.foto = "pacientes/a.png"
+    espacio_a.paciente.save()
+
+    def fallar(_ruta):
+        raise RuntimeError("Almacenamiento no disponible")
+
+    monkeypatch.setattr(almacenamiento_falso, "url_firmada", fallar)
+    respuesta = espacio_a.cliente.get(URL)
+    assert respuesta.status_code == 200
+    assert respuesta.data["results"][0]["foto_url"] is None
 
 
 def adulto(**cambios):

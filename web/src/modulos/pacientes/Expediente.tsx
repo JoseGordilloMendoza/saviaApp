@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Archive, Copy, KeyRound, Pencil, RotateCcw } from 'lucide-react'
@@ -63,6 +63,9 @@ function Ficha({ paciente }: { paciente: Paciente }) {
   const [editando, setEditando] = useState(false)
   const [general, setGeneral] = useState<string | null>(null)
   const [confirmando, setConfirmando] = useState(false)
+  const [foto, setFoto] = useState<File | null>(null)
+  const [errorFoto, setErrorFoto] = useState<string | null>(null)
+  const inputFoto = useRef<HTMLInputElement>(null)
   const archivado = paciente.estado === 'archivado'
   const { data: etiquetas = [] } = useEtiquetas()
 
@@ -121,6 +124,34 @@ function Ficha({ paciente }: { paciente: Paciente }) {
     onError: (e) => setGeneral(mensajeDe(e)),
   })
 
+  const subirFoto = useMutation({
+    mutationFn: (archivo: File) => {
+      const datos = new FormData()
+      datos.append('archivo', archivo)
+      return api.post<Paciente>(`pacientes/${paciente.id}/foto/`, datos)
+    },
+    onSuccess: (nuevo) => {
+      refrescar(nuevo)
+      setFoto(null)
+      setErrorFoto(null)
+      if (inputFoto.current) inputFoto.current.value = ''
+    },
+    onError: (e) => setErrorFoto(mensajeDe(e)),
+  })
+
+  function elegirFoto(archivo: File | undefined) {
+    setErrorFoto(null)
+    setFoto(null)
+    if (!archivo) return
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(archivo.type)) {
+      setErrorFoto('Elige una imagen JPEG, PNG o WebP.')
+    } else if (archivo.size > 10 * 1024 * 1024) {
+      setErrorFoto('La foto pesa más de 10 MB.')
+    } else {
+      setFoto(archivo)
+    }
+  }
+
   const nombresEtiquetas = (paciente.etiquetas ?? [])
     .map((id) => etiquetas.find((e) => e.id === id)?.nombre)
     .filter((n): n is string => Boolean(n))
@@ -134,7 +165,7 @@ function Ficha({ paciente }: { paciente: Paciente }) {
       </Migas>
 
       <header className="flex flex-wrap items-center gap-4">
-        <Avatar nombres={paciente.nombres} apellidos={paciente.apellidos} />
+        <Avatar nombres={paciente.nombres} apellidos={paciente.apellidos} fotoUrl={paciente.foto_url} />
         <div className="min-w-0 flex-1">
           <TituloVista>{paciente.nombre_completo}</TituloVista>
           <p className="text-sm text-secundario">
@@ -152,6 +183,37 @@ function Ficha({ paciente }: { paciente: Paciente }) {
           </Button>
         )}
       </header>
+
+      <form
+        aria-label="Foto de perfil"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (foto && !editando) subirFoto.mutate(foto)
+        }}
+        className="flex flex-col gap-2 rounded-tarjeta border border-linea bg-white p-4"
+      >
+        <h2 className="text-base font-semibold text-bosque">Foto de perfil</h2>
+        <p className="text-sm text-secundario">JPEG, PNG o WebP. Máximo 10 MB.</p>
+        <label className="text-sm font-medium text-tinta" htmlFor="foto-paciente">Elegir foto</label>
+        <input
+          ref={inputFoto}
+          id="foto-paciente"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          disabled={subirFoto.isPending || editando}
+          onChange={(e) => elegirFoto(e.target.files?.[0])}
+          className="text-sm"
+        />
+        {errorFoto && <p role="alert" className="text-sm text-error">{errorFoto}</p>}
+        {editando && <p className="text-sm text-secundario">Termina la edición del expediente para cambiar la foto.</p>}
+        <Button
+          type="submit"
+          className="self-start"
+          disabled={!foto || subirFoto.isPending || editando}
+        >
+          {subirFoto.isPending ? 'Guardando foto…' : 'Guardar foto'}
+        </Button>
+      </form>
 
       {aviso && (
         <p role="status" className="rounded-campo bg-crema px-3 py-2 text-sm text-tinta">

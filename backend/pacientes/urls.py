@@ -5,6 +5,7 @@ from . import citas, views
 urlpatterns = [
     path("pacientes/", views.PacientesVista.as_view(), name="pacientes"),
     path("pacientes/<uuid:pk>/", views.PacienteDetalleVista.as_view(), name="paciente-detalle"),
+    path("pacientes/<uuid:pk>/foto/", views.FotoPacienteVista.as_view(), name="paciente-foto"),
     path(
         "pacientes/<uuid:pk>/archivar/",
         views.ArchivarPacienteVista.as_view(),

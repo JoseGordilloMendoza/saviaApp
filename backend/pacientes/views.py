@@ -1,5 +1,6 @@
 """Endpoints de pacientes, etiquetas, nota permanente y cuenta de la app (historia 1)."""
 
+import logging
 import uuid
 
 from django.db import transaction
@@ -7,15 +8,19 @@ from django.db.models import Max, Q
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, serializers, status
+from rest_framework.exceptions import APIException, ValidationError
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from archivos.servicio import ServicioArchivos
 from nucleo.errores import Conflicto
 from nucleo.html import limpiar_html
 from nucleo.permisos import EsNutricionista
 from nucleo.vistas import ConEspacio
 
 from . import cuentas_app
+from .fotos import preparar_foto
 from .models import EstadoPaciente, Etiqueta, NotaPermanente, Paciente
 from .serializers import (
     CuentaAppEntradaSerializer,
@@ -26,6 +31,8 @@ from .serializers import (
     PacienteListaSerializer,
     PacienteSerializer,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def _pacientes_del_espacio(request):
@@ -93,6 +100,55 @@ class PacienteDetalleVista(ConEspacio, generics.RetrieveUpdateAPIView):
     )
     serializer_class = PacienteSerializer
     http_method_names = ["get", "patch", "head", "options"]
+
+
+class AlmacenamientoNoDisponible(APIException):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    default_detail = "No se pudo guardar la foto. Intenta nuevamente."
+    default_code = "almacenamiento_no_disponible"
+
+
+def _limpiar_foto_sin_registro(servicio, ruta):
+    try:
+        servicio.borrar(ruta)
+    except Exception:
+        logger.warning("No se pudo limpiar una foto cuya escritura en la base falló.")
+
+
+class FotoPacienteVista(APIView):
+    """`POST pacientes/{id}/foto/`: guarda una foto privada de perfil."""
+
+    permission_classes = [EsNutricionista]
+    parser_classes = [MultiPartParser]
+
+    @extend_schema(
+        request={"multipart/form-data": {"type": "object"}}, responses={200: PacienteSerializer}
+    )
+    def post(self, request, pk):
+        propios = Paciente.objects.filter(nutricionista=request.user.nutricionista)
+        paciente = get_object_or_404(propios, pk=pk)
+        archivo = request.FILES.get("archivo")
+        if archivo is None:
+            raise ValidationError({"archivo": ["Elige una foto."]})
+        contenido, tipo = preparar_foto(archivo)
+        try:
+            servicio = ServicioArchivos.desde_ajustes()
+            ruta = servicio.subir(
+                carpeta=f"pacientes/{paciente.pk}/perfil", contenido=contenido, tipo_mime=tipo
+            )
+        except Exception as error:
+            raise AlmacenamientoNoDisponible() from error
+        try:
+            with transaction.atomic():
+                paciente = get_object_or_404(propios.select_for_update(), pk=pk)
+                paciente.foto = ruta
+                paciente.save(update_fields=["foto"])
+        except Exception:
+            _limpiar_foto_sin_registro(servicio, ruta)
+            raise
+        # Las rutas anteriores se conservan para mantener el historial del expediente.
+        contexto = {"request": request, "servicio_archivos": servicio}
+        return Response(PacienteSerializer(paciente, context=contexto).data)
 
 
 class _CambiarEstadoVista(APIView):

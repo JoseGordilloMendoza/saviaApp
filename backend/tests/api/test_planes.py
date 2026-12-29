@@ -4,6 +4,20 @@ from nutricion.alimentos.models import Alimento
 from nutricion.planes.models import ItemPlan, PlanAlimentacion
 
 
+def test_impresion_incluye_perfil_de_la_nutricionista(espacio_a):
+    from tests.conftest import agregar_planes
+
+    agregar_planes(espacio_a)
+    nutricionista = espacio_a.nutricionista
+    nutricionista.especialidad = "Nutrición clínica"
+    nutricionista.contacto = "contacto@demo.test"
+    nutricionista.save()
+    respuesta = espacio_a.cliente.get(f"/api/v1/planes/{espacio_a.plan.pk}/impresion/")
+    assert respuesta.status_code == 200
+    assert respuesta.data["especialidad"] == "Nutrición clínica"
+    assert respuesta.data["contacto"] == "contacto@demo.test"
+
+
 def _plan_con_item(espacio, gramos=100):
     c = espacio.cliente
     plan = c.post(f"/api/v1/consultas/{espacio.consulta.pk}/planes/", {}, format="json").data

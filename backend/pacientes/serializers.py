@@ -1,10 +1,14 @@
 """Serializadores de pacientes, tutores, etiquetas y notas (historia 1)."""
 
+import logging
+from functools import cached_property
+
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
+from archivos.servicio import ServicioArchivos
 from nucleo.concurrencia import ConcurrenciaSerializerMixin
 from nucleo.errores import Conflicto
 from nutricion.calculos.edad import edad_en_anios_y_meses
@@ -13,6 +17,7 @@ from . import consentimiento
 from .models import Consentimiento, Etiqueta, Paciente, QuienOtorga, Sexo, Tutor, validar_dni
 
 MAYORIA_DE_EDAD = 18
+logger = logging.getLogger(__name__)
 
 
 def es_menor(fecha_nacimiento, hoy=None) -> bool:
@@ -110,12 +115,29 @@ def _edad(paciente) -> dict:
     return {"anios": anios, "meses": meses}
 
 
-class PacienteListaSerializer(serializers.ModelSerializer):
+class FotoPacienteMixin:
+    @cached_property
+    def archivos(self):
+        return self.context.get("servicio_archivos") or ServicioArchivos.desde_ajustes()
+
+    @extend_schema_field(serializers.URLField(allow_null=True))
+    def get_foto_url(self, paciente) -> str | None:
+        if not paciente.foto:
+            return None
+        try:
+            return self.archivos.url_firmada(paciente.foto)
+        except Exception:
+            logger.warning("No se pudo obtener la URL firmada de una foto de paciente.")
+            return None
+
+
+class PacienteListaSerializer(FotoPacienteMixin, serializers.ModelSerializer):
     """Fila del listado (FR-008): nombre, edad, etiquetas, cumplimiento y última consulta."""
 
     nombre_completo = serializers.SerializerMethodField()
     edad = serializers.SerializerMethodField()
     es_menor = serializers.SerializerMethodField()
+    foto_url = serializers.SerializerMethodField()
     etiquetas = EtiquetaResumenSerializer(many=True, read_only=True)
     # El cálculo del cumplimiento está pendiente (P-14): mientras tanto siempre es nulo
     cumplimiento = serializers.SerializerMethodField()
@@ -128,6 +150,7 @@ class PacienteListaSerializer(serializers.ModelSerializer):
             "nombres",
             "apellidos",
             "nombre_completo",
+            "foto_url",
             "edad",
             "es_menor",
             "etiquetas",
@@ -152,10 +175,13 @@ class PacienteListaSerializer(serializers.ModelSerializer):
         return None
 
 
-class PacienteSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerializer):
+class PacienteSerializer(
+    FotoPacienteMixin, ConcurrenciaSerializerMixin, serializers.ModelSerializer
+):
     """Alta, expediente y edición. El alta exige consentimiento y, si es menor, tutor."""
 
     nombre_completo = serializers.SerializerMethodField()
+    foto_url = serializers.SerializerMethodField()
     edad = serializers.SerializerMethodField()
     es_menor = serializers.SerializerMethodField()
     etiquetas = EtiquetasDelEspacio(many=True, required=False)
@@ -175,6 +201,7 @@ class PacienteSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerialize
             "nombres",
             "apellidos",
             "nombre_completo",
+            "foto_url",
             "fecha_nacimiento",
             "edad",
             "es_menor",

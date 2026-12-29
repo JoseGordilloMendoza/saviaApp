@@ -29,6 +29,7 @@ const fila = {
   cumplimiento: null,
   ultima_consulta: '2026-12-01',
   estado: 'activo',
+  foto_url: 'https://firmada.test/pacientes/p1.png',
 }
 const paciente = {
   ...fila,
@@ -69,7 +70,9 @@ function simularApi(tabla: Tabla) {
     vi.fn(async (direccion: string, init?: RequestInit) => {
       const url = new URL(direccion)
       const clave = `${init?.method ?? 'GET'} ${url.pathname.replace('/api/v1/', '')}`
-      const cuerpo = init?.body ? JSON.parse(String(init.body)) : undefined
+      const cuerpo = init?.body instanceof FormData
+        ? init.body
+        : init?.body ? JSON.parse(String(init.body)) : undefined
       llamadas.push({ clave, cuerpo, url })
       const entrada = tabla[clave]
       if (!entrada)
@@ -146,6 +149,26 @@ describe('listado de pacientes', () => {
     expect(within(celdas).getByText('Control de peso')).toBeInTheDocument()
     expect(within(celdas).getByText('Sin datos')).toBeInTheDocument()
     expect(within(celdas).getByText('01/12/2026')).toBeInTheDocument()
+    expect(celdas.querySelector('img')).toHaveAttribute('src', fila.foto_url)
+    expect(within(celdas).getByRole('link', { name: 'Agendar' })).toHaveAttribute(
+      'href', '/agenda?paciente=p1',
+    )
+  })
+
+  it('inicia consulta y permite confirmar el archivo desde el listado', async () => {
+    const llamadas = simularApi({
+      ...base,
+      'GET pacientes/': { cuerpo: { count: 1, next: null, previous: null, results: [fila] } },
+      'POST pacientes/p1/archivar/': { cuerpo: { ...fila, estado: 'archivado' } },
+      'POST pacientes/p1/consultas/': { cuerpo: { id: 'c1' } },
+    })
+    const ruta = montar('/pacientes')
+    const u = userEvent.setup()
+    await u.click(await screen.findByRole('button', { name: 'Archivar' }))
+    await u.click(screen.getByRole('button', { name: 'Confirmar archivo' }))
+    await waitFor(() => expect(llamadas.some((l) => l.clave === 'POST pacientes/p1/archivar/')).toBe(true))
+    await u.click(await screen.findByRole('button', { name: 'Iniciar consulta' }))
+    await waitFor(() => expect(ruta.state.location.pathname).toBe('/consulta/c1'))
   })
 
   it('envía búsqueda, etiqueta y estado a la API', async () => {
@@ -326,6 +349,44 @@ describe('nuevo paciente', () => {
 })
 
 describe('expediente', () => {
+  it('guarda la foto de perfil y muestra la URL devuelta', async () => {
+    let actual = { ...paciente, foto_url: '' }
+    const llamadas = simularApi({
+      ...base,
+      'GET pacientes/p1/': () => ({ cuerpo: actual }),
+      'POST pacientes/p1/foto/': () => {
+        actual = { ...paciente, foto_url: 'https://firmada.test/nueva.png', version: 2 }
+        return { cuerpo: actual }
+      },
+    })
+    montar('/pacientes/p1')
+    const u = userEvent.setup()
+    const archivo = new File(['imagen de prueba'], 'foto.png', { type: 'image/png' })
+    await u.upload(await screen.findByLabelText('Elegir foto'), archivo)
+    await u.click(screen.getByRole('button', { name: 'Guardar foto' }))
+    await waitFor(() => expect(llamadas.some((l) => l.clave === 'POST pacientes/p1/foto/')).toBe(true))
+    const envio = llamadas.find((l) => l.clave === 'POST pacientes/p1/foto/')!.cuerpo as FormData
+    expect(envio.get('archivo')).toBe(archivo)
+    await waitFor(() => expect(document.querySelector('img[src="https://firmada.test/nueva.png"]')).toBeInTheDocument())
+  })
+
+  it('permite reintentar cuando falla el guardado de la foto', async () => {
+    simularApi({
+      ...base,
+      'GET pacientes/p1/': { cuerpo: paciente },
+      'POST pacientes/p1/foto/': {
+        estado: 503,
+        cuerpo: { codigo: 'almacenamiento_no_disponible', mensaje: 'No se pudo guardar la foto.', campos: {} },
+      },
+    })
+    montar('/pacientes/p1')
+    const u = userEvent.setup()
+    await u.upload(await screen.findByLabelText('Elegir foto'), new File(['foto'], 'foto.png', { type: 'image/png' }))
+    await u.click(screen.getByRole('button', { name: 'Guardar foto' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo guardar la foto.')
+    expect(screen.getByRole('button', { name: 'Guardar foto' })).toBeEnabled()
+  })
+
   it('muestra los datos y edita con la versión actual', async () => {
     const llamadas = simularApi({
       ...base,

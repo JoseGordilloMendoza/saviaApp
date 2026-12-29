@@ -1,23 +1,22 @@
 import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router'
-import { ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { api } from '@/api/cliente'
 import { Campo } from '@/componentes/Campo'
 import { mensajeDe } from '@/componentes/errores'
 import { PanelLateral } from '@/componentes/PanelLateral'
 import { Button } from '@/components/ui/button'
-import { Selector, Tarjeta, filas } from '../consulta/clinicos/ui'
+import { Selector, filas } from '../consulta/clinicos/ui'
 import { TituloVista, Vista } from '@/componentes/Vista'
-import { textoEdad } from '@/modulos/pacientes/edad'
+import { diaEnLima } from '@/modulos/inicio/citasDia'
 import type { Cita } from './citas'
+import { CuadriculaAgenda } from './CuadriculaAgenda'
 
 interface PacienteFila {
   id: string
   nombre_completo: string
 }
-
-const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 
 const aTexto = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -28,7 +27,27 @@ const deTexto = (t: string) => {
 const sumarDias = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
 const lunesDe = (d: Date) => sumarDias(d, -((d.getDay() + 6) % 7))
 const hora = (iso: string) =>
-  new Date(iso).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false })
+  new Date(iso).toLocaleTimeString('es-PE', {
+    timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hour12: false,
+  })
+
+async function listarCitas(desde: string, hasta: string): Promise<Cita[]> {
+  const todas: Cita[] = []
+  let pagina = '1'
+  const visitadas = new Set<string>()
+  let siguiente: string | null | undefined
+  do {
+    if (visitadas.has(pagina)) throw new Error('La paginación de citas no es válida.')
+    visitadas.add(pagina)
+    const respuesta = await api.get<{ results: Cita[]; next?: string | null }>(
+      `citas/?desde=${desde}&hasta=${hasta}&page_size=100&page=${pagina}`,
+    )
+    todas.push(...respuesta.results)
+    siguiente = respuesta.next
+    pagina = siguiente ? new URL(siguiente, 'http://localhost').searchParams.get('page') ?? '' : ''
+  } while (pagina)
+  return todas
+}
 
 export default function Agenda() {
   const [params] = useSearchParams()
@@ -36,9 +55,9 @@ export default function Agenda() {
   // Si se llega desde un expediente (?paciente=…), el panel de nueva cita se abre solo.
   const [panel, setPanel] = useState(() => params.has('paciente'))
   const [vista, setVista] = useState<'semana' | 'dia'>('semana')
-  const [ancla, setAncla] = useState(() => aTexto(new Date()))
+  const [ancla, setAncla] = useState(() => diaEnLima())
   const [paciente, setPaciente] = useState(params.get('paciente') ?? '')
-  const [fecha, setFecha] = useState(aTexto(new Date()))
+  const [fecha, setFecha] = useState(() => diaEnLima())
   const [inicio, setInicio] = useState('09:00')
   const [duracion, setDuracion] = useState('30')
   const [nota, setNota] = useState('')
@@ -52,17 +71,16 @@ export default function Agenda() {
 
   const citas = useQuery({
     queryKey: ['citas', desde, hasta],
-    queryFn: () =>
-      api.get<{ results: Cita[] }>(`citas/?desde=${desde}&hasta=${hasta}&page_size=100`),
+    queryFn: () => listarCitas(desde, hasta),
   })
   const pacientes = useQuery({
     queryKey: ['pacientes-agenda'],
     queryFn: () => api.get<{ results: PacienteFila[] }>('pacientes/?page_size=100'),
   })
-  const lista = filas(citas.data)
+  const lista = citas.data ?? []
 
   const nueva = useMemo(() => {
-    const ini = new Date(`${fecha}T${inicio}`)
+    const ini = new Date(`${fecha}T${inicio}:00-05:00`)
     const fin = new Date(ini.getTime() + (Number(duracion) || 0) * 60000)
     return { ini, fin }
   }, [fecha, inicio, duracion])
@@ -121,7 +139,7 @@ export default function Agenda() {
           <button
             type="button"
             className="rounded-campo px-3 py-1.5 text-sm hover:bg-crema"
-            onClick={() => setAncla(aTexto(new Date()))}
+            onClick={() => setAncla(diaEnLima())}
           >
             Hoy
           </button>
@@ -147,7 +165,7 @@ export default function Agenda() {
             <option value="semana">Semana</option>
             <option value="dia">Día</option>
           </Selector>
-          <Button onClick={() => setPanel(true)}>
+          <Button onClick={() => { setFecha(ancla); setPanel(true) }}>
             <Plus aria-hidden /> Nueva cita
           </Button>
         </div>
@@ -164,43 +182,14 @@ export default function Agenda() {
         </p>
       )}
 
-      <div className={vista === 'semana' ? 'grid gap-3 md:grid-cols-7' : 'grid gap-3'}>
-        {dias.map((d) => {
-          const delDia = lista.filter((c) => aTexto(new Date(c.inicio)) === aTexto(d))
-          return (
-            <Tarjeta
-              key={aTexto(d)}
-              titulo={`${DIAS[(d.getDay() + 6) % 7]} ${d.getDate()}/${d.getMonth() + 1}`}
-            >
-              {delDia.length === 0 ? (
-                <p className="text-sm text-secundario">Sin citas.</p>
-              ) : (
-                <ul className="flex flex-col gap-2">
-                  {delDia.map((c) => (
-                    <li key={c.id} className="rounded-campo border border-linea p-2 text-sm">
-                      <p className="font-medium text-tinta">
-                        {hora(c.inicio)}–{hora(c.fin)}
-                      </p>
-                      <p>
-                        {c.paciente_nombre} · {textoEdad(c.paciente_edad)}
-                      </p>
-                      {c.nota && <p className="text-secundario">{c.nota}</p>}
-                      <button
-                        type="button"
-                        aria-label={`Quitar la cita de ${c.paciente_nombre}`}
-                        className="mt-1 rounded-campo p-1 text-secundario hover:bg-crema"
-                        onClick={() => quitar.mutate(c.id)}
-                      >
-                        <Trash2 className="size-4" aria-hidden />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Tarjeta>
-          )
-        })}
-      </div>
+      {citas.isPending ? (
+        <p role="status" className="text-secundario">Cargando citas…</p>
+      ) : !citas.error && (
+        <>
+          {lista.length === 0 && <p className="text-sm text-secundario">Sin citas en este período.</p>}
+          <CuadriculaAgenda dias={dias} citas={lista} quitar={(id) => quitar.mutate(id)} />
+        </>
+      )}
 
       <PanelLateral abierto={panel} titulo="Nueva cita" alCerrar={() => setPanel(false)}>
         <div className="grid gap-3 @xl:grid-cols-2">

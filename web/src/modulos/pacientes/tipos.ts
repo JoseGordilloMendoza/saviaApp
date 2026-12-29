@@ -1,7 +1,7 @@
 import type { components } from '@/api/tipos'
 
-export type Paciente = components['schemas']['Paciente']
-export type PacienteLista = components['schemas']['PacienteLista']
+export type Paciente = components['schemas']['Paciente'] & { foto_url?: string | null }
+export type PacienteLista = components['schemas']['PacienteLista'] & { foto_url?: string | null }
 export type Etiqueta = components['schemas']['Etiqueta']
 export type Pagina<T> = {
   count: number

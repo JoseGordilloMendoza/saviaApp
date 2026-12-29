@@ -31,6 +31,7 @@ class Endpoint:
     compartida: bool = False
     # el cuerpo es un archivo (multipart) y no JSON
     multipart: bool = False
+    imagen: bool = False
     # atributo del espacio que es «lo propio» en una colección compartida
     propio: str = "condicion"
     # el recurso es común a todos los espacios (solo cambia lo propio): no tiene prueba de 404
@@ -50,6 +51,7 @@ PACIENTE_NUEVO = {
 ENDPOINTS: list[Endpoint] = [
     Endpoint("pacientes/", ("GET", "POST"), cuerpo=PACIENTE_NUEVO, coleccion=True),
     Endpoint("pacientes/{paciente}/", ("GET", "PATCH"), cuerpo={"version": 1, "motivo": "Control"}),
+    Endpoint("pacientes/{paciente}/foto/", ("POST",), multipart=True, imagen=True),
     Endpoint("pacientes/{paciente}/archivar/", ("POST",)),
     Endpoint("pacientes/{paciente}/restaurar/", ("POST",)),
     Endpoint(

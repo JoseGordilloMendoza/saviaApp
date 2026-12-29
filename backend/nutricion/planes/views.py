@@ -192,6 +192,8 @@ class ImpresionPlanVista(APIView):
             {
                 "paciente": f"{paciente.nombres} {paciente.apellidos}",
                 "nutricionista": nutricionista.nombres,
+                "especialidad": nutricionista.especialidad,
+                "contacto": nutricionista.contacto,
                 "plan": PlanSerializer(plan, context={"request": request}).data,
             }
         )

@@ -1,32 +1,64 @@
 import { useState } from 'react'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Plus, Search } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { api } from '@/api/cliente'
 import { mensajeDe } from '@/componentes/errores'
 import { Selector } from '@/componentes/CamposExtra'
 import { formatearFecha } from '@/componentes/formato'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { iniciales, textoEdad } from './edad'
 import { Fichas, useEtiquetas } from './SelectorEtiquetas'
-import type { Pagina, PacienteLista } from './tipos'
+import type { Consulta, Pagina, PacienteLista } from './tipos'
 import { TituloVista, Vista } from '@/componentes/Vista'
 
 const POR_PAGINA = 20
 
-/** Avatar con las iniciales: la foto llega cuando se pueda subir al bucket privado. */
-export function Avatar({ nombres, apellidos }: { nombres: string; apellidos: string }) {
+/** La foto privada tiene una URL temporal. Si falla, se muestran las iniciales. */
+export function Avatar({
+  nombres,
+  apellidos,
+  fotoUrl,
+}: {
+  nombres: string
+  apellidos: string
+  fotoUrl?: string | null
+}) {
+  const [fallida, setFallida] = useState<string | null>(null)
   return (
     <span
       aria-hidden
       className="grid size-9 shrink-0 place-items-center rounded-pildora bg-salvia text-xs font-semibold text-bosque"
     >
-      {iniciales(nombres, apellidos)}
+      {fotoUrl && fotoUrl !== fallida ? (
+        <img
+          src={fotoUrl}
+          alt=""
+          className="size-9 rounded-pildora object-cover"
+          onError={() => setFallida(fotoUrl)}
+        />
+      ) : (
+        iniciales(nombres, apellidos)
+      )}
     </span>
   )
 }
 
 export default function Listado() {
+  const navegar = useNavigate()
+  const cliente = useQueryClient()
+  const [confirmar, setConfirmar] = useState<string | null>(null)
+  const iniciar = useMutation({
+    mutationFn: (id: string) => api.post<Consulta>(`pacientes/${id}/consultas/`, {}),
+    onSuccess: (consulta) => navegar(`/consulta/${consulta.id}`),
+  })
+  const archivar = useMutation({
+    mutationFn: (id: string) => api.post<PacienteLista>(`pacientes/${id}/archivar/`, {}),
+    onSuccess: () => {
+      setConfirmar(null)
+      void cliente.invalidateQueries({ queryKey: ['pacientes'] })
+    },
+  })
   const [busqueda, setBusqueda] = useState('')
   const [etiqueta, setEtiqueta] = useState('')
   const [estado, setEstado] = useState<'activo' | 'archivado'>('activo')
@@ -109,6 +141,12 @@ export default function Listado() {
         </Selector>
       </form>
 
+      {(iniciar.error || archivar.error) && (
+        <p role="alert" className="text-error">
+          {mensajeDe(iniciar.error || archivar.error)}
+        </p>
+      )}
+
       {error ? (
         <p role="alert" className="text-error">
           {mensajeDe(error)}
@@ -156,6 +194,9 @@ export default function Listado() {
                 <th scope="col" className="px-4 py-3 font-medium">
                   Última consulta
                 </th>
+                <th scope="col" className="px-4 py-3 font-medium">
+                  Acciones
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -169,7 +210,7 @@ export default function Listado() {
                       to={`/pacientes/${p.id}`}
                       className="flex items-center gap-3 font-medium text-bosque outline-none hover:underline focus-visible:ring-2 focus-visible:ring-verde"
                     >
-                      <Avatar nombres={p.nombres} apellidos={p.apellidos} />
+                      <Avatar nombres={p.nombres} apellidos={p.apellidos} fotoUrl={p.foto_url} />
                       {p.nombre_completo}
                     </Link>
                   </td>
@@ -181,6 +222,48 @@ export default function Listado() {
                     {p.cumplimiento === null ? 'Sin datos' : `${Math.round(p.cumplimiento)} %`}
                   </td>
                   <td className="px-4 py-3">{formatearFecha(p.ultima_consulta)}</td>
+                  <td className="px-4 py-3">
+                    {p.estado === 'activo' && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        {confirmar === p.id ? (
+                          <>
+                            <span>¿Archivar a {p.nombres}?</span>
+                            <Button
+                              size="sm"
+                              variant="destructive"
+                              disabled={archivar.isPending}
+                              onClick={() => archivar.mutate(p.id)}
+                            >
+                              Confirmar archivo
+                            </Button>
+                            <Button size="sm" variant="ghost" onClick={() => setConfirmar(null)}>
+                              Cancelar
+                            </Button>
+                          </>
+                        ) : (
+                          <>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              disabled={iniciar.isPending}
+                              onClick={() => iniciar.mutate(p.id)}
+                            >
+                              Iniciar consulta
+                            </Button>
+                            <Link
+                              className={buttonVariants({ size: 'sm', variant: 'outline' })}
+                              to={`/agenda?paciente=${p.id}`}
+                            >
+                              Agendar
+                            </Link>
+                            <Button size="sm" variant="ghost" onClick={() => setConfirmar(p.id)}>
+                              Archivar
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
