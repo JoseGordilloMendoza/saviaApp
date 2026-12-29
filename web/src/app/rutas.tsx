@@ -1,6 +1,6 @@
 import { Navigate, Outlet, type RouteObject } from 'react-router'
 import { AvisoConexion } from '@/componentes/AvisoConexion'
-import { PaginaEnConstruccion } from '@/modulos/PaginaEnConstruccion'
+import Configuracion from '@/modulos/configuracion/Configuracion'
 import { PantallaSubmodulo } from '@/modulos/consulta/PantallaSubmodulo'
 import { buscarModulo, primeraRuta } from '@/modulos/consulta/modulos'
 import Diseno from './Diseno'
@@ -61,7 +61,7 @@ export const rutas: RouteObject[] = [
                 ],
               },
               { path: 'base-de-datos/examenes', element: <ExamenesBase /> },
-              { path: 'configuracion', element: <PaginaEnConstruccion titulo="Configuración" /> },
+              { path: 'configuracion', element: <Configuracion /> },
               { path: 'cambiar-contrasena', element: <CambiarContrasena /> },
               {
                 path: 'consulta/:consultaId',

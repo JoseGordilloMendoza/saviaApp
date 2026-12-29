@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Printer } from 'lucide-react'
+import { Semaforo } from '@/modulos/configuracion/Semaforo'
 import { api } from '@/api/cliente'
-import { Campo } from '@/componentes/Campo'
 import { mensajeDe } from '@/componentes/errores'
 import { formatearNumero, formatearPorciones } from '@/componentes/formato'
 import { cn } from '@/lib/utils'
@@ -16,7 +16,7 @@ import type {
   Cantidad,
   ColorSemaforo,
   ComidaPlan,
-  ConfiguracionSemaforo,
+
   ItemPlan,
   Plan,
   PlanResumen,
@@ -180,7 +180,7 @@ export function PlanAlimentacionPantalla() {
           </nav>
           <ResumenDia plan={datos} dia={dia} />
           <Dia key={dia} plan={datos} dia={dia} editable={editable} alCambiar={refrescar} />
-          <Semaforo />
+          <div className="print:hidden"><Semaforo /></div>
         </>
       )}
       {hoja.data && <HojaImpresion datos={hoja.data} />}
@@ -375,74 +375,5 @@ function Fila({
         )}
       </td>
     </tr>
-  )
-}
-
-/** Configuración · Semáforo (FR-037): el verde (90-110 %) es fijo; el resto lo elige la nutricionista. */
-function Semaforo() {
-  const cliente = useQueryClient()
-  const [error, setError] = useState<string | null>(null)
-  const config = useQuery({
-    queryKey: ['semaforo'],
-    queryFn: () => api.get<ConfiguracionSemaforo>('configuracion/semaforo/'),
-  })
-  const [inferior, setInferior] = useState<string | null>(null)
-  const [superior, setSuperior] = useState<string | null>(null)
-  const guardar = useMutation({
-    mutationFn: () =>
-      api.patch('configuracion/semaforo/', {
-        version: config.data!.version,
-        limite_inferior: Number(
-          (inferior ?? config.data!.limite_inferior).toString().replace(',', '.'),
-        ),
-        limite_superior: Number(
-          (superior ?? config.data!.limite_superior).toString().replace(',', '.'),
-        ),
-      }),
-    onSuccess: () => {
-      setError(null)
-      setInferior(null)
-      setSuperior(null)
-      void cliente.invalidateQueries({ queryKey: ['semaforo'] })
-      void cliente.invalidateQueries({ queryKey: ['plan'] })
-    },
-    onError: (e) => setError(mensajeDe(e)),
-  })
-  if (!config.data) return null
-  return (
-    <div className="print:hidden">
-      <Tarjeta titulo="Configuración · Semáforo">
-        <p className="mb-3 text-sm text-secundario">
-          El verde va de 90 % a 110 % y no cambia. Los planes ya publicados conservan los límites
-          con que se publicaron.
-        </p>
-        <div className="flex flex-wrap items-end gap-3">
-          <Campo
-            etiqueta="Límite inferior (menor que 90 %)"
-            inputMode="decimal"
-            value={inferior ?? config.data.limite_inferior}
-            onChange={(e) => setInferior(e.target.value)}
-          />
-          <Campo
-            etiqueta="Límite superior (mayor que 110 %)"
-            inputMode="decimal"
-            value={superior ?? config.data.limite_superior}
-            onChange={(e) => setSuperior(e.target.value)}
-          />
-          <button
-            type="button"
-            className="h-10 rounded-campo bg-bosque px-3 text-sm text-white"
-            onClick={() => guardar.mutate()}
-          >
-            Guardar límites
-          </button>
-        </div>
-        {error && (
-          <p role="alert" className="mt-2 text-sm text-error">
-            {error}
-          </p>
-        )}
-      </Tarjeta>
-    </div>
   )
 }
