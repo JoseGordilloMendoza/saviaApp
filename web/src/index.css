@@ -80,6 +80,20 @@
   --radius: 0.625rem;
 }
 
+/* Si la pantalla tiene una hoja para imprimir, se imprime solo esa hoja (FR-039). */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body:has(> .hoja-impresion) {
+    background: white;
+  }
+  body:has(> .hoja-impresion) > #root {
+    display: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

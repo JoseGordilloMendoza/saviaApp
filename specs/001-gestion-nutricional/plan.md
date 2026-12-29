@@ -75,7 +75,7 @@ nutricionista, unas 35 pantallas web (10 solo de estructura) y 6 pantallas de ap
 
 **Resultado**: pasa con dos desvíos justificados. Re-evaluado tras la fase 1: sin cambios.
 
-## Diseño del Inicio web (FR-058, SC-011)
+## Diseño del Inicio web (FR-059, SC-011)
 
 El portal reemplazará el marcador de Inicio por una vista de solo lectura. Reutilizará la sesión,
 los componentes visuales y la API de citas existentes. La historia 8 cubre la vista y la agenda.

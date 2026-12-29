@@ -24,6 +24,20 @@ export function formatearNumero(
   return formatos[decimales].format(valor)
 }
 
+const factor = new Intl.NumberFormat(LOCALE_NUMEROS, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 3,
+})
+
+/** Factor de actividad: 1,2 · 1,55 · 1,375, sin redondearlo. */
+export const formatearFactor = (valor: number) => factor.format(valor)
+
+const porciones = new Intl.NumberFormat(LOCALE_NUMEROS, { maximumFractionDigits: 2 })
+
+/** «1 porción», «1,5 porciones»: sin decimales que sobren. */
+export const formatearPorciones = (valor: number) =>
+  `${porciones.format(valor)} ${valor === 1 ? 'porción' : 'porciones'}`
+
 export const formatearKg = (valor: number | null | undefined) =>
   valor === null || valor === undefined ? '—' : `${formatearNumero(valor, 1)} kg`
 

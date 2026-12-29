@@ -13,7 +13,7 @@ import {
 import { api } from '@/api/cliente'
 import { Campo } from '@/componentes/Campo'
 import { mensajeDe } from '@/componentes/errores'
-import { formatearNumero } from '@/componentes/formato'
+import { formatearFecha, formatearNumero } from '@/componentes/formato'
 import { Provisional, aNumero } from './ModuloAutoguardado'
 import { useConsulta } from './useConsulta'
 import { Selector, Tarjeta, filas } from './ui'
@@ -46,9 +46,9 @@ function Grafica({
       <ResponsiveContainer>
         <LineChart data={datos}>
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="fecha" />
+          <XAxis dataKey="fecha" tickFormatter={formatearFecha} />
           <YAxis domain={['auto', 'auto']} />
-          <Tooltip />
+          <Tooltip labelFormatter={(fecha) => formatearFecha(String(fecha))} />
           {min !== null && max !== null && <ReferenceArea y1={min} y2={max} fillOpacity={0.12} />}
           <Line type="monotone" dataKey="valor" strokeWidth={2} dot />
         </LineChart>
@@ -164,7 +164,7 @@ function TarjetaExamen({
           <ul className="flex flex-col gap-1 text-sm">
             {resultados.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center gap-2">
-                <span>{r.fecha}</span>
+                <span>{formatearFecha(r.fecha)}</span>
                 <span>
                   {examen.tipo_resultado === 'curva' && r.valores_curva
                     ? Object.entries(r.valores_curva)

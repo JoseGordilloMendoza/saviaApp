@@ -14,7 +14,7 @@ Referencia visual: mockups de Figma revisados con la clienta. Estados de cada pa
 | Pantalla | Estado | Requisitos |
 |---|---|---|
 | Ingreso, recuperar y cambiar contraseña | Funcional | FR-003 |
-| Inicio | Funcional prevista, pendiente de implementación | FR-058, FR-001, FR-010 |
+| Inicio | Funcional prevista, pendiente de implementación | FR-059, FR-001, FR-010 |
 | Listado de pacientes | Funcional (cumplimiento "sin datos") | FR-008, FR-009 |
 | Nuevo paciente y expediente | Funcional | FR-006, FR-007, FR-053 |
 | Agenda | Funcional | FR-010 |

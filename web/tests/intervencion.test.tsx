@@ -160,3 +160,46 @@ describe('intervención', () => {
     expect((await screen.findAllByText('falta el peso')).length).toBe(3)
   })
 })
+
+describe('hoja para imprimir (FR-039)', () => {
+  const lunes = plan.comidas[0]
+  const semana = {
+    ...plan,
+    comidas: [
+      lunes,
+      {
+        ...lunes,
+        id: 'cm2',
+        dia: 2,
+        tiempo_comida: 'Cena',
+        items: [{ ...item, id: 'i2', nombre: 'Lenteja cocida' }],
+      },
+    ],
+  }
+
+  it('lleva toda la semana y el nombre del paciente, sin semáforo ni notas', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'POST auth/renovar/': { acceso: 'a2', renovacion: 'r2' },
+      'GET consultas/c1/': consulta,
+      'GET consultas/c1/planes/': [{ id: 'pl1', numero_version: 1, estado: 'borrador' }],
+      'GET planes/pl1/': semana,
+      'GET planes/pl1/impresion/': {
+        paciente: 'María Quispe',
+        nutricionista: 'Nutricionista Demo',
+        plan: semana,
+      },
+      'GET configuracion/semaforo/': { limite_inferior: 80, limite_superior: 120, version: 1 },
+    })
+    montar('/consulta/c1/intervencion/plan-alimentacion')
+    const hoja = await screen.findByRole('article', { name: 'Hoja para imprimir' })
+    expect(hoja.parentElement).toBe(document.body)
+    expect(hoja).toHaveTextContent('María Quispe')
+    expect(hoja).toHaveTextContent('Lunes')
+    expect(hoja).toHaveTextContent('Martes')
+    expect(hoja).toHaveTextContent('Lenteja cocida')
+    expect(hoja).not.toHaveTextContent('Adecuado')
+    expect(hoja).not.toHaveTextContent('Nota')
+    expect(screen.getByRole('complementary', { name: 'Consulta' })).toHaveClass('print:hidden')
+  })
+})

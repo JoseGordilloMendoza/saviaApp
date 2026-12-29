@@ -390,24 +390,31 @@ describe('expediente', () => {
   })
 
   it('genera la cuenta de la app y muestra la contraseña temporal una sola vez', async () => {
+    // Como en la API real: al crear la cuenta cambia la versión del paciente
+    let actual = paciente
     const llamadas = simularApi({
       ...base,
-      'GET pacientes/p1/': { cuerpo: paciente },
-      'POST pacientes/p1/cuenta-app/': {
-        estado: 201,
-        cuerpo: {
-          correo: 'lucia@ejemplo.test',
-          rol: 'paciente',
-          accion: 'creada',
-          contrasena_temporal: 'Ab3dEf5hJk7m',
-        },
+      'GET pacientes/p1/': () => ({ cuerpo: actual }),
+      'POST pacientes/p1/cuenta-app/': () => {
+        actual = { ...paciente, tiene_cuenta_app: true, version: 2 }
+        return {
+          estado: 201,
+          cuerpo: {
+            correo: 'lucia@ejemplo.test',
+            rol: 'paciente',
+            accion: 'creada',
+            contrasena_temporal: 'Ab3dEf5hJk7m',
+          },
+        }
       },
     })
     montar('/pacientes/p1')
     const u = userEvent.setup()
     await u.type(await screen.findByLabelText('Correo de la cuenta'), 'lucia@ejemplo.test')
     await u.click(screen.getByRole('button', { name: /Generar cuenta/ }))
-    expect(await screen.findByText('Ab3dEf5hJk7m')).toBeInTheDocument()
+    // Sigue a la vista cuando ya llegó la versión nueva del expediente
+    expect(await screen.findByRole('button', { name: /Reiniciar contraseña/ })).toBeInTheDocument()
+    expect(screen.getByText('Ab3dEf5hJk7m')).toBeInTheDocument()
     expect(llamadas.find((l) => l.clave === 'POST pacientes/p1/cuenta-app/')?.cuerpo).toEqual({
       correo: 'lucia@ejemplo.test',
     })

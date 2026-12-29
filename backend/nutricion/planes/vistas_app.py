@@ -15,7 +15,8 @@ from nutricion.calculos import lista_compras
 from pacientes.models import EstadoPaciente, Paciente
 
 from . import servicios
-from .models import EstadoPlan, ItemPlan, PlanAlimentacion
+from .models import ItemPlan
+from .servicios import plan_publicado
 
 MAX_DIAS_COMPRAS = 31
 
@@ -26,14 +27,6 @@ def pacientes_vinculados(usuario):
     if usuario.rol == Rol.PACIENTE:
         return activos.filter(usuario_app=usuario)
     return activos.filter(tutores__usuario_app=usuario).distinct()
-
-
-def plan_publicado(paciente):
-    return (
-        PlanAlimentacion.objects.filter(consulta__paciente=paciente, estado=EstadoPlan.PUBLICADO)
-        .order_by("-publicado_en")
-        .first()
-    )
 
 
 def _fecha(texto, defecto: date) -> date:

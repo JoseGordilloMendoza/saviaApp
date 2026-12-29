@@ -51,15 +51,23 @@ export default function MarcoConsulta() {
             key={m.ruta}
             to={primeraRuta(m)}
             className={cn(
-              'flex h-9 items-center gap-2 rounded-pildora px-3.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-verde',
+              'flex h-11 items-center gap-2 rounded-pildora py-1 pr-1 pl-1 text-sm whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-verde xl:pr-3.5',
               m.ruta === modulo.ruta
                 ? 'bg-salvia font-semibold text-bosque'
                 : 'text-secundario hover:bg-salvia/60',
             )}
             aria-current={m.ruta === modulo.ruta ? 'page' : undefined}
+            title={m.nombre}
           >
-            <m.icono aria-hidden className="size-5" />
-            <span>
+            <span
+              aria-hidden
+              className="grid size-9 shrink-0 place-items-center rounded-full text-white"
+              style={{ backgroundColor: m.color }}
+            >
+              <m.icono className="size-5" />
+            </span>
+            {/* En pantallas angostas solo el módulo activo lleva su nombre a la vista. */}
+            <span className={m.ruta === modulo.ruta ? 'pr-2.5 xl:pr-0' : 'max-xl:sr-only'}>
               {m.numero}. {m.nombre}
             </span>
           </NavLink>

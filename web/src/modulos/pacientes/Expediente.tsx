@@ -50,8 +50,9 @@ export default function Expediente() {
         </Link>
       </Vista>
     )
-  // La clave reinicia el formulario cuando llega una versión nueva del paciente
-  return <Ficha key={`${data.id}-${data.version}`} paciente={data} />
+  // Una ficha por paciente. No lleva la versión en la clave: crear la cuenta la cambia, y volver a
+  // montar borraría la contraseña temporal. El formulario se actualiza con su propio `reset`.
+  return <Ficha key={data.id} paciente={data} />
 }
 
 function Ficha({ paciente }: { paciente: Paciente }) {

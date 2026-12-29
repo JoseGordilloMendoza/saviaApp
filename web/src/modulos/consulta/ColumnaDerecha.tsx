@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { mensajeDe } from '@/componentes/errores'
 import { guardarTodo } from '@/guardado/useGuardadoAutomatico'
 import { Cronometro } from './Cronometro'
-import { BuscadorNotas, NotaConsultaRica, NotaPermanente } from './NotaRica'
+import { BuscadorNotas, NotasDeConsulta } from './NotaRica'
 import type { Consulta } from './tipos'
 
 /** Columna derecha de toda pantalla de consulta: cronómetro, terminar y notas (FR-013, FR-014). */
@@ -27,7 +27,7 @@ export function ColumnaDerecha({ consulta }: { consulta: Consulta }) {
   return (
     <aside
       aria-label="Consulta"
-      className="flex w-72 shrink-0 flex-col gap-4 border-l border-linea bg-white p-4"
+      className="flex w-72 shrink-0 flex-col gap-4 border-l border-linea bg-white p-4 print:hidden"
     >
       <Cronometro inicio={consulta.inicio} duracionSegundos={consulta.duracion_segundos} />
 
@@ -59,8 +59,7 @@ export function ColumnaDerecha({ consulta }: { consulta: Consulta }) {
         </p>
       )}
 
-      <NotaPermanente pacienteId={consulta.paciente} />
-      <NotaConsultaRica consultaId={consulta.id} />
+      <NotasDeConsulta pacienteId={consulta.paciente} consultaId={consulta.id} />
       <BuscadorNotas pacienteId={consulta.paciente} />
     </aside>
   )

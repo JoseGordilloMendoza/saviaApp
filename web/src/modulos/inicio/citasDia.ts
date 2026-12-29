@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/api/cliente'
-
-interface CitaDia {
-  id: string
-  inicio: string
-  paciente_nombre: string
-}
+import type { Cita as CitaDia } from '../agenda/citas'
 
 interface PaginaCitas {
   results: CitaDia[]

@@ -19,6 +19,11 @@ _PROBLEMAS = {
 }
 
 
+def _numero(valor) -> str:
+    """El número como se escribe en el Perú: con coma decimal y sin ceros de más."""
+    return f"{float(valor):g}".replace(".", ",")
+
+
 def borrador(*, adulto: bool, imc: dict | None, cintura: dict | None) -> dict:
     """Borrador `{disponible, problema, etiologia, signos_sintomas}` o el motivo de no ofrecerlo."""
     base = {"provisional": PROVISIONAL, "pendiente": PENDIENTE}
@@ -30,10 +35,11 @@ def borrador(*, adulto: bool, imc: dict | None, cintura: dict | None) -> dict:
     problema = _PROBLEMAS.get(clasificacion)
     if problema is None:
         return {**base, "disponible": False, "motivo": "sin_hallazgos"}
-    signos = [f"IMC de {imc['valor']} kg/m² ({clasificacion.lower()})"]
+    signos = [f"IMC de {_numero(imc['valor'])} kg/m² ({clasificacion.lower()})"]
     if cintura and cintura.get("riesgo") in ("aumentado", "alto"):
         signos.append(
-            f"cintura de {cintura['valor']} cm con riesgo cardiometabólico {cintura['riesgo']}"
+            f"cintura de {_numero(cintura['valor'])} cm "
+            f"con riesgo cardiometabólico {cintura['riesgo']}"
         )
     return {
         **base,

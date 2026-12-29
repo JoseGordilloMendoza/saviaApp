@@ -1,21 +1,31 @@
 import {
-  Activity,
   Apple,
+  Bike,
+  Calculator,
+  ChartPie,
+  ClipboardCheck,
   ClipboardList,
+  Clock,
   Dumbbell,
+  Eye,
+  FileHeart,
   FlaskConical,
+  Footprints,
+  GraduationCap,
   HeartPulse,
+  History,
   LineChart,
-  NotebookPen,
+  PersonStanding,
   Pill,
-  Ruler,
+  Repeat,
   Salad,
   Scale,
   Soup,
   Stethoscope,
   Target,
-  Timer,
+  TrendingUp,
   UtensilsCrossed,
+  Zap,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -37,6 +47,8 @@ export interface Modulo {
   numero: number
   nombre: string
   icono: LucideIcon
+  /** Color propio de la ficha de sus íconos; el ícono va en blanco encima. */
+  color: string
   submodulos: Submodulo[]
 }
 
@@ -47,6 +59,7 @@ export const MODULOS: Modulo[] = [
     numero: 1,
     nombre: 'Evaluación e historia clínica',
     icono: Stethoscope,
+    color: '#c4543a',
     submodulos: [
       {
         ruta: 'resumen',
@@ -66,7 +79,7 @@ export const MODULOS: Modulo[] = [
         ruta: 'historia-clinica',
         numero: '1.2',
         nombre: 'Historia clínica',
-        icono: NotebookPen,
+        icono: FileHeart,
         estado: 'funcional',
       },
       {
@@ -87,7 +100,7 @@ export const MODULOS: Modulo[] = [
         ruta: 'estilo-de-vida',
         numero: '1.5',
         nombre: 'Estilo de vida',
-        icono: Activity,
+        icono: Footprints,
         estado: 'parcial',
       },
     ],
@@ -96,34 +109,35 @@ export const MODULOS: Modulo[] = [
     ruta: 'fisica',
     numero: 2,
     nombre: 'Física y antropométrica',
-    icono: Ruler,
+    icono: PersonStanding,
+    color: '#2f6f9f',
     submodulos: [
       {
         ruta: 'mediciones',
         numero: '2.1',
         nombre: 'Mediciones básicas',
-        icono: Ruler,
+        icono: Scale,
         estado: 'parcial',
       },
       {
         ruta: 'composicion-corporal',
         numero: '2.2',
         nombre: 'Composición corporal',
-        icono: Scale,
+        icono: ChartPie,
         estado: 'estructura',
       },
       {
         ruta: 'bioimpedancia',
         numero: '2.3',
         nombre: 'Bioimpedancia',
-        icono: Activity,
+        icono: Zap,
         estado: 'estructura',
       },
       {
         ruta: 'signos-fisicos',
         numero: '2.4',
         nombre: 'Signos físicos',
-        icono: Stethoscope,
+        icono: Eye,
         estado: 'estructura',
       },
       {
@@ -140,19 +154,20 @@ export const MODULOS: Modulo[] = [
     numero: 3,
     nombre: 'Dietética',
     icono: Apple,
+    color: '#4f8a34',
     submodulos: [
       {
         ruta: 'antecedentes',
         numero: '3.1',
         nombre: 'Antecedentes dietéticos',
-        icono: NotebookPen,
+        icono: History,
         estado: 'funcional',
       },
       {
         ruta: 'recordatorio-24h',
         numero: '3.2',
         nombre: 'Recordatorio de 24 horas',
-        icono: Timer,
+        icono: Clock,
         estado: 'funcional',
       },
       {
@@ -169,19 +184,20 @@ export const MODULOS: Modulo[] = [
     numero: 4,
     nombre: 'Intervención',
     icono: Target,
+    color: '#b0701a',
     submodulos: [
       {
         ruta: 'diagnostico',
         numero: '4.1',
         nombre: 'Diagnóstico PES',
-        icono: ClipboardList,
+        icono: ClipboardCheck,
         estado: 'funcional',
       },
       {
         ruta: 'requerimientos',
         numero: '4.2',
         nombre: 'Requerimientos',
-        icono: Scale,
+        icono: Calculator,
         estado: 'parcial',
       },
       {
@@ -202,21 +218,21 @@ export const MODULOS: Modulo[] = [
         ruta: 'cambio-habitos',
         numero: '4.5',
         nombre: 'Cambio de hábitos',
-        icono: Target,
+        icono: Repeat,
         estado: 'estructura',
       },
       {
         ruta: 'educacion',
         numero: '4.6',
         nombre: 'Educación nutricional',
-        icono: NotebookPen,
+        icono: GraduationCap,
         estado: 'estructura',
       },
       {
         ruta: 'actividad-fisica',
         numero: '4.7',
         nombre: 'Actividad física',
-        icono: Dumbbell,
+        icono: Bike,
         estado: 'estructura',
       },
     ],
@@ -226,12 +242,13 @@ export const MODULOS: Modulo[] = [
     numero: 5,
     nombre: 'Monitoreo',
     icono: LineChart,
+    color: '#7a5aa6',
     submodulos: [
       {
         ruta: 'seguimiento',
         numero: '5.1',
         nombre: 'Seguimiento',
-        icono: LineChart,
+        icono: TrendingUp,
         estado: 'estructura',
       },
     ],
