@@ -1,10 +1,13 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, renderHook, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { borrarTokens } from '@/api/cliente'
+import { api, borrarTokens } from '@/api/cliente'
 import { rutas } from '@/app/rutas'
 import { ProveedorSesion } from '@/app/sesion/ProveedorSesion'
+import { diaEnLima, useCitasDia } from '@/modulos/inicio/citasDia'
+import type { ReactNode } from 'react'
 
 const usuario = {
   id: 'u1',
@@ -19,7 +22,7 @@ const usuario = {
 }
 
 /** Simula la API: sesión iniciada, totales de pacientes según el estado y las citas de hoy. */
-function simularApi(citas: unknown[]) {
+function simularApi(citas: unknown[], fallarPrimeraCita = false) {
   const pedidas: string[] = []
   vi.stubGlobal(
     'fetch',
@@ -27,6 +30,10 @@ function simularApi(citas: unknown[]) {
       const { pathname, searchParams } = new URL(url)
       const ruta = pathname.replace('/api/v1/', '')
       pedidas.push(`${ruta}?${searchParams}`)
+      if (ruta === 'citas/' && fallarPrimeraCita) {
+        fallarPrimeraCita = false
+        throw new TypeError('Sin conexión')
+      }
       const cuerpo =
         ruta === 'auth/renovar/'
           ? { acceso: 'a', renovacion: 'r' }
@@ -60,6 +67,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 describe('inicio', () => {
@@ -103,5 +111,37 @@ describe('inicio', () => {
     simularApi([])
     montar()
     expect(await screen.findByText('No tienes citas hoy.')).toBeInTheDocument()
+  })
+
+  it('permite reintentar si falla la conexión de citas', async () => {
+    simularApi([], true)
+    montar()
+    expect(await screen.findByRole('alert')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
+    expect(await screen.findByText('No tienes citas hoy.')).toBeInTheDocument()
+  })
+})
+
+describe('citas del día en Lima', () => {
+  it('usa la fecha de Lima aunque el navegador esté en otro día UTC', () => {
+    expect(diaEnLima(new Date('2026-12-11T02:00:00Z'))).toBe('2026-12-10')
+  })
+
+  it('recorre las páginas y ordena las citas', async () => {
+    vi.spyOn(api, 'get').mockImplementation(async (ruta) => {
+      if (String(ruta).includes('page=2')) return {
+        results: [{ id: '1', inicio: '2026-12-10T09:00:00-05:00', paciente_nombre: 'Eva' }], next: null,
+      } as never
+      return {
+        results: [{ id: '2', inicio: '2026-12-10T11:00:00-05:00', paciente_nombre: 'Luis' }], next: '?page=2',
+      } as never
+    })
+    const cliente = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={cliente}>{children}</QueryClientProvider>
+    )
+    const { result } = renderHook(() => useCitasDia('u1'), { wrapper })
+    await waitFor(() => expect(result.current.data?.map((c) => c.id)).toEqual(['1', '2']))
+    expect(api.get).toHaveBeenCalledTimes(2)
   })
 })

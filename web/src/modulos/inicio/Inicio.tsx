@@ -8,12 +8,13 @@ import { formatearHora } from '@/componentes/formato'
 import { TituloVista, Vista } from '@/componentes/Vista'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import type { Cita } from '../agenda/citas'
-import { filas, Tarjeta } from '../consulta/clinicos/ui'
-import { hoyISO, iniciales, textoEdad } from '../pacientes/edad'
+import { Tarjeta } from '../consulta/clinicos/ui'
+import { iniciales, textoEdad } from '../pacientes/edad'
 import type { Pagina, PacienteLista } from '../pacientes/tipos'
+import { useCitasDia } from './citasDia'
 
 const fechaLarga = new Intl.DateTimeFormat('es-PE', {
+  timeZone: 'America/Lima',
   weekday: 'long',
   day: 'numeric',
   month: 'long',
@@ -21,9 +22,10 @@ const fechaLarga = new Intl.DateTimeFormat('es-PE', {
 })
 
 /** Cuántos pacientes hay en un estado; basta una fila porque la API manda el total. */
-function useTotal(estado: 'activo' | 'archivado') {
+function useTotal(estado: 'activo' | 'archivado', usuarioId: string | undefined) {
   return useQuery({
-    queryKey: ['pacientes', 'total', estado],
+    queryKey: ['pacientes', 'total', usuarioId, estado],
+    enabled: Boolean(usuarioId),
     queryFn: () =>
       api.get<Pagina<PacienteLista>>('pacientes/', { consulta: { estado, page_size: 1 } }),
     select: (pagina) => pagina.count,
@@ -77,14 +79,10 @@ function Cifra({
 export default function Inicio() {
   const { usuario } = useSesion()
   const perfil = usuario?.nutricionista
-  const hoy = hoyISO()
-  const activos = useTotal('activo')
-  const archivados = useTotal('archivado')
-  const citas = useQuery({
-    queryKey: ['citas', hoy, hoy],
-    queryFn: () => api.get<{ results: Cita[] }>(`citas/?desde=${hoy}&hasta=${hoy}&page_size=100`),
-  })
-  const deHoy = filas(citas.data)
+  const activos = useTotal('activo', usuario?.id)
+  const archivados = useTotal('archivado', usuario?.id)
+  const citas = useCitasDia(usuario?.id)
+  const deHoy = citas.data ?? []
   const proxima = deHoy.find((c) => new Date(c.fin) > new Date())
   const error = activos.error ?? archivados.error ?? citas.error
   const fecha = fechaLarga.format(new Date())
@@ -113,9 +111,14 @@ export default function Inicio() {
       </header>
 
       {error && (
-        <p role="alert" className="text-sm text-error">
-          {mensajeDe(error)}
-        </p>
+        <div role="alert" className="flex items-center gap-3 text-sm text-error">
+          <p>{mensajeDe(error)}</p>
+          <Button type="button" variant="outline" onClick={() => {
+            if (activos.isError) void activos.refetch()
+            if (archivados.isError) void archivados.refetch()
+            if (citas.isError) void citas.refetch()
+          }}>Reintentar</Button>
+        </div>
       )}
 
       <div className="grid gap-3 sm:grid-cols-3">

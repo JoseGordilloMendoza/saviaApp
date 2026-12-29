@@ -61,10 +61,14 @@ Este contrato fija recursos, permisos y convenciones. El detalle de campos sale 
 | `POST pacientes/{id}/cuenta-app/` | Crea o reinicia la cuenta de la app (paciente adulto o tutor) con contraseña temporal |
 | `GET, POST etiquetas/` y `PATCH, DELETE etiquetas/{id}/` | Etiquetas del espacio |
 | `GET, PUT pacientes/{id}/nota-permanente/` | Nota permanente |
-| `GET, POST citas/` (`?desde=&hasta=`) y `PATCH, DELETE citas/{id}/` | Agenda; la respuesta de alta incluye `cruces` si los hay |
+| `GET, POST citas/` (`?desde=&hasta=`) y `PATCH, DELETE citas/{id}/` | Agenda e Inicio web; la respuesta de alta incluye `cruces` si los hay |
 
 El listado devuelve por fila: foto, nombre, edad, etiquetas, cumplimiento (`null` = sin datos)
 y fecha de la última consulta.
+
+Para Inicio web, `GET citas/?desde=AAAA-MM-DD&hasta=AAAA-MM-DD` devuelve las citas del espacio
+autenticado cuyo inicio cae en la fecha indicada en Lima. Los límites son inclusivos por día.
+El portal recorre `next` hasta terminar y usa `inicio` y `paciente_nombre` para el resumen.
 
 ### Consulta (historias 2, 3 y 7)
 

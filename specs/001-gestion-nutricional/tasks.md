@@ -425,6 +425,31 @@ Recorrido del portal y de la app sobre una base nueva con datos ficticios.
 
 ---
 
+## Phase 13: Ampliación de User Story 8 - Inicio web (FR-059, SC-011)
+
+**Goal**: Reemplazar el marcador de Inicio por el saludo y las citas de hoy del espacio privado,
+con accesos a Agenda y Pacientes y estados de carga, ausencia de citas y error.
+
+**Independent Test**: Ingresar con dos nutricionistas y comprobar el resumen de cada una para la
+fecha actual en Lima, incluyendo días sin citas y recuperación tras un error.
+
+### Tests for Inicio web
+
+- [X] T187 [P] [US8] Ampliar las pruebas de `GET citas/` para dos nutricionistas, filtros inclusivos del día y límites de fecha en Lima, en `backend/tests/api/test_citas.py`.
+- [X] T188 [P] [US8] Crear pruebas de Inicio con sesión y API simuladas para saludo, citas del día, paginación, ausencia de citas, carga, error, reintento y navegación a Agenda y Pacientes, en `web/tests/inicio.test.tsx`.
+
+### Implementation for Inicio web
+
+- [X] T189 [US8] Crear la consulta de citas del día en `web/src/modulos/inicio/citasDia.ts`: usar la API autenticada, recorrer todas las páginas, calcular la fecha en America/Lima y actualizarla al volver a Inicio o cambiar el día; incluir usuario y fecha en la clave de caché.
+- [X] T190 [US8] Crear `web/src/modulos/inicio/Inicio.tsx` con saludo desde la sesión, citas ordenadas por inicio con hora de Lima y nombre del paciente, accesos a Agenda y Pacientes, y estados de carga, vacío y error con reintento. Reutilizar el diseño visual del portal.
+- [X] T191 [US8] Conectar la vista Inicio a la ruta índice en `web/src/app/rutas.tsx` y retirar el marcador provisional de esa ruta.
+- [X] T192 [US8] Validar FR-059 y SC-011 ejecutando `backend/tests/api/test_citas.py` y `web/tests/inicio.test.tsx`, las pruebas completas, lint y build del portal según `specs/001-gestion-nutricional/quickstart.md`.
+
+**Checkpoint**: Inicio muestra solo las citas del espacio y del día en Lima. La navegación y los
+estados de la pantalla pasan sus pruebas.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

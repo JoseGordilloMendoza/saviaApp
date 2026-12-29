@@ -105,6 +105,9 @@ predefinidas (FR-009). Relación muchos a muchos con Paciente.
 `paciente`, `inicio`, `fin`, `nota`. Se advierte (no se bloquea) si se cruza con otra cita del
 mismo espacio. Las pasadas se conservan.
 
+Inicio del portal reutiliza estas citas filtradas por nutricionista y fecha de inicio en Lima.
+La vista muestra hora y nombre del paciente. No se añade una entidad ni se modifica el historial.
+
 ### NotaPermanente [T][H]
 
 `paciente` (una por paciente), `contenido_html` limpiado en la API (research R-13).
