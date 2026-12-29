@@ -16,6 +16,7 @@ import MarcoBaseDatos from '@/modulos/base-datos/MarcoBaseDatos'
 import MedidasCaseras from '@/modulos/base-datos/MedidasCaseras'
 import RecetasBase from '@/modulos/base-datos/Recetas'
 import MarcoConsulta from '@/modulos/consulta/MarcoConsulta'
+import Inicio from '@/modulos/inicio/Inicio'
 import Expediente from '@/modulos/pacientes/Expediente'
 import Listado from '@/modulos/pacientes/Listado'
 import NuevoPaciente from '@/modulos/pacientes/NuevoPaciente'
@@ -43,15 +44,7 @@ export const rutas: RouteObject[] = [
           {
             element: <Diseno />,
             children: [
-              {
-                index: true,
-                element: (
-                  <PaginaEnConstruccion
-                    titulo="Inicio"
-                    detalle="Aquí verás tu resumen del día cuando estén listos pacientes y agenda."
-                  />
-                ),
-              },
+              { index: true, element: <Inicio /> },
               { path: 'pacientes', element: <Listado /> },
               { path: 'pacientes/nuevo', element: <NuevoPaciente /> },
               { path: 'pacientes/:pacienteId', element: <Expediente /> },

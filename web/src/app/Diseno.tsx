@@ -28,13 +28,13 @@ export default function Diseno() {
               end={'fin' in resto}
               className={({ isActive }) =>
                 cn(
-                  'flex h-9 items-center gap-2 rounded-pildora px-3.5 text-sm outline-none',
+                  'flex h-9 items-center gap-2 rounded-pildora px-3.5 text-sm whitespace-nowrap outline-none',
                   'focus-visible:ring-2 focus-visible:ring-aji',
                   isActive ? 'bg-aji font-semibold text-bosque' : 'text-white/85 hover:bg-white/10',
                 )
               }
             >
-              <Icono aria-hidden className="size-5" />
+              <Icono aria-hidden className="size-6" />
               {etiqueta}
             </NavLink>
           ))}

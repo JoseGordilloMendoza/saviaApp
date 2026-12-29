@@ -67,5 +67,8 @@ describe('ValorCalculado', () => {
     render(<ValorCalculado dato={undefined} />)
     expect(screen.getByText('Pendiente de definición')).toBeInTheDocument()
     expect(textoMotivo('falta algo raro')).toBe('Falta algo raro')
+    expect(textoMotivo('falta_muneca')).toBe('Falta la muñeca')
+    expect(textoMotivo('falta_peso_maximo')).toBe('Falta el peso máximo')
+    expect(textoMotivo('elige_un_metodo')).toBe('Elige un método')
   })
 })

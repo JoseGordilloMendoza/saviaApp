@@ -51,6 +51,12 @@ String textoMedida(Object? medida) {
   return 'sin medida';
 }
 
+/// La fecha como la lee una persona: día/mes/año. Para la API se usa [fechaIso].
+String fechaVisible(DateTime fecha) =>
+    '${fecha.day.toString().padLeft(2, '0')}/'
+    '${fecha.month.toString().padLeft(2, '0')}/'
+    '${fecha.year}';
+
 String fechaIso(DateTime fecha) =>
     '${fecha.year.toString().padLeft(4, '0')}-'
     '${fecha.month.toString().padLeft(2, '0')}-'

@@ -4,12 +4,12 @@ import { Tarjeta } from '../clinicos/ui'
 import { ESTRUCTURA, VERSION_ESTRUCTURA } from './estructuraFrecuencia'
 import type { Frecuencia, FrecuenciaConsumo } from './tipos'
 
-const COLUMNAS: [Frecuencia, string][] = [
-  ['diario', 'Diario'],
-  ['casi_diario', 'Casi diario'],
-  ['semanal', 'Semanal'],
-  ['mensual', 'Mensual'],
-  ['nunca', 'Nunca'],
+const COLUMNAS: [Frecuencia, string, string][] = [
+  ['diario', 'Diario', ''],
+  ['casi_diario', 'Casi diario', '3 a 6 veces por semana'],
+  ['semanal', 'Semanal', '1 a 2 veces por semana'],
+  ['mensual', 'Mensual', '1 a 3 veces al mes'],
+  ['nunca', 'Nunca', 'o casi nunca'],
 ]
 
 export function FrecuenciaConsumoPantalla() {
@@ -46,33 +46,37 @@ export function FrecuenciaConsumoPantalla() {
                     <th scope="col" className="px-3 py-2 font-medium">
                       Alimento
                     </th>
-                    {COLUMNAS.map(([, nombre]) => (
-                      <th key={nombre} scope="col" className="px-3 py-2 text-center font-medium">
+                    {COLUMNAS.map(([clave, nombre, detalle]) => (
+                      <th key={clave} scope="col" className="px-3 py-2 text-center font-medium">
                         {nombre}
+                        {detalle && <span className="block text-xs font-normal">{detalle}</span>}
                       </th>
                     ))}
                   </tr>
                 </thead>
                 {ESTRUCTURA.map((g) => (
-                  <tbody key={g.grupo}>
-                    <tr>
-                      <th
-                        scope="colgroup"
-                        colSpan={COLUMNAS.length + 1}
-                        className="bg-crema px-3 py-1.5 text-left font-semibold text-bosque"
-                      >
-                        {g.grupo}
-                      </th>
-                    </tr>
+                  <tbody key={g.filas[0].clave} className="border-t border-linea">
+                    {g.encabezado && (
+                      <tr>
+                        <th
+                          scope="colgroup"
+                          colSpan={COLUMNAS.length + 1}
+                          className="bg-crema px-3 py-1.5 text-left font-semibold text-bosque"
+                        >
+                          {g.encabezado}
+                        </th>
+                      </tr>
+                    )}
                     {g.filas.map((f) => (
                       <tr key={f.clave} className={f.ias ? 'bg-verde/10' : undefined}>
-                        <th scope="row" className="px-3 py-2 text-left font-normal text-tinta">
+                        <th
+                          scope="row"
+                          className={`py-2 pr-3 text-left text-tinta ${
+                            f.ias ? 'pl-3 font-semibold' : 'pl-8 font-normal'
+                          }`}
+                        >
                           {f.nombre}
-                          {f.ias && (
-                            <span className="ml-2 text-xs text-secundario">
-                              (cuenta para el IAS)
-                            </span>
-                          )}
+                          {f.ias && <span className="sr-only"> (cuenta para el IAS)</span>}
                         </th>
                         {COLUMNAS.map(([clave, nombre]) => (
                           <td key={clave} className="px-3 py-2 text-center">
@@ -96,6 +100,10 @@ export function FrecuenciaConsumoPantalla() {
                 ))}
               </table>
             </div>
+            <p className="text-xs text-secundario">
+              Las filas resaltadas son las que cuentan para el IAS; los subgrupos se registran sin
+              calificar.
+            </p>
           </div>
         )
       }}

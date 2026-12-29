@@ -313,7 +313,7 @@ comparar totales y puntaje con un cálculo aprobado.
 - [X] T129 [P] [US7] Crear la pantalla 3.1 Antecedentes dietéticos (sí/no con comentario que se abre al marcar "sí") en `web/src/modulos/consulta/AntecedentesDieteticos.tsx`
 - [X] T130 [P] [US7] Crear la pantalla 3.2 Recordatorio de 24 horas con panel para agregar alimentos o recetas y gráfico circular (kcal totales, g y % por macronutriente, sector que se agranda al pasar el cursor) en `web/src/modulos/consulta/Recordatorio.tsx`
 - [X] T131 [P] [US7] Crear la pantalla 3.3 Frecuencia de consumo con columnas Diario, Casi diario, Semanal, Mensual y Nunca; encabezados de grupo de solo texto, subgrupos sin calificación y fila del IAS resaltada; la estructura se lee de `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` para cambiarla sin tocar la pantalla, en `web/src/modulos/consulta/FrecuenciaConsumo.tsx`
-- [X] T132 [US7] ⛔ BLOQUEADA (P-02) Reemplazar la estructura provisional de grupos por la tabla que reenviará la clienta en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` ✅ BASE PROVISIONAL (P-02: estructura en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts`, versión `provisional-1`)
+- [X] T132 [US7] ⛔ BLOQUEADA (P-02) Reemplazar la estructura provisional de grupos por la tabla que reenviará la clienta en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` ✅ BASE PROVISIONAL (P-02: estructura en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts`, versión `provisional-2`)
 
 **Checkpoint**: User Stories 1 a 7 funcionan de forma independiente
 
@@ -351,6 +351,77 @@ comparar totales y puntaje con un cálculo aprobado.
 - [X] T142 Buscar en el repositorio claves, contraseñas o archivos `.env` y confirmar que no hay ninguno (sin claves ni `.env` en el repositorio ni en su historial; solo `.env.example`)
 - [X] T143 Ejecutar todas las pruebas (`pytest`, `npm test`, `flutter test`) y la validación de [quickstart.md](quickstart.md) (pytest y npm test pasan; `flutter test` NO se pudo correr aquí: queda en manos de Jorge)
 - [X] T144 Configurar la copia de seguridad diaria obligatoria (constitución, principio II) con `pg_dump` desde un flujo programado en `.github/workflows/respaldo.yml`, guardando el respaldo cifrado fuera de Supabase con la conexión en un secreto del repositorio, y documentar cómo restaurarlo en `docs/respaldo.md` (ver Complexity Tracking de [plan.md](plan.md))
+
+---
+
+## Phase 12: Convergence
+
+**Purpose**: cerrar las diferencias halladas el 2026-12-12 entre [spec.md](spec.md) (incluidas las
+indicaciones de la reunión del 2026-12-04) y el código.
+
+### Ya resuelto
+
+- [X] T145 Restaurar las pruebas de `backend/tests/api/test_clinicos.py`, dañadas en el repositorio, según la constitución (flujo de trabajo)
+- [X] T146 [US5] Imprimir en A4 la dieta completa, con nombres y todos los días, sin la columna privada, en `web/src/modulos/consulta/intervencion/HojaImpresion.tsx` per FR-039 (partial)
+- [X] T147 [US7] Reorganizar la frecuencia de consumo en nueve grupos con encabezado, subgrupos sin calificar y fila del IAS resaltada, en `web/src/modulos/consulta/dietetica/estructuraFrecuencia.ts` per FR-029 (partial)
+- [X] T148 [US2] Completar los campos de estilo de vida en `web/src/modulos/consulta/clinicos/EstiloVida.tsx` per FR-020 (partial)
+- [X] T149 [US2] Describir cada nivel de actividad y registrar actividades por filas con aviso de horas en `web/src/modulos/consulta/clinicos/ActividadFisica.tsx` per FR-021 (partial)
+- [X] T150 [US2] Mostrar en el resumen las medidas y la dieta vigente, en `backend/consultas/resumen.py` y `web/src/modulos/consulta/clinicos/Resumen.tsx` per FR-012 (partial; la fase queda en T160)
+
+### Indicaciones de la reunión
+
+- [X] T151 [US2] Ordenar la historia clínica: motivo, cirugías, antecedentes personales, familiares y condición actual, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016 (contradicts)
+- [X] T152 [US2] Elegir el parentesco de una lista, guardar solo filas completas y poder agregar a las sugerencias lo que no está, en `web/src/modulos/consulta/clinicos/HistoriaClinica.tsx` per FR-016, FR-017 y US2/AC5 (partial)
+- [X] T153 [US7] Agregar recetas por porciones al recordatorio en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-027 (missing; T130 figuraba hecha)
+- [X] T154 [US7] Mostrar las kcal y, sobre cada sector, porcentaje y gramos, en `web/src/modulos/consulta/dietetica/Recordatorio.tsx` per FR-058 (partial)
+- [X] T155 [US5] Agregar recetas al plan desde la pantalla, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 y FR-049 (missing)
+- [X] T156 [US2] Abrir las notas en una ventana grande desde un ícono, en `web/src/modulos/consulta/NotaRica.tsx` per FR-014 (partial)
+- [X] T157 [P] Usar íconos más grandes, de color y representativos (balanza en mediciones) en `web/src/modulos/consulta/modulos.ts` y sus menús, según la sesión 2026-12-04 (partial; T139 figuraba hecha)
+- [X] T158 [P] Dibujar el cronómetro como un reloj en `web/src/modulos/consulta/Cronometro.tsx`, según la sesión 2026-12-04 (missing)
+
+### Faltantes anotados, sin implementar todavía
+
+- [ ] T159 ⛔ BLOQUEADA (P-02) Cargar la tabla de puntos del IAS en `backend/nutricion/datos/ias_reglas.json` y mostrar adecuado o no adecuado per FR-030
+- [ ] T160 ⛔ BLOQUEADA (sin fórmula) Definir con la clienta la fase (déficit, superávit o balance) y mostrarla en el resumen per FR-012
+- [ ] T161 ⛔ BLOQUEADA (P-03) Factores de actividad distintos por sexo y descripciones de los niveles intermedios en `backend/nutricion/datos/factores_actividad.csv` per FR-021
+- [ ] T162 [US6] Crear la pantalla de cambio de contraseña de la app en `mobile/lib/pantallas/` per FR-003 (missing)
+- [ ] T163 Guardar el historial de `ItemPlan`, `ComidaPlan`, `IngredienteReceta`, `FactorPropio`, `MedidaCasera` y `EquivalenciaMedida` per FR-004 (partial)
+- [ ] T164 [US1] Ofrecer en el listado iniciar consulta, agendar y archivar, y mostrar la foto, en `web/src/modulos/pacientes/Listado.tsx` per FR-008 (partial)
+- [ ] T165 [US1] Mostrar la edad en años y meses a toda edad en `web/src/modulos/pacientes/edad.ts` per FR-006 (partial)
+- [ ] T166 Crear las pantallas de estructura de Base de datos · Suplementos, Medicamentos y Ejercicios per FR-049 (missing; T109 figuraba hecha)
+- [ ] T167 [US6] Completar el porcentaje de rendimiento de la base común y permitir registrarlo en alimentos comunes per FR-040 (partial)
+- [ ] T168 Añadir `importar_alimentos` e `importar_medidas` a `docs/despliegue.md` (partial)
+
+### Comparación con los mockups (2026-12-12)
+
+Los mockups sirven de referencia; si difieren, rigen [spec.md](spec.md) y las indicaciones de la
+clienta.
+
+- [X] T169 [P] Escribir con tildes y «ñ» los motivos de dato faltante en `web/src/componentes/ValorCalculado.tsx` per FR-023 (partial)
+- [X] T170 [P] Usar coma decimal en el borrador del diagnóstico PES en `backend/nutricion/calculos/diagnostico.py` per FR-034 (partial)
+- [X] T171 [P] [US6] Mostrar como día/mes/año la fecha de la dieta del día en `mobile/lib/pantallas/dieta_dia.dart` per FR-041 (partial)
+- [X] T172 Construir el Inicio con los datos de la cuenta, accesos, cifras de pacientes y citas de hoy en `web/src/modulos/inicio/Inicio.tsx`, según `contracts/pantallas.md` (missing)
+- [ ] T173 Crear las pantallas de estructura de Catálogos y Complementos según `contracts/pantallas.md` (missing; T109 figuraba hecha)
+- [ ] T174 Llevar a Configuración el ajuste del semáforo, que hoy solo está al final del plan, según `contracts/pantallas.md` (partial)
+- [ ] T175 [US2] Mostrar "Sin datos" en la actividad reciente del resumen, en `web/src/modulos/consulta/clinicos/Resumen.tsx` per FR-012 (missing)
+- [ ] T176 [US5] Cambiar la cantidad de un alimento o receta del plan sin quitarlo y agregarlo de nuevo, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 (partial)
+- [ ] T177 [US3] Presentar los alimentos en una tabla compacta con panel de detalle, en `web/src/modulos/base-datos/Alimentos.tsx` per FR-054 (partial)
+- [ ] T178 Agrupar en columnas los campos de composición corporal (perímetros, pliegues y diámetros), sin cálculos, per FR-025 y FR-049 (partial)
+- [ ] T179 [US8] Presentar la agenda como cuadrícula por día y hora en `web/src/modulos/agenda/Agenda.tsx` per FR-010 (partial)
+- [ ] T180 [US5] Incluir la especialidad y el contacto de la nutricionista en la dieta impresa, en `web/src/modulos/consulta/intervencion/HojaImpresion.tsx` per FR-039 (partial)
+- [ ] T181 [P] Dar más elementos visuales (tarjetas, íconos y gráficos) a las pantallas que hoy son solo texto y números, empezando por el resumen y las mediciones, según la sesión 2026-12-04 (partial)
+- [ ] T182 [P] [US6] Acercar el inicio y la dieta del día de la app a los mockups, sin las secciones de progreso ni de fotos, per FR-041 (partial)
+
+
+### Verificación del flujo completo (2026-12-13)
+
+Recorrido del portal y de la app sobre una base nueva con datos ficticios.
+
+- [X] T183 [US1] Mantener a la vista la contraseña temporal al crear la cuenta de la app, en `web/src/modulos/pacientes/Expediente.tsx` per FR-002 (contradicts)
+- [X] T184 [US2] Mostrar como día/mes/año las fechas de los exámenes y del selector de consultas, en `web/src/modulos/consulta/clinicos/` (partial)
+- [ ] T185 [US6] Mostrar en la dieta de la app las porciones de cada receta en lugar de pesos vacíos, en `mobile/lib/pantallas/dieta_dia.dart` per FR-041 (partial)
+- [ ] T186 [US4] Poner primero en la búsqueda de alimentos los que empiezan por lo escrito; hoy "arroz" ofrece antes un alimento infantil (partial)
+
 
 ---
 

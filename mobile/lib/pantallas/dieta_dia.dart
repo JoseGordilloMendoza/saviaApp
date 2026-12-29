@@ -49,7 +49,7 @@ class _PantallaDietaDiaState extends ConsumerState<PantallaDietaDia> {
                 onPressed: () => _mover(-1),
               ),
               Text(
-                '${_diasSemana[_fecha.weekday - 1]} $clave',
+                '${_diasSemana[_fecha.weekday - 1]} ${fechaVisible(_fecha)}',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               IconButton(

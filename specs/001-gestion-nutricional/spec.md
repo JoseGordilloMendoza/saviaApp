@@ -55,6 +55,18 @@ por la clienta en la reunión.
 - Q: ¿El entregable incluye la app del paciente? → A: Sí, portal y app (decisión del equipo
   del 2026-12-04, por confirmar con la clienta).
 
+- Q: ¿Cómo quiere escribir las notas? → A: El espacio actual es muy pequeño. Un ícono de notas
+  que abra una ventana grande sobre la pantalla, con formato como negrita, que se guarde solo. La
+  división entre notas permanentes y notas de la consulta está bien.
+- Q: ¿Cómo debe ser el gráfico del recordatorio de 24 horas? → A: Circular, con el total de kcal;
+  al pasar el cursor sobre un sector se ven su porcentaje y sus gramos, y el sector se agranda.
+  Se agregan alimentos y recetas.
+- Q: ¿Qué cambios de diseño pide? → A: Íconos más grandes, de color y representativos (por
+  ejemplo una balanza para las mediciones) y un cronómetro más atractivo, como un reloj.
+- Q: ¿Cómo describir los niveles de actividad física? → A: Sedentario, menos de 2 horas de
+  ejercicio por semana; activo, más de 2 horas al día; muy activo, más de 4 o 5 horas al día.
+  Preguntó si los factores distinguen el sexo (sigue en P-03).
+
 ### Session 2026-12-05 (respuestas de la clienta a las preguntas pendientes)
 
 Fuente: transcripción de la reunión. Respondió las preguntas 2 a 8; la respuesta a la 1 no está
@@ -506,7 +518,8 @@ y que no llega al paciente sin aprobación.
 - **FR-014**: El sistema MUST ofrecer notas permanentes del paciente, visibles en todas sus
   consultas, y notas propias de cada consulta. Ambas MUST editarse desde todos los módulos en
   un área amplia con formato básico (por ejemplo negrita), guardarse y poder consultarse en
-  consultas posteriores.
+  consultas posteriores. El área amplia MUST abrirse desde un ícono de notas, como una ventana
+  grande sobre la pantalla.
 - **FR-056**: El sistema MUST guardar automáticamente mientras la nutricionista trabaja, sin
   depender de un botón "guardar", y mostrar que los datos están guardados. Ante un corte de luz
   o de conexión, lo ingresado MUST conservarse salvo, como máximo, los últimos segundos.
@@ -591,6 +604,8 @@ y que no llega al paciente sin aprobación.
 - **FR-027**: El recordatorio de 24 horas MUST permitir agregar comidas, alimentos y recetas y
   mostrar la energía total (kcal) y un gráfico circular de macronutrientes con gramos y
   porcentaje de cada uno.
+- **FR-058**: El gráfico del recordatorio MUST mostrar el total de kcal y, al pasar el cursor o
+  enfocar un sector, su porcentaje y sus gramos, agrandando ese sector.
 - **FR-028**: La frecuencia de consumo MUST usar el orden Diario, Casi diario (3 a 6 veces por
   semana), Semanal (1 a 2), Mensual (1 a 3 veces al mes) y Nunca o casi nunca.
 - **FR-029**: La frecuencia de consumo MUST organizarse en grupos con un encabezado de solo
