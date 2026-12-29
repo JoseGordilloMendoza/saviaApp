@@ -16,6 +16,6 @@ RUN DJANGO_SECRET_KEY=solo-para-collectstatic DATABASE_URL= python manage.py col
 RUN useradd --create-home savia && chown -R savia /app
 USER savia
 
-EXPOSE 8000
+EXPOSE 10000
 # `migrate` corre al arrancar: la base de Supabase queda al día en cada despliegue.
 CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 2 --timeout 60"]
