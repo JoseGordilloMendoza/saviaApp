@@ -185,13 +185,14 @@ class ListaComprasDeAppVista(_VistaDeApp):
             dia = (desde + timedelta(days=n)).isoweekday()
             veces[dia] = veces.get(dia, 0) + 1
         factores = servicios.factores_propios(plan.nutricionista)
+        rendimientos = servicios.rendimientos_propios(plan.nutricionista)
         lineas = []
         items = ItemPlan.objects.filter(
             Q(comida__plan=plan) & Q(comida__dia__in=list(veces))
         ).select_related("alimento__crudo_equivalente", "comida")
         for item in items:
             repeticiones = veces[item.comida.dia]
-            lineas += servicios.lineas_de_compra(item, repeticiones, factores)
+            lineas += servicios.lineas_de_compra(item, repeticiones, factores, rendimientos)
         return Response(
             {
                 "desde": desde.isoformat(),

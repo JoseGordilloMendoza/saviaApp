@@ -72,6 +72,21 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('base de datos de alimentos', () => {
+  it('permite guardar el rendimiento privado de un alimento común', async () => {
+    const llamadas = simular({
+      'GET auth/yo/': usuario,
+      'GET alimentos/grupos/': [],
+      'GET alimentos/': { count: 1, results: [arroz] },
+      'PUT alimentos/a1/rendimiento-propio/': { porcentaje_rendimiento: 85 },
+    })
+    renderizar()
+    await userEvent.click(await screen.findByRole('button', { name: 'Arroz blanco' }))
+    const u = userEvent.setup()
+    await u.type(screen.getByLabelText('Mi rendimiento (%)'), '85')
+    await u.click(screen.getByRole('button', { name: 'Guardar mi rendimiento' }))
+    expect(llamadas).toContain('PUT alimentos/a1/rendimiento-propio/')
+  })
+
   it('abre el detalle de una fila de la tabla', async () => {
     simular({
       'GET auth/yo/': usuario,

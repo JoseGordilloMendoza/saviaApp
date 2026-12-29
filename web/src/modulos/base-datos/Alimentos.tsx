@@ -68,6 +68,43 @@ function FactorPropio({ a, alCambiar }: { a: Alimento; alCambiar: () => void }) 
   )
 }
 
+function RendimientoPropio({ a, alCambiar }: { a: Alimento; alCambiar: () => void }) {
+  const [texto, setTexto] = useState(a.porcentaje_rendimiento_propio?.toString() ?? '')
+  const [error, setError] = useState<string | null>(null)
+  const poner = useMutation({
+    mutationFn: () => api.put(`alimentos/${a.id}/rendimiento-propio/`, {
+      porcentaje_rendimiento: aNumero(texto),
+    }),
+    onSuccess: () => { setError(null); alCambiar() },
+    onError: (e) => setError(mensajeDe(e)),
+  })
+  const quitar = useMutation({
+    mutationFn: () => api.eliminar(`alimentos/${a.id}/rendimiento-propio/`),
+    onSuccess: () => { setTexto(''); setError(null); alCambiar() },
+    onError: (e) => setError(mensajeDe(e)),
+  })
+  return (
+    <div className="flex flex-wrap items-end gap-2">
+      <Campo etiqueta="Mi rendimiento (%)" inputMode="decimal" value={texto}
+        onChange={(e) => setTexto(e.target.value)} error={error ?? undefined} className="w-40" />
+      <button type="button" className="h-10 rounded-campo border border-linea px-3 text-sm"
+        disabled={poner.isPending} onClick={() => {
+          const valor = aNumero(texto)
+          if (valor === null || !Number.isFinite(valor) || valor <= 0 || valor > 100) {
+            setError('Indica un porcentaje mayor que 0 y hasta 100.')
+            return
+          }
+          setError(null)
+          poner.mutate()
+        }}>Guardar mi rendimiento</button>
+      {a.porcentaje_rendimiento_propio != null && (
+        <button type="button" className="h-10 px-2 text-sm text-error"
+          disabled={quitar.isPending} onClick={() => quitar.mutate()}>Quitar rendimiento</button>
+      )}
+    </div>
+  )
+}
+
 export default function Alimentos() {
   const cliente = useQueryClient()
   const [q, setQ] = useState('')
@@ -232,10 +269,12 @@ export default function Alimentos() {
                 {NUTRIENTES.map((n) => <div key={n.clave}><dt className="text-secundario">{n.etiqueta}</dt><dd>{valor(a[n.clave])}</dd></div>)}
               </dl>
               {a.carbohidratos_aproximados && <p>Carbohidratos aproximados: la fuente solo trae los carbohidratos totales (incluyen la fibra) de este alimento.</p>}
-              <p>Rendimiento: {a.porcentaje_rendimiento === null ? 'sin dato' : `${formatearNumero(a.porcentaje_rendimiento, 0)} %`}
+              <p>Rendimiento: {(a.porcentaje_rendimiento_propio ?? a.porcentaje_rendimiento) == null ? 'sin dato' : `${formatearNumero((a.porcentaje_rendimiento_propio ?? a.porcentaje_rendimiento)!, 1)} %`}
+                {a.porcentaje_rendimiento_propio != null && ' (el tuyo)'}
                 {' · '}Factor de corrección: {a.factor_correccion_propio ?? a.factor_correccion ?? 'sin factor'}
                 {a.factor_correccion_propio !== null && ' (el tuyo)'}</p>
               {a.origen === 'comun' && <FactorPropio key={a.id} a={a} alCambiar={refrescar} />}
+              {a.origen === 'comun' && <RendimientoPropio key={a.id} a={a} alCambiar={refrescar} />}
               <DetalleAlimento a={a} />
               {a.origen === 'propio' && <button type="button" className="self-start text-error"
                 disabled={quitar.isPending} onClick={() => quitar.mutate(a.id)}>Quitar alimento</button>}

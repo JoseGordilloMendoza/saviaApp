@@ -8,6 +8,50 @@ from django.core.management import call_command
 from nutricion.alimentos.models import Alimento, FactorPropio
 
 
+def test_rendimiento_propio_no_modifica_la_base_comun_ni_otro_espacio(espacio_a, espacio_b):
+    comun = espacio_a.alimento_comun
+    url = f"/api/v1/alimentos/{comun.pk}/rendimiento-propio/"
+    for valor in (0, -1, 101):
+        respuesta = espacio_a.cliente.put(url, {"porcentaje_rendimiento": valor}, format="json")
+        assert respuesta.status_code == 400
+    respuesta = espacio_a.cliente.put(url, {"porcentaje_rendimiento": 85}, format="json")
+    assert respuesta.status_code == 200
+    comun.refresh_from_db()
+    assert comun.porcentaje_rendimiento is None
+    def fila(cliente):
+        resultados = cliente.get("/api/v1/alimentos/", {"q": comun.nombre}).data["results"]
+        return next(f for f in resultados if f["id"] == str(comun.pk))
+    assert fila(espacio_a.cliente)["porcentaje_rendimiento_propio"] == 85
+    assert fila(espacio_b.cliente)["porcentaje_rendimiento_propio"] is None
+    assert espacio_b.cliente.delete(url).status_code == 204
+    assert fila(espacio_a.cliente)["porcentaje_rendimiento_propio"] == 85
+    assert espacio_b.cliente.put(
+        f"/api/v1/alimentos/{espacio_a.alimento.pk}/rendimiento-propio/",
+        {"porcentaje_rendimiento": 85}, format="json",
+    ).status_code == 404
+    assert espacio_a.cliente.delete(url).status_code == 204
+    assert fila(espacio_a.cliente)["porcentaje_rendimiento_propio"] is None
+
+
+def test_lista_compras_usa_rendimiento_propio_de_la_nutricionista(espacio_a, espacio_b):
+    from types import SimpleNamespace
+
+    from nutricion.alimentos.models import RendimientoPropio
+    from nutricion.calculos.lista_compras import agrupar
+    from nutricion.planes.servicios import lineas_de_compra, rendimientos_propios
+
+    comun = espacio_a.alimento_comun
+    RendimientoPropio.objects.create(
+        nutricionista=espacio_a.nutricionista, alimento=comun, porcentaje_rendimiento=80
+    )
+    item = SimpleNamespace(tipo="alimento", alimento_id=comun.pk, alimento=comun, cantidad_g=80)
+    def bruto(espacio):
+        lineas = lineas_de_compra(item, 1, {}, rendimientos_propios(espacio.nutricionista))
+        return agrupar(lineas)[0]["bruto"]["valor"]
+    assert bruto(espacio_a) == 100
+    assert bruto(espacio_b) is None
+
+
 def test_busqueda_prioriza_prefijos_antes_de_paginar_y_respeta_filtros(espacio_a, espacio_b):
     for nombre in ("Bebida de arroz", "Arroz blanco", "Arroz integral"):
         Alimento.objects.create(

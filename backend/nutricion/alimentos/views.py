@@ -12,7 +12,7 @@ from nucleo.permisos import EsNutricionista
 from nucleo.texto import normalizar
 
 from . import serializers as s
-from .models import Alimento, EquivalenciaMedida, FactorPropio, MedidaCasera
+from .models import Alimento, EquivalenciaMedida, FactorPropio, MedidaCasera, RendimientoPropio
 from .recetas import Receta
 
 SOLO_LECTURA = "Los alimentos de la base común son de solo lectura."
@@ -67,6 +67,11 @@ class AlimentosVista(generics.ListCreateAPIView):
                 FactorPropio.objects.filter(
                     nutricionista=self.request.user.nutricionista
                 ).values_list("alimento_id", "factor_correccion")
+            )
+            contexto["rendimientos_propios"] = dict(
+                RendimientoPropio.objects.filter(
+                    nutricionista=self.request.user.nutricionista
+                ).values_list("alimento_id", "porcentaje_rendimiento")
             )
         return contexto
 
@@ -171,6 +176,40 @@ class FactorPropioVista(APIView):
     def delete(self, request, pk):
         alimento = self._alimento(request, pk)
         FactorPropio.objects.filter(
+            alimento=alimento, nutricionista=request.user.nutricionista
+        ).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class RendimientoPropioVista(APIView):
+    """Guarda un rendimiento privado sin editar la base común."""
+
+    permission_classes = [EsNutricionista]
+
+    def _alimento(self, request, pk):
+        alimento = get_object_or_404(_visibles(request.user.nutricionista), pk=pk)
+        if not alimento.es_comun:
+            raise ValidationError({"alimento": ["Edita el rendimiento del alimento propio."]})
+        return alimento
+
+    @extend_schema(
+        request=s.RendimientoPropioSerializer, responses={200: s.RendimientoPropioSerializer}
+    )
+    def put(self, request, pk):
+        alimento = self._alimento(request, pk)
+        entrada = s.RendimientoPropioSerializer(data=request.data)
+        entrada.is_valid(raise_exception=True)
+        RendimientoPropio.objects.update_or_create(
+            alimento=alimento,
+            nutricionista=request.user.nutricionista,
+            defaults=entrada.validated_data,
+        )
+        return Response(entrada.data)
+
+    @extend_schema(responses={204: None})
+    def delete(self, request, pk):
+        alimento = self._alimento(request, pk)
+        RendimientoPropio.objects.filter(
             alimento=alimento, nutricionista=request.user.nutricionista
         ).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

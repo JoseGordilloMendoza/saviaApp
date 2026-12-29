@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { Activity, ClipboardList, HeartPulse, Pill, Ruler, Scale, Utensils } from 'lucide-react'
 import { api } from '@/api/cliente'
 import { mensajeDe } from '@/componentes/errores'
 import { formatearFecha } from '@/componentes/formato'
@@ -46,25 +47,25 @@ export function ResumenPantalla() {
       </header>
 
       <dl className="grid gap-4 sm:grid-cols-3">
-        <Indicador etiqueta="Peso actual">
+        <Indicador etiqueta="Peso actual" icono={<Scale />}>
           <ValorCalculado dato={r.peso_actual} className="text-2xl" />
         </Indicador>
-        <Indicador etiqueta="Cumplimiento">
+        <Indicador etiqueta="Cumplimiento" icono={<Activity />}>
           <span className="text-2xl">{r.cumplimiento ?? 'Sin datos'}</span>
         </Indicador>
-        <Indicador etiqueta="Consultas">
+        <Indicador etiqueta="Consultas" icono={<ClipboardList />}>
           <span className="text-2xl">{r.numero_consultas}</span>
         </Indicador>
       </dl>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Tarjeta titulo="Medidas">
+        <Tarjeta titulo="Medidas" icono={<Ruler className="size-5" />}>
           <Medidas medidas={r.antropometria} />
         </Tarjeta>
-        <Tarjeta titulo="Dieta vigente">
+        <Tarjeta titulo="Dieta vigente" icono={<Utensils className="size-5" />}>
           <Dieta dieta={r.intervencion} />
         </Tarjeta>
-        <Tarjeta titulo="Signos vitales">
+        <Tarjeta titulo="Signos vitales" icono={<HeartPulse className="size-5" />}>
           <p className="text-sm">
             Presión: {s.presion_sistolica ?? '—'}/{s.presion_diastolica ?? '—'} mmHg
           </p>
@@ -73,7 +74,7 @@ export function ResumenPantalla() {
         <Tarjeta titulo="Diagnósticos">
           <p className="text-sm">{lista(r.diagnosticos.map((d) => d.condicion))}</p>
         </Tarjeta>
-        <Tarjeta titulo="Medicamentos y suplementos">
+        <Tarjeta titulo="Medicamentos y suplementos" icono={<Pill className="size-5" />}>
           <p className="text-sm">Medicamentos: {lista(r.medicamentos)}</p>
           <p className="text-sm">Suplementos: {lista(r.suplementos)}</p>
         </Tarjeta>
@@ -96,10 +97,13 @@ export function ResumenPantalla() {
   )
 }
 
-function Indicador({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
+function Indicador({ etiqueta, icono, children }: { etiqueta: string; icono: ReactNode; children: ReactNode }) {
   return (
     <div className="rounded-tarjeta border border-linea bg-white p-4">
-      <dt className="text-sm text-secundario">{etiqueta}</dt>
+      <dt className="mb-2 flex items-center gap-2 text-sm text-secundario">
+        <span aria-hidden className="rounded-lg bg-salvia p-2 text-verde [&_svg]:size-5">{icono}</span>
+        {etiqueta}
+      </dt>
       <dd className="font-semibold text-bosque">{children}</dd>
     </div>
   )
@@ -163,6 +167,14 @@ function Dieta({ dieta }: { dieta: ResumenConsulta['intervencion'] }) {
           al día{dieta.dias > 1 && ` (promedio de ${dieta.dias} días)`}
         </span>
       </p>
+      <div role="img" aria-label="Distribución de energía por macronutriente" className="flex h-3 overflow-hidden rounded-full bg-salvia">
+        {MACRONUTRIENTES.map(([clave, nombre], i) => {
+          const porcentaje = dieta.porcentajes[clave]?.valor
+          if (porcentaje == null || porcentaje <= 0 || porcentaje > 100) return null
+          return <span key={clave} title={nombre} className={['bg-verde', 'bg-aji', 'bg-bosque'][i]}
+            style={{ width: `${porcentaje}%` }} />
+        })}
+      </div>
       <table className="w-full">
         <thead className="text-left text-secundario">
           <tr>

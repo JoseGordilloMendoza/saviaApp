@@ -108,6 +108,7 @@ describe('resumen (FR-012)', () => {
     const actividad = screen.getByRole('heading', { name: 'Actividad reciente' }).parentElement!
     expect(within(actividad).getByText('Sin datos')).toBeInTheDocument()
     expect(screen.getAllByText('1.500 kcal')).toHaveLength(1)
+    expect(screen.getByRole('img', { name: 'Distribución de energía por macronutriente' })).toBeInTheDocument()
     const proteinas = screen.getByRole('row', { name: /Proteínas/ })
     expect(within(proteinas).getByText('75,0 g')).toBeInTheDocument()
     expect(within(proteinas).getByText('20,0 %')).toBeInTheDocument()

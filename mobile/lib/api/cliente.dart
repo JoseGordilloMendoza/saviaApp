@@ -61,12 +61,11 @@ class _Aviso {
 /// cuando el servidor tarda en responder.
 class ClienteApi {
   ClienteApi({
-    required AlmacenTokens almacen,
+    required this._almacen,
     String urlBase = urlApi,
     HttpClientAdapter? adaptador,
-    Duration espera = esperaAviso,
-  })  : _almacen = almacen,
-        _espera = espera {
+    this._espera = esperaAviso,
+  }) {
     final opciones = BaseOptions(
       baseUrl: urlBase.endsWith('/') ? urlBase : '$urlBase/',
       connectTimeout: esperaMaxima,

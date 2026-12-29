@@ -6,7 +6,7 @@ from django.db import transaction
 from django.db.models import Max
 from django.utils import timezone
 
-from nutricion.alimentos.models import Alimento, EquivalenciaMedida, FactorPropio
+from nutricion.alimentos.models import Alimento, EquivalenciaMedida, FactorPropio, RendimientoPropio
 from nutricion.calculos import adecuacion as semaforo
 from nutricion.calculos import nutrientes as calc
 from nutricion.calculos import pesos
@@ -64,6 +64,14 @@ def factores_propios(espacio) -> dict:
     return dict(
         FactorPropio.objects.filter(nutricionista=espacio).values_list(
             "alimento_id", "factor_correccion"
+        )
+    )
+
+
+def rendimientos_propios(espacio) -> dict:
+    return dict(
+        RendimientoPropio.objects.filter(nutricionista=espacio).values_list(
+            "alimento_id", "porcentaje_rendimiento"
         )
     )
 
@@ -196,7 +204,7 @@ def nueva_version(plan: PlanAlimentacion) -> PlanAlimentacion:
     return copia
 
 
-def _linea(alimento, neto_g, factores) -> dict:
+def _linea(alimento, neto_g, factores, rendimientos) -> dict:
     """Una línea para la lista de compras: el cocido se agrupa bajo su crudo equivalente."""
     base = alimento
     if alimento.estado == "cocido" and alimento.crudo_equivalente_id:
@@ -207,14 +215,17 @@ def _linea(alimento, neto_g, factores) -> dict:
         "estado": alimento.estado,
         "neto_g": neto_g,
         "factor": pesos.factor_aplicable(alimento, factores),
-        "rendimiento": base.porcentaje_rendimiento,
+        "rendimiento": rendimientos.get(base.pk, base.porcentaje_rendimiento),
     }
 
 
-def lineas_de_compra(item: ItemPlan, repeticiones: int, factores) -> list[dict]:
+def lineas_de_compra(item: ItemPlan, repeticiones: int, factores, rendimientos=None) -> list[dict]:
     """Líneas de compra de un ítem del plan repetido `repeticiones` veces en el rango."""
+    rendimientos = rendimientos or {}
     if item.tipo == TipoItem.ALIMENTO and item.alimento_id:
-        return [_linea(item.alimento, Decimal(item.cantidad_g) * repeticiones, factores)]
+        return [
+            _linea(item.alimento, Decimal(item.cantidad_g) * repeticiones, factores, rendimientos)
+        ]
     lineas = []
     for ing in item.ingredientes:
         alimento = (
@@ -233,6 +244,8 @@ def lineas_de_compra(item: ItemPlan, repeticiones: int, factores) -> list[dict]:
             )
         else:
             lineas.append(
-                _linea(alimento, Decimal(str(ing["cantidad_g"])) * repeticiones, factores)
+                _linea(
+                    alimento, Decimal(str(ing["cantidad_g"])) * repeticiones, factores, rendimientos
+                )
             )
     return lineas

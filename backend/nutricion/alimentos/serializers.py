@@ -45,6 +45,7 @@ class AlimentoSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerialize
     factor_correccion = _num(6, 3)
     origen = serializers.SerializerMethodField()
     factor_correccion_propio = serializers.SerializerMethodField()
+    porcentaje_rendimiento_propio = serializers.SerializerMethodField()
     medidas = serializers.SerializerMethodField()
 
     class Meta:
@@ -63,6 +64,7 @@ class AlimentoSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerialize
             "fibra_g",
             "otros_nutrientes",
             "porcentaje_rendimiento",
+            "porcentaje_rendimiento_propio",
             "factor_correccion",
             "factor_correccion_propio",
             "crudo_equivalente",
@@ -110,6 +112,11 @@ class AlimentoSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerialize
         valor = propios.get(alimento.pk)
         return None if valor is None else float(valor)
 
+    @extend_schema_field(OpenApiTypes.NUMBER)
+    def get_porcentaje_rendimiento_propio(self, alimento):
+        valor = self.context.get("rendimientos_propios", {}).get(alimento.pk)
+        return None if valor is None else float(valor)
+
     def validate_porcentaje_rendimiento(self, valor):
         if valor is not None and not 0 < valor <= 100:
             raise serializers.ValidationError("Debe ser mayor que 0 y hasta 100.")
@@ -133,6 +140,12 @@ class FactorPropioSerializer(serializers.ModelSerializer):
     class Meta:
         model = FactorPropio
         fields = ["factor_correccion"]
+
+
+class RendimientoPropioSerializer(serializers.Serializer):
+    porcentaje_rendimiento = NumeroDecimal(
+        max_digits=6, decimal_places=2, min_value=Decimal("0.01"), max_value=Decimal(100)
+    )
 
 
 class EquivalenciaSerializer(serializers.Serializer):

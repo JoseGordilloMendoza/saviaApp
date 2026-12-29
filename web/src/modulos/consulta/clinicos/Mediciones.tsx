@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Info } from 'lucide-react'
+import { Activity, Info, Ruler, Scale } from 'lucide-react'
 import { Campo } from '@/componentes/Campo'
 import { formatearNumero } from '@/componentes/formato'
 import { textoMotivo } from '@/componentes/ValorCalculado'
@@ -108,7 +108,7 @@ export function MedicionesPantalla() {
         const ideal = c.disponible ? c.peso_ideal : null
         return (
           <div className="grid gap-4 lg:grid-cols-2">
-            <Tarjeta titulo="Medidas">
+            <Tarjeta titulo="Medidas" icono={<Ruler className="size-5" />}>
               <div className="grid gap-3 sm:grid-cols-2">
                 {CAMPOS.map((f) => (
                   <Campo
@@ -131,7 +131,7 @@ export function MedicionesPantalla() {
             </Tarjeta>
             <div className="flex flex-col gap-4">
               {!c.disponible ? (
-                <Tarjeta titulo="Cálculos">
+                <Tarjeta titulo="Cálculos" icono={<Activity className="size-5" />}>
                   <p className="text-sm text-secundario">
                     Las medidas se guardan, pero no hay cálculos ni interpretación automáticos para
                     este grupo.
@@ -173,6 +173,10 @@ export function MedicionesPantalla() {
                             <Provisional duda="P-17" children="Provisional" />
                           </span>
                         </div>
+                        {g.promedio.valor != null && g.promedio.valor >= 0 && g.promedio.valor <= 100 && (
+                          <meter aria-label="Porcentaje de grasa corporal" min={0} max={100}
+                            value={g.promedio.valor} className="my-2 h-3 w-full accent-verde" />
+                        )}
                         <p className="text-xs text-secundario">
                           RFM:{' '}
                           {g.rfm.valor === null
@@ -195,7 +199,7 @@ export function MedicionesPantalla() {
                 </details>
               )}
               {c.disponible && ideal && (
-                <Tarjeta titulo="Peso ideal">
+                <Tarjeta titulo="Peso ideal" icono={<Scale className="size-5" />}>
                   <Selector
                     etiqueta="Método"
                     value={valor.metodo_peso_ideal}

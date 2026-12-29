@@ -87,7 +87,7 @@ implementación de su historia y deben fallar primero.
 - [X] T035 [P] Escribir pruebas del guardado automático (espera de 2 s, recuperación del borrador, conflicto 409) en `web/tests/guardado.test.ts`
 - [X] T036 [P] Crear utilidades de formato es-PE (dd/mm/aaaa, coma decimal, kg y cm con 1 decimal, kcal) y el componente `ValorCalculado` que muestra "Pendiente de definición" o el dato faltante, en `web/src/componentes/formato.ts` y `web/src/componentes/ValorCalculado.tsx`
 - [X] T037 Crear el marco de la consulta: menú lateral de íconos que se despliega al pasar el cursor y muestra solo los submódulos del módulo activo, rutas por submódulo, columna derecha y el componente `PantallaEnDesarrollo` (campos deshabilitados y etiqueta "En desarrollo"), en `web/src/modulos/consulta/`
-- [ ] T038 [P] Crear el cliente de la app con dio, renovación de token, almacenamiento seguro y mensaje "Conectando con el servidor…", y el estado de sesión, en `mobile/lib/api/cliente.dart` y `mobile/lib/sesion/`
+- [X] T038 [P] Crear el cliente de la app con dio, renovación de token, almacenamiento seguro y mensaje "Conectando con el servidor…", y el estado de sesión, en `mobile/lib/api/cliente.dart` y `mobile/lib/sesion/`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -389,7 +389,7 @@ indicaciones de la reunión del 2026-12-04) y el código.
 - [x] T164 [US1] Ofrecer en el listado iniciar consulta, agendar y archivar, y mostrar la foto, en `web/src/modulos/pacientes/Listado.tsx` per FR-008
 - [x] T165 [US1] Mostrar la edad en años y meses a toda edad en `web/src/modulos/pacientes/edad.ts` per FR-006
 - [x] T166 Crear las pantallas de estructura de Base de datos · Suplementos, Medicamentos y Ejercicios per FR-049
-- [ ] T167 [US6] Completar el porcentaje de rendimiento de la base común y permitir registrarlo en alimentos comunes per FR-040 (partial)
+- [ ] T167 [US6] Completar el porcentaje de rendimiento de la base común y permitir registrarlo en alimentos comunes per FR-040 (partial; falta la tabla de dosificación P-08)
 - [x] T168 Añadir `importar_alimentos` e `importar_medidas` a `docs/despliegue.md`
 
 ### Comparación con los mockups (2026-12-12)
@@ -409,7 +409,7 @@ clienta.
 - [x] T178 Agrupar en columnas los campos de composición corporal (perímetros, pliegues y diámetros), sin cálculos, per FR-025 y FR-049
 - [x] T179 [US8] Presentar la agenda como cuadrícula por día y hora en `web/src/modulos/agenda/Agenda.tsx` per FR-010
 - [x] T180 [US5] Incluir la especialidad y el contacto de la nutricionista en la dieta impresa, en `web/src/modulos/consulta/intervencion/HojaImpresion.tsx` per FR-039
-- [ ] T181 [P] Dar más elementos visuales (tarjetas, íconos y gráficos) a las pantallas que hoy son solo texto y números, empezando por el resumen y las mediciones, según la sesión 2026-12-04 (partial)
+- [X] T181 [P] Dar más elementos visuales (tarjetas, íconos y gráficos) a las pantallas que hoy son solo texto y números, empezando por el resumen y las mediciones, según la sesión 2026-12-04
 - [ ] T182 [P] [US6] Acercar el inicio y la dieta del día de la app a los mockups, sin las secciones de progreso ni de fotos, per FR-041 (partial)
 
 

@@ -108,6 +108,27 @@ class FactorPropio(ModeloEspacio):
         ]
 
 
+class RendimientoPropio(ModeloEspacio):
+    """Rendimiento privado para un alimento de la base común."""
+
+    alimento = models.ForeignKey(Alimento, on_delete=models.CASCADE, related_name="rendimientos")
+    porcentaje_rendimiento = models.DecimalField(max_digits=6, decimal_places=2)
+
+    history = historial()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["nutricionista", "alimento"], name="un_rendimiento_propio_por_alimento"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(porcentaje_rendimiento__gt=0)
+                & models.Q(porcentaje_rendimiento__lte=100),
+                name="rendimiento_propio_entre_0_y_100",
+            ),
+        ]
+
+
 class MedidaCasera(ModeloBase):
     nutricionista = models.ForeignKey(
         "cuentas.Nutricionista", null=True, blank=True, on_delete=models.PROTECT, related_name="+"

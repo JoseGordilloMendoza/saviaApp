@@ -173,6 +173,12 @@ ENDPOINTS += [
         cuerpo={"factor_correccion": 1.2},
         recurso_comun=True,
     ),
+    Endpoint(
+        "alimentos/{alimento_comun}/rendimiento-propio/",
+        ("PUT", "DELETE"),
+        cuerpo={"porcentaje_rendimiento": 85},
+        recurso_comun=True,
+    ),
     Endpoint("medidas-caseras/", ("GET", "POST"), cuerpo={"nombre": "Cucharada"}, coleccion=True),
     Endpoint(
         "medidas-caseras/{medida}/", ("PATCH", "DELETE"), cuerpo={"version": 1, "nombre": "Taza"}

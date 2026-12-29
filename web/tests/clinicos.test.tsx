@@ -173,7 +173,7 @@ describe('módulos clínicos', () => {
           porcentaje_grasa: {
             rfm: { valor: null, motivo: 'falta_cintura' },
             indice_antropometrico: { valor: null, motivo: 'pendiente_definicion' },
-            promedio: { valor: null, motivo: 'falta_cintura' },
+            promedio: { valor: 25, unidad: '%' },
             clasificacion: null,
             escala: [],
           },
@@ -184,6 +184,7 @@ describe('módulos clínicos', () => {
     })
     montar('/consulta/c1/fisica/mediciones')
     expect(await screen.findByText(/Sobrepeso/)).toBeInTheDocument()
+    expect(screen.getByLabelText('Porcentaje de grasa corporal')).toHaveAttribute('value', '25')
     expect(screen.getAllByText('Provisional').length).toBeGreaterThan(0)
   })
 

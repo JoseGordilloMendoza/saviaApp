@@ -19,6 +19,7 @@ export interface Alimento {
   otros_nutrientes: Record<string, Nutriente>
   medidas: { medida: string; gramos: number }[]
   porcentaje_rendimiento: number | null
+  porcentaje_rendimiento_propio?: number | null
   factor_correccion: number | null
   factor_correccion_propio: number | null
   fuente: string

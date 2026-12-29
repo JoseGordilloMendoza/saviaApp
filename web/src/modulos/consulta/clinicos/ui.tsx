@@ -44,10 +44,15 @@ export function AreaTexto({
   )
 }
 
-export function Tarjeta({ titulo, children }: { titulo?: string; children: ReactNode }) {
+export function Tarjeta({ titulo, icono, children }: { titulo?: string; icono?: ReactNode; children: ReactNode }) {
   return (
     <div className="rounded-tarjeta border border-linea bg-white p-4">
-      {titulo && <h3 className="mb-3 text-base font-semibold text-bosque">{titulo}</h3>}
+      {titulo && (
+        <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-bosque">
+          {icono && <span aria-hidden className="text-verde">{icono}</span>}
+          {titulo}
+        </h3>
+      )}
       {children}
     </div>
   )
