@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../datos/datos_app.dart';
 import '../sesion/proveedores.dart';
+import '../tema.dart';
 import 'comunes.dart';
 
 class PantallaInicio extends ConsumerWidget {
@@ -15,6 +17,11 @@ class PantallaInicio extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Inicio'),
         actions: [
+          IconButton(
+            tooltip: 'Cambiar contraseña',
+            icon: const Icon(Icons.key_outlined),
+            onPressed: () => context.push('/cambiar-contrasena'),
+          ),
           IconButton(
             tooltip: 'Salir',
             icon: const Icon(Icons.logout),
@@ -61,15 +68,41 @@ class _ContenidoInicio extends ConsumerWidget {
           alReintentar: () => ref.invalidate(inicioProvider),
           constructor: (datos) {
             if (datos == null) return const SizedBox.shrink();
-            final nutricionista = datos['nutricionista'] as Map<String, dynamic>;
+            final nutricionista =
+                datos['nutricionista'] as Map<String, dynamic>;
             final paciente = datos['paciente'] as Map<String, dynamic>;
             final tienePlan = datos['tiene_plan'] == true;
+            final cita = datos['proxima_cita'] as Map<String, dynamic>?;
+            final inicioCita = DateTime.tryParse(
+              (cita?['inicio'] as String?) ?? '',
+            )?.toLocal();
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Hola, ${paciente['nombres']}',
-                  style: Theme.of(context).textTheme.headlineSmall,
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: const BoxDecoration(
+                    color: Huerto.salvia,
+                    borderRadius: Huerto.radioTarjeta,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.spa_outlined,
+                        color: Huerto.verde,
+                        size: 32,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Hola, ${paciente['nombres']}',
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      const SizedBox(height: 4),
+                      const Text('Tu espacio de nutrición'),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Card(
@@ -94,8 +127,22 @@ class _ContenidoInicio extends ConsumerWidget {
                     subtitle: tienePlan
                         ? const Text('Míralo en la pestaña Dieta')
                         : null,
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.go('/dieta'),
                   ),
                 ),
+                if (inicioCita != null)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.event_outlined),
+                      title: const Text('Próxima cita'),
+                      subtitle: Text(
+                        '${fechaVisible(inicioCita)} · '
+                        '${inicioCita.hour.toString().padLeft(2, '0')}:'
+                        '${inicioCita.minute.toString().padLeft(2, '0')}',
+                      ),
+                    ),
+                  ),
               ],
             );
           },

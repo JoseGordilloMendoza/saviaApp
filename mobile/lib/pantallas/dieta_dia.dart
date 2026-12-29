@@ -40,24 +40,27 @@ class _PantallaDietaDiaState extends ConsumerState<PantallaDietaDia> {
             padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
             child: SelectorPaciente(),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                tooltip: 'Día anterior',
-                icon: const Icon(Icons.chevron_left),
-                onPressed: () => _mover(-1),
-              ),
-              Text(
-                '${_diasSemana[_fecha.weekday - 1]} ${fechaVisible(_fecha)}',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              IconButton(
-                tooltip: 'Día siguiente',
-                icon: const Icon(Icons.chevron_right),
-                onPressed: () => _mover(1),
-              ),
-            ],
+          Card(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  tooltip: 'Día anterior',
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: () => _mover(-1),
+                ),
+                Text(
+                  '${_diasSemana[_fecha.weekday - 1]} ${fechaVisible(_fecha)}',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                IconButton(
+                  tooltip: 'Día siguiente',
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: () => _mover(1),
+                ),
+              ],
+            ),
           ),
           Expanded(
             child: EstadoAsync<Map<String, dynamic>?>(
@@ -78,11 +81,15 @@ class _PantallaDietaDiaState extends ConsumerState<PantallaDietaDia> {
                 final comidas = (datos['comidas'] as List<dynamic>)
                     .cast<Map<String, dynamic>>();
                 if (comidas.isEmpty) {
-                  return const Center(child: Text('Este día no tiene comidas.'));
+                  return const Center(
+                    child: Text('Este día no tiene comidas.'),
+                  );
                 }
                 return ListView(
                   padding: const EdgeInsets.all(16),
-                  children: [for (final c in comidas) _TarjetaComida(comida: c)],
+                  children: [
+                    for (final c in comidas) _TarjetaComida(comida: c),
+                  ],
                 );
               },
             ),
@@ -100,7 +107,8 @@ class _TarjetaComida extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = (comida['items'] as List<dynamic>).cast<Map<String, dynamic>>();
+    final items = (comida['items'] as List<dynamic>)
+        .cast<Map<String, dynamic>>();
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
@@ -130,15 +138,18 @@ class _FilaAlimento extends StatelessWidget {
   Widget build(BuildContext context) {
     final pesos = item['pesos'] as Map<String, dynamic>? ?? const {};
     final conPreparacion = item['tiene_preparacion'] == true;
+    final esReceta = item['tipo'] == 'receta';
     return ListTile(
       contentPadding: EdgeInsets.zero,
       title: Text('${item['nombre']}'),
       subtitle: Text(
-        'Crudo: ${textoCantidad(pesos['crudo'])} · '
-        'Cocido: ${textoCantidad(pesos['cocido'])}\n'
-        'Medida casera: ${textoMedida(pesos['medida_casera'])}',
+        esReceta
+            ? textoPorciones(item['porciones'])
+            : 'Crudo: ${textoCantidad(pesos['crudo'])} · '
+                  'Cocido: ${textoCantidad(pesos['cocido'])}\n'
+                  'Medida casera: ${textoMedida(pesos['medida_casera'])}',
       ),
-      isThreeLine: true,
+      isThreeLine: !esReceta,
       trailing: conPreparacion ? const Icon(Icons.chevron_right) : null,
       onTap: conPreparacion
           ? () => context.push('/preparacion/${item['id']}')

@@ -55,6 +55,7 @@ def _item_para_app(item: ItemPlan) -> dict:
         "id": str(item.id),
         "nombre": item.nombre,
         "tipo": item.tipo,
+        "porciones": float(item.porciones) if item.porciones is not None else None,
         "pesos": item.pesos,
         "energia_kcal": item.nutrientes.get("energia_kcal"),
         "tiene_preparacion": bool(item.preparacion or item.ingredientes or item.receta_id),

@@ -11,10 +11,10 @@ class PacienteApp {
   });
 
   factory PacienteApp.desdeJson(Map<String, dynamic> json) => PacienteApp(
-        id: json['id'] as String,
-        nombres: json['nombres'] as String,
-        apellidos: json['apellidos'] as String,
-      );
+    id: json['id'] as String,
+    nombres: json['nombres'] as String,
+    apellidos: json['apellidos'] as String,
+  );
 
   final String id;
   final String nombres;
@@ -51,6 +51,17 @@ String textoMedida(Object? medida) {
   return 'sin medida';
 }
 
+/// Porciones de una receta del plan, conservadas al publicar.
+String textoPorciones(Object? valor) {
+  if (valor is! num || !valor.isFinite || valor <= 0) {
+    return 'Porciones sin dato';
+  }
+  final numero = valor == valor.roundToDouble()
+      ? valor.toInt().toString()
+      : valor.toString();
+  return '$numero ${valor == 1 ? 'porción' : 'porciones'}';
+}
+
 /// La fecha como la lee una persona: día/mes/año. Para la API se usa [fechaIso].
 String fechaVisible(DateTime fecha) =>
     '${fecha.day.toString().padLeft(2, '0')}/'
@@ -79,8 +90,8 @@ class PacienteElegidoNotifier extends Notifier<String?> {
 
 final pacienteElegidoProvider =
     NotifierProvider<PacienteElegidoNotifier, String?>(
-  PacienteElegidoNotifier.new,
-);
+      PacienteElegidoNotifier.new,
+    );
 
 /// El paciente en pantalla: el elegido o, si no hay elección, el primero.
 final pacienteActualProvider = Provider<PacienteApp?>((ref) {
@@ -100,35 +111,40 @@ final inicioProvider = FutureProvider<Map<String, dynamic>?>((ref) async {
 });
 
 /// Comidas del día del plan publicado; `null` si la nutricionista aún no lo publica (204).
-final dietaProvider =
-    FutureProvider.family<Map<String, dynamic>?, String>((ref, fecha) async {
+final dietaProvider = FutureProvider.family<Map<String, dynamic>?, String>((
+  ref,
+  fecha,
+) async {
   final paciente = ref.watch(pacienteActualProvider);
   if (paciente == null) return null;
-  final datos = await ref.watch(clienteApiProvider).get(
-    'app/pacientes/${paciente.id}/dieta/',
-    consulta: {'fecha': fecha},
-  );
+  final datos = await ref
+      .watch(clienteApiProvider)
+      .get('app/pacientes/${paciente.id}/dieta/', consulta: {'fecha': fecha});
   return datos is Map<String, dynamic> ? datos : null;
 });
 
-final preparacionProvider =
-    FutureProvider.family<Map<String, dynamic>, String>((ref, item) async {
-  final paciente = ref.watch(pacienteActualProvider);
-  final datos = await ref
-      .watch(clienteApiProvider)
-      .get('app/pacientes/${paciente!.id}/preparaciones/$item/');
-  return datos as Map<String, dynamic>;
-});
-
-final listaComprasProvider =
-    FutureProvider.family<Map<String, dynamic>?, (String, String)>(
-  (ref, rango) async {
+final preparacionProvider = FutureProvider.family<Map<String, dynamic>, String>(
+  (ref, item) async {
     final paciente = ref.watch(pacienteActualProvider);
-    if (paciente == null) return null;
-    final datos = await ref.watch(clienteApiProvider).get(
-      'app/pacientes/${paciente.id}/lista-compras/',
-      consulta: {'desde': rango.$1, 'hasta': rango.$2},
-    );
-    return datos is Map<String, dynamic> ? datos : null;
+    final datos = await ref
+        .watch(clienteApiProvider)
+        .get('app/pacientes/${paciente!.id}/preparaciones/$item/');
+    return datos as Map<String, dynamic>;
   },
 );
+
+final listaComprasProvider =
+    FutureProvider.family<Map<String, dynamic>?, (String, String)>((
+      ref,
+      rango,
+    ) async {
+      final paciente = ref.watch(pacienteActualProvider);
+      if (paciente == null) return null;
+      final datos = await ref
+          .watch(clienteApiProvider)
+          .get(
+            'app/pacientes/${paciente.id}/lista-compras/',
+            consulta: {'desde': rango.$1, 'hasta': rango.$2},
+          );
+      return datos is Map<String, dynamic> ? datos : null;
+    });

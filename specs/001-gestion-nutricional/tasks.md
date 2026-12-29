@@ -384,7 +384,7 @@ indicaciones de la reunión del 2026-12-04) y el código.
 - [ ] T159 ⛔ BLOQUEADA (P-02) Cargar la tabla de puntos del IAS en `backend/nutricion/datos/ias_reglas.json` y mostrar adecuado o no adecuado per FR-030
 - [ ] T160 ⛔ BLOQUEADA (sin fórmula) Definir con la clienta la fase (déficit, superávit o balance) y mostrarla en el resumen per FR-012
 - [ ] T161 ⛔ BLOQUEADA (P-03) Factores de actividad distintos por sexo y descripciones de los niveles intermedios en `backend/nutricion/datos/factores_actividad.csv` per FR-021
-- [ ] T162 [US6] Crear la pantalla de cambio de contraseña de la app en `mobile/lib/pantallas/` per FR-003 (missing)
+- [x] T162 [US6] Crear la pantalla de cambio de contraseña de la app en `mobile/lib/pantallas/` per FR-003
 - [x] T163 Guardar el historial de `ItemPlan`, `ComidaPlan`, `IngredienteReceta`, `FactorPropio`, `MedidaCasera` y `EquivalenciaMedida` per FR-004
 - [x] T164 [US1] Ofrecer en el listado iniciar consulta, agendar y archivar, y mostrar la foto, en `web/src/modulos/pacientes/Listado.tsx` per FR-008
 - [x] T165 [US1] Mostrar la edad en años y meses a toda edad en `web/src/modulos/pacientes/edad.ts` per FR-006
@@ -419,7 +419,7 @@ Recorrido del portal y de la app sobre una base nueva con datos ficticios.
 
 - [X] T183 [US1] Mantener a la vista la contraseña temporal al crear la cuenta de la app, en `web/src/modulos/pacientes/Expediente.tsx` per FR-002 (contradicts)
 - [X] T184 [US2] Mostrar como día/mes/año las fechas de los exámenes y del selector de consultas, en `web/src/modulos/consulta/clinicos/` (partial)
-- [ ] T185 [US6] Mostrar en la dieta de la app las porciones de cada receta en lugar de pesos vacíos, en `mobile/lib/pantallas/dieta_dia.dart` per FR-041 (partial)
+- [x] T185 [US6] Mostrar en la dieta de la app las porciones de cada receta en lugar de pesos vacíos, en `mobile/lib/pantallas/dieta_dia.dart` per FR-041
 - [x] T186 [US4] Poner primero en la búsqueda de alimentos los que empiezan por lo escrito; hoy "arroz" ofrece antes un alimento infantil
 
 

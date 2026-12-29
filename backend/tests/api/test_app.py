@@ -101,6 +101,19 @@ def test_dieta_del_dia_y_preparacion(adulto):
     assert detalle.data["preparacion"] == "Cocer 20 minutos"
 
 
+def test_dieta_publicada_incluye_porciones_de_receta(adulto):
+    paciente, cliente = adulto
+    plan = _plan(paciente, publicar=False)
+    item = ItemPlan.objects.filter(comida__plan=plan, comida__dia=date.today().isoweekday()).first()
+    item.tipo = "receta"
+    item.porciones = 1.5
+    item.save()
+    servicios.publicar(plan)
+    respuesta = cliente.get(f"/api/v1/app/pacientes/{paciente.id}/dieta/")
+    fila = respuesta.data["comidas"][0]["items"][0]
+    assert fila["tipo"] == "receta" and fila["porciones"] == 1.5
+
+
 def test_fecha_mal_escrita_es_400(adulto):
     paciente, cliente = adulto
     _plan(paciente)

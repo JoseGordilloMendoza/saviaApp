@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'pantallas/dieta_dia.dart';
+import 'pantallas/cambiar_contrasena.dart';
 import 'pantallas/inicio.dart';
 import 'pantallas/ingreso.dart';
 import 'pantallas/lista_compras.dart';
@@ -20,11 +21,12 @@ String? redirigirSegunSesion(EstadoSesion sesion, String ruta) {
     SesionCargando() => ruta == '/cargando' ? null : '/cargando',
     SesionSinConexion() => ruta == '/sin-conexion' ? null : '/sin-conexion',
     SesionAnonima() => _rutasPublicas.contains(ruta) ? null : '/ingreso',
-    SesionAutenticada() => (_rutasPublicas.contains(ruta) ||
-            ruta == '/cargando' ||
-            ruta == '/sin-conexion')
-        ? '/inicio'
-        : null,
+    SesionAutenticada() =>
+      (_rutasPublicas.contains(ruta) ||
+              ruta == '/cargando' ||
+              ruta == '/sin-conexion')
+          ? '/inicio'
+          : null,
   };
 }
 
@@ -48,6 +50,10 @@ final enrutadorProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/ingreso', builder: (_, _) => const PantallaIngreso()),
       GoRoute(path: '/recuperar', builder: (_, _) => const PantallaRecuperar()),
       GoRoute(
+        path: '/cambiar-contrasena',
+        builder: (_, _) => const PantallaCambiarContrasena(),
+      ),
+      GoRoute(
         path: '/preparacion/:item',
         builder: (_, estado) =>
             PantallaPreparacion(item: estado.pathParameters['item']!),
@@ -60,7 +66,10 @@ final enrutadorProvider = Provider<GoRouter>((ref) {
             onDestinationSelected: (i) =>
                 shell.goBranch(i, initialLocation: i == shell.currentIndex),
             destinations: const [
-              NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Inicio'),
+              NavigationDestination(
+                icon: Icon(Icons.home_outlined),
+                label: 'Inicio',
+              ),
               NavigationDestination(
                 icon: Icon(Icons.restaurant_menu),
                 label: 'Dieta',
@@ -73,18 +82,30 @@ final enrutadorProvider = Provider<GoRouter>((ref) {
           ),
         ),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/inicio', builder: (_, _) => const PantallaInicio()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/dieta', builder: (_, _) => const PantallaDietaDia()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/compras',
-              builder: (_, _) => const PantallaListaCompras(),
-            ),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/inicio',
+                builder: (_, _) => const PantallaInicio(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/dieta',
+                builder: (_, _) => const PantallaDietaDia(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/compras',
+                builder: (_, _) => const PantallaListaCompras(),
+              ),
+            ],
+          ),
         ],
       ),
     ],

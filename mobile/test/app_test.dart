@@ -24,9 +24,14 @@ class AdaptadorFalso implements HttpClientAdapter {
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
   ) async {
-    final clave = '${options.method} ${options.path.replaceFirst('/api/v1/', '')}';
-    final (estado, cuerpo) = rutas[clave] ??
-        (404, {'codigo': 'no_encontrado', 'mensaje': 'No existe', 'campos': {}});
+    final clave =
+        '${options.method} ${options.path.replaceFirst('/api/v1/', '')}';
+    final (estado, cuerpo) =
+        rutas[clave] ??
+        (
+          404,
+          {'codigo': 'no_encontrado', 'mensaje': 'No existe', 'campos': {}},
+        );
     return ResponseBody.fromString(
       cuerpo == null ? '' : jsonEncode(cuerpo),
       estado,
@@ -75,7 +80,10 @@ void main() {
   test('textoCantidad no inventa números', () {
     expect(textoCantidad({'valor': 150.0, 'unidad': 'g'}), '150 g');
     expect(textoCantidad({'valor': 12.5, 'unidad': 'g'}), '12.5 g');
-    expect(textoCantidad({'valor': null, 'motivo': 'sin_factor'}), 'sin factor');
+    expect(
+      textoCantidad({'valor': null, 'motivo': 'sin_factor'}),
+      'sin factor',
+    );
     expect(textoMedida({'valor': null, 'motivo': 'sin_medida'}), 'sin medida');
     expect(textoMedida({'medida': 'taza', 'cantidad': 1.5}), '1.5 taza');
   });
@@ -83,6 +91,79 @@ void main() {
   test('las fechas se leen como día/mes/año', () {
     expect(fechaVisible(DateTime(2026, 3, 5)), '05/03/2026');
     expect(fechaIso(DateTime(2026, 3, 5)), '2026-03-05');
+  });
+
+  test('las recetas muestran sus porciones sin inventar valores', () {
+    expect(textoPorciones(1), '1 porción');
+    expect(textoPorciones(1.5), '1.5 porciones');
+    expect(textoPorciones(null), 'Porciones sin dato');
+  });
+
+  testWidgets('cambia contraseña y confirma el guardado', (tester) async {
+    await montar(tester, 'paciente', {
+      'GET app/pacientes/': (200, <Object>[]),
+      'POST auth/cambiar-contrasena/': (
+        200,
+        {'acceso': 'nuevo', 'renovacion': 'nuevo-r'},
+      ),
+    });
+    await tester.tap(find.byTooltip('Cambiar contraseña'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Guardar contraseña'));
+    await tester.pumpAndSettle();
+    expect(find.text('Escribe tu contraseña actual.'), findsOneWidget);
+    await tester.enterText(find.byType(TextFormField).at(0), 'anterior123');
+    await tester.enterText(find.byType(TextFormField).at(1), 'nuevaSegura123');
+    await tester.enterText(find.byType(TextFormField).at(2), 'nuevaSegura123');
+    await tester.tap(find.text('Guardar contraseña'));
+    await tester.pumpAndSettle();
+    expect(find.text('Contraseña actualizada.'), findsOneWidget);
+  });
+
+  testWidgets('dieta muestra porciones de recetas y navega entre días', (
+    tester,
+  ) async {
+    await montar(tester, 'paciente', {
+      'GET app/pacientes/': (
+        200,
+        [
+          {'id': 'p1', 'nombres': 'Ana', 'apellidos': 'Prueba'},
+        ],
+      ),
+      'GET app/pacientes/p1/inicio/': (
+        200,
+        {
+          'paciente': {'id': 'p1', 'nombres': 'Ana'},
+          'nutricionista': {'nombres': 'Dra. Rosa'},
+          'tiene_plan': true,
+        },
+      ),
+      'GET app/pacientes/p1/dieta/': (
+        200,
+        {
+          'comidas': [
+            {
+              'tiempo_comida': 'Almuerzo',
+              'items': [
+                {
+                  'id': 'i1',
+                  'nombre': 'Sopa',
+                  'tipo': 'receta',
+                  'porciones': 1.5,
+                },
+              ],
+            },
+          ],
+        },
+      ),
+    });
+    await tester.tap(find.text('Dieta'));
+    await tester.pumpAndSettle();
+    expect(find.text('1.5 porciones'), findsOneWidget);
+    expect(find.byTooltip('Día siguiente'), findsOneWidget);
+    await tester.tap(find.byTooltip('Día siguiente'));
+    await tester.pumpAndSettle();
+    expect(find.text('1.5 porciones'), findsOneWidget);
   });
 
   test('la sesión decide la pantalla', () {
@@ -97,7 +178,9 @@ void main() {
     );
   });
 
-  testWidgets('sin plan publicado la dieta avisa que aún no hay plan', (tester) async {
+  testWidgets('sin plan publicado la dieta avisa que aún no hay plan', (
+    tester,
+  ) async {
     await montar(tester, 'paciente', {
       'GET app/pacientes/': (
         200,
@@ -116,13 +199,21 @@ void main() {
       ),
       'GET app/pacientes/p1/dieta/': (204, null),
     });
-    expect(find.text('Tu nutricionista aún no publica tu plan'), findsOneWidget);
+    expect(
+      find.text('Tu nutricionista aún no publica tu plan'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Dieta'));
     await tester.pumpAndSettle();
-    expect(find.text('Tu nutricionista aún no publica tu plan'), findsOneWidget);
+    expect(
+      find.text('Tu nutricionista aún no publica tu plan'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('un tutor con dos menores ve el selector de paciente', (tester) async {
+  testWidgets('un tutor con dos menores ve el selector de paciente', (
+    tester,
+  ) async {
     await montar(tester, 'tutor', {
       'GET app/pacientes/': (
         200,
