@@ -5,7 +5,7 @@ import { Campo } from '@/componentes/Campo'
 import { mensajeDe } from '@/componentes/errores'
 import { formatearNumero } from '@/componentes/formato'
 import { aNumero } from '@/modulos/consulta/clinicos/ModuloAutoguardado'
-import { Selector, Tarjeta } from '@/modulos/consulta/clinicos/ui'
+import { Selector } from '@/modulos/consulta/clinicos/ui'
 import { DetalleAlimento } from './DetalleAlimento'
 import type { Alimento, GrupoAlimento, Pagina } from './tipos'
 import { TituloVista, Vista } from '@/componentes/Vista'
@@ -76,6 +76,7 @@ export default function Alimentos() {
   const [grupo, setGrupo] = useState('')
   const [pagina, setPagina] = useState(1)
   const [panel, setPanel] = useState(false)
+  const [seleccionado, setSeleccionado] = useState<string | null>(null)
   const [nuevo, setNuevo] = useState<Record<string, string>>({ nombre: '', estado: 'crudo' })
   const [error, setError] = useState<string | null>(null)
   const grupos = useQuery({
@@ -94,8 +95,10 @@ export default function Alimentos() {
   const filtrar = (poner: (valor: string) => void) => (valor: string) => {
     poner(valor)
     setPagina(1)
+    setSeleccionado(null)
   }
   const total = lista.data?.count ?? 0
+  const alimentoSeleccionado = lista.data?.results.find((fila) => fila.id === seleccionado)
   const paginas = Math.max(1, Math.ceil(total / POR_PAGINA))
   const desde = total === 0 ? 0 : (pagina - 1) * POR_PAGINA + 1
   const hasta = Math.min(total, pagina * POR_PAGINA)
@@ -122,7 +125,10 @@ export default function Alimentos() {
   })
   const quitar = useMutation({
     mutationFn: (id: string) => api.eliminar(`alimentos/${id}/`),
-    onSuccess: refrescar,
+    onSuccess: () => {
+      setSeleccionado(null)
+      refrescar()
+    },
     onError: (e) => setError(mensajeDe(e)),
   })
 
@@ -187,67 +193,57 @@ export default function Alimentos() {
           {formatearNumero(total, 0)} alimentos
         </p>
       )}
-      <ul className="flex flex-col gap-3">
-        {lista.data?.results.map((a) => (
-          <li key={a.id}>
-            <Tarjeta>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-semibold">{a.nombre}</h2>
-                <span className="rounded-pildora bg-crema px-2 text-xs">
-                  {a.estado === 'crudo' ? 'Crudo' : 'Cocido'}
-                </span>
-                <span className="text-xs text-secundario">
-                  {a.origen === 'comun' ? 'Base común' : 'Propio'}
-                </span>
-                {a.origen === 'propio' && (
-                  <button
-                    type="button"
-                    className="ml-auto text-sm text-error"
-                    onClick={() => quitar.mutate(a.id)}
-                  >
-                    Quitar
-                  </button>
-                )}
-              </div>
-              <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-5">
-                {NUTRIENTES.map((n) => (
-                  <div key={n.clave}>
-                    <dt className="text-xs text-secundario">{n.etiqueta}</dt>
-                    <dd>
-                      {valor(a[n.clave])}
-                      {n.clave === 'carbohidratos_g' && a.carbohidratos_aproximados && (
-                        <span
-                          className="ml-1 text-xs text-secundario"
-                          title="La fuente solo trae los carbohidratos totales de este alimento: el valor es aproximado."
-                        >
-                          (aprox.)
-                        </span>
-                      )}
-                    </dd>
-                  </div>
-                ))}
+      {!!lista.data?.results.length && (
+        <div className="overflow-x-auto rounded-tarjeta border border-linea bg-white">
+          <table aria-label="Alimentos" className="w-full text-left text-sm">
+            <thead className="bg-salvia/60 text-xs text-secundario">
+              <tr>
+                <th scope="col" className="p-3">Alimento</th>
+                <th scope="col" className="p-3">Estado / origen</th>
+                {NUTRIENTES.map((n) => <th scope="col" key={n.clave} className="p-3">{n.etiqueta}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {lista.data.results.map((a) => (
+                <tr key={a.id} className="border-t border-linea">
+                  <th scope="row" className="p-3 font-medium">
+                    <button type="button" className="text-bosque underline-offset-2 hover:underline"
+                      onClick={() => setSeleccionado(a.id)}>{a.nombre}</button>
+                  </th>
+                  <td className="p-3">{a.estado === 'crudo' ? 'Crudo' : 'Cocido'} · {a.origen === 'comun' ? 'Base común' : 'Propio'}</td>
+                  {NUTRIENTES.map((n) => (
+                    <td key={n.clave} className="p-3">{valor(a[n.clave])}
+                      {n.clave === 'carbohidratos_g' && a.carbohidratos_aproximados && <span>(aprox.)</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {alimentoSeleccionado && (() => {
+        const a = alimentoSeleccionado
+        return (
+          <PanelLateral abierto titulo={a.nombre} alCerrar={() => setSeleccionado(null)}>
+            <div className="flex flex-col gap-3 text-sm">
+              <p>{a.estado === 'crudo' ? 'Crudo' : 'Cocido'} · {a.origen === 'comun' ? 'Base común' : 'Propio'}</p>
+              <dl className="grid grid-cols-2 gap-2">
+                {NUTRIENTES.map((n) => <div key={n.clave}><dt className="text-secundario">{n.etiqueta}</dt><dd>{valor(a[n.clave])}</dd></div>)}
               </dl>
-              {a.carbohidratos_aproximados && (
-                <p className="mt-1 text-xs text-secundario">
-                  Carbohidratos aproximados: la fuente solo trae los carbohidratos totales (incluyen
-                  la fibra) de este alimento.
-                </p>
-              )}
-              <p className="mt-1 text-xs text-secundario">
-                Rendimiento:{' '}
-                {a.porcentaje_rendimiento === null
-                  ? 'sin dato'
-                  : `${formatearNumero(a.porcentaje_rendimiento, 0)} %`}{' '}
-                · Factor de corrección:{' '}
-                {a.factor_correccion_propio ?? a.factor_correccion ?? 'sin factor'}
-                {a.factor_correccion_propio !== null && ' (el tuyo)'}
-              </p>
-              {a.origen === 'comun' && <FactorPropio a={a} alCambiar={refrescar} />}
+              {a.carbohidratos_aproximados && <p>Carbohidratos aproximados: la fuente solo trae los carbohidratos totales (incluyen la fibra) de este alimento.</p>}
+              <p>Rendimiento: {a.porcentaje_rendimiento === null ? 'sin dato' : `${formatearNumero(a.porcentaje_rendimiento, 0)} %`}
+                {' · '}Factor de corrección: {a.factor_correccion_propio ?? a.factor_correccion ?? 'sin factor'}
+                {a.factor_correccion_propio !== null && ' (el tuyo)'}</p>
+              {a.origen === 'comun' && <FactorPropio key={a.id} a={a} alCambiar={refrescar} />}
               <DetalleAlimento a={a} />
-            </Tarjeta>
-          </li>
-        ))}
-      </ul>
+              {a.origen === 'propio' && <button type="button" className="self-start text-error"
+                disabled={quitar.isPending} onClick={() => quitar.mutate(a.id)}>Quitar alimento</button>}
+              {error && <p role="alert" className="text-error">{error}</p>}
+            </div>
+          </PanelLateral>
+        )
+      })()}
       {paginas > 1 && (
         <nav aria-label="Páginas de alimentos" className="flex items-center justify-center gap-3">
           <button

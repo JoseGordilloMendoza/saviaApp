@@ -404,9 +404,9 @@ clienta.
 - [ ] T173 Crear las pantallas de estructura de Catálogos y Complementos según `contracts/pantallas.md` (missing; T109 figuraba hecha)
 - [X] T174 Llevar a Configuración el ajuste del semáforo, que hoy solo está al final del plan, según `contracts/pantallas.md` (partial)
 - [x] T175 [US2] Mostrar "Sin datos" en la actividad reciente del resumen, en `web/src/modulos/consulta/clinicos/Resumen.tsx` per FR-012
-- [ ] T176 [US5] Cambiar la cantidad de un alimento o receta del plan sin quitarlo y agregarlo de nuevo, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 (partial)
-- [ ] T177 [US3] Presentar los alimentos en una tabla compacta con panel de detalle, en `web/src/modulos/base-datos/Alimentos.tsx` per FR-054 (partial)
-- [ ] T178 Agrupar en columnas los campos de composición corporal (perímetros, pliegues y diámetros), sin cálculos, per FR-025 y FR-049 (partial)
+- [x] T176 [US5] Cambiar la cantidad de un alimento o receta del plan sin quitarlo y agregarlo de nuevo, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036
+- [x] T177 [US3] Presentar los alimentos en una tabla compacta con panel de detalle, en `web/src/modulos/base-datos/Alimentos.tsx` per FR-054
+- [x] T178 Agrupar en columnas los campos de composición corporal (perímetros, pliegues y diámetros), sin cálculos, per FR-025 y FR-049
 - [x] T179 [US8] Presentar la agenda como cuadrícula por día y hora en `web/src/modulos/agenda/Agenda.tsx` per FR-010
 - [x] T180 [US5] Incluir la especialidad y el contacto de la nutricionista en la dieta impresa, en `web/src/modulos/consulta/intervencion/HojaImpresion.tsx` per FR-039
 - [ ] T181 [P] Dar más elementos visuales (tarjetas, íconos y gráficos) a las pantallas que hoy son solo texto y números, empezando por el resumen y las mediciones, según la sesión 2026-12-04 (partial)

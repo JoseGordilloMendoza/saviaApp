@@ -4,7 +4,8 @@ import { Printer } from 'lucide-react'
 import { Semaforo } from '@/modulos/configuracion/Semaforo'
 import { api } from '@/api/cliente'
 import { mensajeDe } from '@/componentes/errores'
-import { formatearNumero, formatearPorciones } from '@/componentes/formato'
+import { formatearNumero, formatearPorciones, leerNumero } from '@/componentes/formato'
+import { Campo } from '@/componentes/Campo'
 import { cn } from '@/lib/utils'
 import { Provisional } from '../clinicos/ModuloAutoguardado'
 import { useConsulta } from '../clinicos/useConsulta'
@@ -313,7 +314,7 @@ function Comida({
         </thead>
         <tbody>
           {comida.items.map((it) => (
-            <Fila key={it.id} item={it} editable={editable} quitar={() => quitar.mutate(it.id)} />
+            <Fila key={it.id} item={it} editable={editable} quitar={() => quitar.mutate(it.id)} alCambiar={alCambiar} />
           ))}
         </tbody>
       </table>
@@ -345,11 +346,28 @@ function Fila({
   item,
   editable,
   quitar,
+  alCambiar,
 }: {
   item: ItemPlan
   editable: boolean
   quitar: () => void
+  alCambiar: () => void
 }) {
+  const [editando, setEditando] = useState(false)
+  const [cantidad, setCantidad] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const guardar = useMutation({
+    mutationFn: (valor: number) => api.patch(`items/${item.id}/`, {
+      version: item.version,
+      ...(item.tipo === 'receta' ? { porciones: valor } : { cantidad_g: valor }),
+    }),
+    onSuccess: () => {
+      setEditando(false)
+      setError(null)
+      alCambiar()
+    },
+    onError: (e) => setError(mensajeDe(e)),
+  })
   const medida = item.pesos.medida_casera
   return (
     <tr className="border-t border-linea align-top">
@@ -369,9 +387,34 @@ function Fila({
       </td>
       <td className="print:hidden">
         {editable && (
-          <button type="button" className="text-error" onClick={quitar}>
-            Quitar
-          </button>
+          <div className="flex flex-col items-start gap-1 print:hidden">
+            {editando ? (
+              <form aria-label={`Cantidad de ${item.nombre}`} className="flex flex-col gap-2" onSubmit={(e) => {
+                e.preventDefault()
+                const valor = leerNumero(cantidad)
+                if (valor === null || valor < 0.01 || valor > (item.tipo === 'receta' ? 999.99 : 999999.99)) {
+                  setError('Indica una cantidad positiva dentro del rango permitido.')
+                  return
+                }
+                setError(null)
+                guardar.mutate(valor)
+              }}>
+                <Campo etiqueta={item.tipo === 'receta' ? 'Porciones' : 'Peso neto (g)'}
+                  inputMode="decimal" value={cantidad} onChange={(e) => setCantidad(e.target.value)} />
+                {error && <p role="alert" className="text-error">{error}</p>}
+                <button type="submit" disabled={guardar.isPending}>Guardar cantidad</button>
+                <button type="button" disabled={guardar.isPending} onClick={() => setEditando(false)}>Cancelar</button>
+              </form>
+            ) : (
+              <button type="button" aria-label={`Editar cantidad de ${item.nombre}`} className="text-bosque"
+                onClick={() => {
+                  setCantidad(String((item.tipo === 'receta' ? item.porciones : item.cantidad_g) ?? ''))
+                  setError(null)
+                  setEditando(true)
+                }}>Editar cantidad</button>
+            )}
+            <button type="button" className="text-error" disabled={guardar.isPending} onClick={quitar}>Quitar</button>
+          </div>
         )}
       </td>
     </tr>

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createMemoryRouter, RouterProvider } from 'react-router'
@@ -98,6 +98,41 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('intervención', () => {
+  it.each([
+    { tipo: 'alimento', nombre: 'Arroz blanco', etiqueta: 'Peso neto (g)', campo: 'cantidad_g' },
+    { tipo: 'receta', nombre: 'Sopa', etiqueta: 'Porciones', campo: 'porciones' },
+  ])('edita $tipo del borrador con la versión actual', async ({ tipo, nombre, etiqueta, campo }) => {
+    let actual = { ...item, tipo, nombre, ...(tipo === 'receta' ? { porciones: 1 } : {}) }
+    const fetchMock = vi.fn(async (direccion: string, init?: RequestInit) => {
+      const ruta = new URL(direccion).pathname.replace('/api/v1/', '')
+      if (ruta === 'items/i1/' && init?.method === 'PATCH') {
+        actual = { ...actual, ...JSON.parse(String(init.body)), version: 2 }
+        return new Response(JSON.stringify(actual))
+      }
+      const datos: Record<string, unknown> = {
+        'auth/yo/': usuario,
+        'consultas/c1/': consulta,
+        'consultas/c1/planes/': [{ id: 'pl1', numero_version: 1, estado: 'borrador' }],
+        'planes/pl1/': { ...plan, comidas: [{ ...plan.comidas[0], items: [actual] }] },
+        'configuracion/semaforo/': { limite_inferior: 80, limite_superior: 120, version: 1 },
+      }
+      return ruta in datos ? new Response(JSON.stringify(datos[ruta])) : new Response('{}', { status: 404 })
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    montar('/consulta/c1/intervencion/plan-alimentacion')
+    const u = userEvent.setup()
+    await u.click(await screen.findByRole('button', { name: `Editar cantidad de ${nombre}` }))
+    const entrada = within(screen.getByRole('form', { name: `Cantidad de ${nombre}` })).getByLabelText(etiqueta)
+    await u.clear(entrada)
+    await u.type(entrada, '2')
+    await u.click(screen.getByRole('button', { name: 'Guardar cantidad' }))
+    await vi.waitFor(() => expect(fetchMock.mock.calls.some(([url, init]) =>
+      url.endsWith('items/i1/') && init?.method === 'PATCH' &&
+      init.body === JSON.stringify({ version: 1, [campo]: 2 }),
+    )).toBe(true))
+    await vi.waitFor(() => expect(screen.queryByRole('form', { name: `Cantidad de ${nombre}` })).toBeNull())
+  })
+
   it('el plan muestra el semáforo con texto, «sin factor» y «sin medida» sin inventar números', async () => {
     simular({
       'GET auth/yo/': usuario,

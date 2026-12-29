@@ -72,6 +72,20 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('base de datos de alimentos', () => {
+  it('abre el detalle de una fila de la tabla', async () => {
+    simular({
+      'GET auth/yo/': usuario,
+      'GET alimentos/grupos/': [],
+      'GET alimentos/': { count: 1, results: [arroz] },
+    })
+    renderizar()
+    expect(await screen.findByRole('table', { name: 'Alimentos' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Arroz blanco' }))
+    expect(screen.getByRole('dialog', { name: 'Arroz blanco' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar panel' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
   it('muestra «No disponible» para los nutrientes nulos y permite poner un factor propio', async () => {
     const llamadas = simular({
       'GET auth/yo/': usuario,
@@ -91,8 +105,9 @@ describe('base de datos de alimentos', () => {
       </QueryClientProvider>,
     )
     expect(await screen.findByText('Arroz blanco')).toBeInTheDocument()
-    expect(screen.getByText('Fibra (g)').nextElementSibling).toHaveTextContent('No disponible') // nula, no 0
     const u = userEvent.setup()
+    await u.click(screen.getByRole('button', { name: 'Arroz blanco' }))
+    expect(screen.getByText('Fibra (g)', { selector: 'dt' }).nextElementSibling).toHaveTextContent('No disponible')
     await u.type(screen.getByLabelText('Mi factor de corrección'), '1,2')
     await u.click(screen.getByRole('button', { name: 'Guardar mi factor' }))
     expect(llamadas).toContain('PUT alimentos/a1/factor-propio/')
@@ -123,6 +138,7 @@ describe('base de datos de alimentos', () => {
     )
     expect(await screen.findByText('Arroz pilado cocido')).toBeInTheDocument()
     expect(screen.getAllByText('(aprox.)')).toHaveLength(1) // solo el alimento aproximado
+    await userEvent.click(screen.getByRole('button', { name: 'Arroz pilado cocido' }))
     expect(screen.getAllByText(/Carbohidratos aproximados: la fuente solo trae/)).toHaveLength(1)
   })
 
@@ -148,6 +164,8 @@ describe('base de datos de alimentos', () => {
     })
     renderizar()
     expect(await screen.findByText('Arroz blanco')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Arroz blanco' }))
+    await userEvent.click(screen.getByText(/Más nutrientes y medidas caseras/))
     expect(screen.getByText('Calcio').nextElementSibling).toHaveTextContent('236 mg')
     expect(screen.getByText('Zinc').nextElementSibling).toHaveTextContent('2,68 mg')
     expect(screen.getByText('Hierro').nextElementSibling).toHaveTextContent('No disponible')
