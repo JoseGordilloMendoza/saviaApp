@@ -385,12 +385,12 @@ indicaciones de la reunión del 2026-12-04) y el código.
 - [ ] T160 ⛔ BLOQUEADA (sin fórmula) Definir con la clienta la fase (déficit, superávit o balance) y mostrarla en el resumen per FR-012
 - [ ] T161 ⛔ BLOQUEADA (P-03) Factores de actividad distintos por sexo y descripciones de los niveles intermedios en `backend/nutricion/datos/factores_actividad.csv` per FR-021
 - [ ] T162 [US6] Crear la pantalla de cambio de contraseña de la app en `mobile/lib/pantallas/` per FR-003 (missing)
-- [ ] T163 Guardar el historial de `ItemPlan`, `ComidaPlan`, `IngredienteReceta`, `FactorPropio`, `MedidaCasera` y `EquivalenciaMedida` per FR-004 (partial)
+- [x] T163 Guardar el historial de `ItemPlan`, `ComidaPlan`, `IngredienteReceta`, `FactorPropio`, `MedidaCasera` y `EquivalenciaMedida` per FR-004
 - [ ] T164 [US1] Ofrecer en el listado iniciar consulta, agendar y archivar, y mostrar la foto, en `web/src/modulos/pacientes/Listado.tsx` per FR-008 (partial)
-- [ ] T165 [US1] Mostrar la edad en años y meses a toda edad en `web/src/modulos/pacientes/edad.ts` per FR-006 (partial)
+- [x] T165 [US1] Mostrar la edad en años y meses a toda edad en `web/src/modulos/pacientes/edad.ts` per FR-006
 - [ ] T166 Crear las pantallas de estructura de Base de datos · Suplementos, Medicamentos y Ejercicios per FR-049 (missing; T109 figuraba hecha)
 - [ ] T167 [US6] Completar el porcentaje de rendimiento de la base común y permitir registrarlo en alimentos comunes per FR-040 (partial)
-- [ ] T168 Añadir `importar_alimentos` e `importar_medidas` a `docs/despliegue.md` (partial)
+- [x] T168 Añadir `importar_alimentos` e `importar_medidas` a `docs/despliegue.md`
 
 ### Comparación con los mockups (2026-12-12)
 
@@ -403,7 +403,7 @@ clienta.
 - [X] T172 Construir el Inicio con los datos de la cuenta, accesos, cifras de pacientes y citas de hoy en `web/src/modulos/inicio/Inicio.tsx`, según `contracts/pantallas.md` (missing)
 - [ ] T173 Crear las pantallas de estructura de Catálogos y Complementos según `contracts/pantallas.md` (missing; T109 figuraba hecha)
 - [X] T174 Llevar a Configuración el ajuste del semáforo, que hoy solo está al final del plan, según `contracts/pantallas.md` (partial)
-- [ ] T175 [US2] Mostrar "Sin datos" en la actividad reciente del resumen, en `web/src/modulos/consulta/clinicos/Resumen.tsx` per FR-012 (missing)
+- [x] T175 [US2] Mostrar "Sin datos" en la actividad reciente del resumen, en `web/src/modulos/consulta/clinicos/Resumen.tsx` per FR-012
 - [ ] T176 [US5] Cambiar la cantidad de un alimento o receta del plan sin quitarlo y agregarlo de nuevo, en `web/src/modulos/consulta/intervencion/PlanAlimentacion.tsx` per FR-036 (partial)
 - [ ] T177 [US3] Presentar los alimentos en una tabla compacta con panel de detalle, en `web/src/modulos/base-datos/Alimentos.tsx` per FR-054 (partial)
 - [ ] T178 Agrupar en columnas los campos de composición corporal (perímetros, pliegues y diámetros), sin cálculos, per FR-025 y FR-049 (partial)

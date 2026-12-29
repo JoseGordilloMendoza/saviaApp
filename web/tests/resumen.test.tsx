@@ -105,6 +105,8 @@ describe('resumen (FR-012)', () => {
     expect(await screen.findByText('70,0 kg')).toBeInTheDocument()
     expect(screen.getByText('160,0 cm')).toBeInTheDocument()
     expect(screen.getByText('36,0 %')).toBeInTheDocument()
+    const actividad = screen.getByRole('heading', { name: 'Actividad reciente' }).parentElement!
+    expect(within(actividad).getByText('Sin datos')).toBeInTheDocument()
     expect(screen.getAllByText('1.500 kcal')).toHaveLength(1)
     const proteinas = screen.getByRole('row', { name: /Proteínas/ })
     expect(within(proteinas).getByText('75,0 g')).toBeInTheDocument()

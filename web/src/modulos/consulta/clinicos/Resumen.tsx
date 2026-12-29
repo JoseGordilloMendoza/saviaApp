@@ -86,6 +86,11 @@ export function ResumenPantalla() {
             {r.actividad_fisica.factor?.provisional && ' (factor provisional)'}
           </p>
         </Tarjeta>
+        {r.actividad_reciente == null && (
+          <Tarjeta titulo="Actividad reciente">
+            <p className="text-sm text-secundario">Sin datos</p>
+          </Tarjeta>
+        )}
       </div>
     </section>
   )

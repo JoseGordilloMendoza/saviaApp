@@ -47,6 +47,8 @@ class ComidaPlan(ModeloEspacio):
     tiempo_comida = models.CharField(max_length=60)
     orden = models.PositiveSmallIntegerField(default=0)
 
+    history = historial()
+
     class Meta:
         ordering = ["dia", "orden", "creado_en"]
 
@@ -74,6 +76,8 @@ class ItemPlan(ModeloEspacio):
     pesos = models.JSONField(default=dict)
     ingredientes = models.JSONField(default=list)
     orden = models.PositiveSmallIntegerField(default=0)
+
+    history = historial()
 
     class Meta:
         ordering = ["orden", "creado_en"]

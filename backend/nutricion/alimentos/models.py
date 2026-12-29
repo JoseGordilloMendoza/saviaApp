@@ -98,6 +98,8 @@ class FactorPropio(ModeloEspacio):
         max_digits=6, decimal_places=3, validators=[MinValueValidator(0.001)]
     )
 
+    history = historial()
+
     class Meta:
         constraints = [
             models.UniqueConstraint(
@@ -112,6 +114,8 @@ class MedidaCasera(ModeloBase):
     )
     nombre = models.CharField(max_length=100)
 
+    history = historial()
+
     class Meta:
         ordering = ["nombre"]
 
@@ -124,6 +128,8 @@ class EquivalenciaMedida(ModeloBase):
     gramos = models.DecimalField(
         max_digits=8, decimal_places=2, validators=[MinValueValidator(0.01)]
     )
+
+    history = historial()
 
     class Meta:
         constraints = [

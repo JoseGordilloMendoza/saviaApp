@@ -13,6 +13,25 @@
 
 Nota: el plan gratuito de Render duerme el servicio sin tráfico; la primera llamada tarda unos segundos.
 
+## Importar alimentos y medidas caseras
+
+Desde la raíz del repositorio, con el entorno virtual preparado y `DATABASE_URL` apuntando a la base
+de destino, entra en `backend` y aplica primero las migraciones. Verifica la base antes de importar, ya que los comandos
+actualizan la base común por código de alimento y por pareja de medida y alimento.
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py importar_alimentos nutricion/alimentos/datos/tpca_2023_alimentos.csv --fuente "TPCA 2023 (INS/CENAN, 11.ª ed.)"
+.\.venv\Scripts\python.exe manage.py importar_medidas nutricion/alimentos/datos/tafera_2016_medidas.csv
+```
+
+Importa los alimentos antes de las medidas. Para otros CSV, pasa la ruta del archivo como primer
+argumento y cita la fuente con `--fuente` al importar alimentos. Sin archivo, `importar_alimentos`
+carga los alimentos ficticios de demostración e `importar_medidas` usa el CSV de TAFERA incluido.
+Se pueden repetir las importaciones sin duplicar registros. Las filas de medidas requieren que el
+código del alimento ya exista en la base común.
+
 ## Portal (Cloudflare Pages)
 
 - Carpeta raíz: `web`; comando: `npm ci && npm run build`; salida: `dist`.

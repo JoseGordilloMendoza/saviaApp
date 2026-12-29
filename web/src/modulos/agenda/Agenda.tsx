@@ -9,6 +9,7 @@ import { PanelLateral } from '@/componentes/PanelLateral'
 import { Button } from '@/components/ui/button'
 import { Selector, Tarjeta, filas } from '../consulta/clinicos/ui'
 import { TituloVista, Vista } from '@/componentes/Vista'
+import { textoEdad } from '@/modulos/pacientes/edad'
 import type { Cita } from './citas'
 
 interface PacienteFila {
@@ -28,8 +29,6 @@ const sumarDias = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth()
 const lunesDe = (d: Date) => sumarDias(d, -((d.getDay() + 6) % 7))
 const hora = (iso: string) =>
   new Date(iso).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false })
-const edad = (e: Cita['paciente_edad']) =>
-  e.anios > 0 ? `${e.anios} años` : `${e.meses} ${e.meses === 1 ? 'mes' : 'meses'}`
 
 export default function Agenda() {
   const [params] = useSearchParams()
@@ -183,7 +182,7 @@ export default function Agenda() {
                         {hora(c.inicio)}–{hora(c.fin)}
                       </p>
                       <p>
-                        {c.paciente_nombre} · {edad(c.paciente_edad)}
+                        {c.paciente_nombre} · {textoEdad(c.paciente_edad)}
                       </p>
                       {c.nota && <p className="text-secundario">{c.nota}</p>}
                       <button

@@ -87,7 +87,7 @@ describe('inicio', () => {
     montar()
 
     expect(await screen.findByRole('heading', { name: 'Hola, Ana Demo' })).toBeInTheDocument()
-    const cita = await screen.findByRole('link', { name: /Rosa Prueba · 34 años/ })
+    const cita = await screen.findByRole('link', { name: /Rosa Prueba · 34 años 2 meses/ })
     expect(cita).toHaveAttribute('href', '/pacientes/p1')
     expect(cita).toHaveTextContent('09:00')
     expect(screen.getByRole('link', { name: /Citas de hoy/ })).toHaveTextContent('1')

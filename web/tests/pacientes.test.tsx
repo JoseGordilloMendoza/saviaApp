@@ -120,10 +120,12 @@ describe('edad', () => {
     expect(aniosCumplidos('2099-01-01', '2026-06-15')).toBeNull()
     expect(esMenorDeEdad('')).toBe(false)
   })
-  it('muestra meses solo para menores de 5 años', () => {
+  it('muestra años y meses a toda edad, incluso cuando son cero', () => {
     expect(textoEdad({ anios: 3, meses: 4 })).toBe('3 años 4 meses')
-    expect(textoEdad({ anios: 1, meses: 0 })).toBe('1 año')
-    expect(textoEdad({ anios: 8, meses: 5 })).toBe('8 años')
+    expect(textoEdad({ anios: 1, meses: 0 })).toBe('1 año 0 meses')
+    expect(textoEdad({ anios: 0, meses: 1 })).toBe('0 años 1 mes')
+    expect(textoEdad({ anios: 8, meses: 5 })).toBe('8 años 5 meses')
+    expect(textoEdad({ anios: 34, meses: 1 })).toBe('34 años 1 mes')
   })
 })
 
@@ -140,7 +142,7 @@ describe('listado de pacientes', () => {
       'href',
       '/pacientes/p1',
     )
-    expect(within(celdas).getByText('34 años')).toBeInTheDocument()
+    expect(within(celdas).getByText('34 años 2 meses')).toBeInTheDocument()
     expect(within(celdas).getByText('Control de peso')).toBeInTheDocument()
     expect(within(celdas).getByText('Sin datos')).toBeInTheDocument()
     expect(within(celdas).getByText('01/12/2026')).toBeInTheDocument()

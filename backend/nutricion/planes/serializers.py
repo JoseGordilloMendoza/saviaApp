@@ -87,27 +87,19 @@ class ItemPlanSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerialize
             raise serializers.ValidationError({"tipo": ["Elige alimento o receta."]})
         return datos
 
-    def _recalcular(self, item: ItemPlan) -> ItemPlan:
-        contenido = servicios.armar_contenido(
-            item.comida.plan,
-            tipo=item.tipo,
-            alimento=item.alimento,
-            receta=item.receta,
-            cantidad_g=item.cantidad_g,
-            porciones=item.porciones,
-        )
-        item.nombre = contenido["nombre"]
-        item.nutrientes = contenido["nutrientes"]
-        item.pesos = contenido["pesos"]
-        item.ingredientes = contenido["ingredientes"]
-        item.save()
-        return item
+    def _recalcular(self, datos, item=None):
+        """Calcula la copia antes de guardar para registrar un único estado completo."""
+        comida = datos.get("comida") if item is None else item.comida
+        campos = ("tipo", "alimento", "receta", "cantidad_g", "porciones")
+        valores = {campo: datos.get(campo, getattr(item, campo, None)) for campo in campos}
+        datos.update(servicios.armar_contenido(comida.plan, **valores))
+        return datos
 
     def create(self, validated_data):
-        return self._recalcular(super().create(validated_data))
+        return super().create(self._recalcular(validated_data))
 
     def update(self, instance, validated_data):
-        return self._recalcular(super().update(instance, validated_data))
+        return super().update(instance, self._recalcular(validated_data, instance))
 
 
 class ComidaPlanSerializer(ConcurrenciaSerializerMixin, serializers.ModelSerializer):

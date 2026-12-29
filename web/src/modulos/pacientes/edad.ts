@@ -19,10 +19,9 @@ export function aniosCumplidos(nacimiento: string, hoy: string = hoyISO()): numb
 
 export const esMenorDeEdad = (nacimiento: string) => (aniosCumplidos(nacimiento) ?? 99) < 18
 
-/** «34 años»; hasta los 4 años también los meses, que importan para el crecimiento. */
+/** Muestra años y meses cumplidos para cualquier edad (FR-006). */
 export function textoEdad(edad: { anios: number; meses: number }): string {
   const anios = `${edad.anios} ${edad.anios === 1 ? 'año' : 'años'}`
-  if (edad.anios >= 5 || edad.meses === 0) return anios
   return `${anios} ${edad.meses} ${edad.meses === 1 ? 'mes' : 'meses'}`
 }
 

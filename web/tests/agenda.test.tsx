@@ -71,7 +71,7 @@ describe('agenda', () => {
       'GET pacientes/': { results: [{ id: 'p1', nombre_completo: 'Lucía Prueba' }] },
     })
     montar('/agenda')
-    expect(await screen.findByText(/Lucía Prueba · 33 años/)).toBeInTheDocument()
+    expect(await screen.findByText(/Lucía Prueba · 33 años 2 meses/)).toBeInTheDocument()
     const u = userEvent.setup()
     await u.click(screen.getByRole('button', { name: 'Nueva cita' }))
     await u.selectOptions(await screen.findByLabelText('Paciente'), 'p1')
